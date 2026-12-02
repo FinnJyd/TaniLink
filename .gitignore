@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets (jangan pernah commit .env!)
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local vector store (ChromaDB)
+models/chroma_db/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+
+# Internal planning & agent docs (keep local only)
+AGENTS.md
+DESIGN.md
+jobdis.txt
+

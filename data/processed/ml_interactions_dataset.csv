@@ -1,0 +1,308 @@
+interaction_id,request_id,listing_id,buyer_type,product_listing,product_request,same_product,quantity_kg,needed_kg,qty_ratio,meets_min_order,grade,min_grade,grade_diff,price_per_kg,max_price_per_kg,price_ratio,area,target_area,same_area,can_deliver_flag,delivery_required_flag,delivery_gap,date_diff_days,packaging,is_perishable_ventilated,matched,outcome_status
+INT-001,REQ-001,LST-021,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,100,400,0.25,1,B,B,0,25200,28300,0.89,Malang,Nganjuk,0,1,0,0,0,Karung Jaring,0,1,deal_selesai
+INT-002,REQ-002,LST-022,UMKM Olahan,Bawang Merah,Bawang Merah,1,200,750,0.267,1,A,A,0,28500,29700,0.96,Nganjuk,Kediri,0,1,1,0,0,Karung Jaring,0,1,deal_selesai
+INT-003,REQ-003,LST-038,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3500,100,35.0,0,B,A,-1,5400,6300,0.857,Nganjuk,Probolinggo,0,0,1,1,5,Karung Goni,0,0,ditolak_mutu
+INT-004,REQ-004,LST-044,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,2900,2550,1.137,1,B,A,-1,6700,5800,1.155,Blitar,Probolinggo,0,0,0,0,-6,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-005,REQ-005,LST-036,Pasar Induk,Cabai Merah Besar,Tomat,0,550,1200,0.458,1,B,C,1,28500,8100,3.519,Malang,Probolinggo,0,0,0,0,-8,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-006,REQ-006,LST-026,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,250,700,0.357,1,C,A,-2,23700,31600,0.75,Probolinggo,Nganjuk,0,0,0,0,-3,Kardus Berlubang,0,0,ditolak_mutu
+INT-007,REQ-007,LST-027,Restoran/Katering,Bawang Merah,Bawang Merah,1,1050,600,1.75,1,B,A,-1,26200,29200,0.897,Blitar,Jember,0,1,0,0,-12,Karung Goni,0,1,deal_selesai
+INT-008,REQ-008,LST-093,Grosir,Jagung Pipilan,Jagung Pipilan,1,2400,950,2.526,1,B,B,0,5000,5600,0.893,Blitar,Jember,0,1,0,0,0,Curah Pikap,0,1,deal_selesai
+INT-009,REQ-009,LST-014,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,4200,500,8.4,0,C,C,0,5600,5500,1.018,Blitar,Probolinggo,0,0,0,0,-3,Karung Jumbo,0,1,deal_selesai
+INT-010,REQ-010,LST-095,UMKM Olahan,Tomat,Tomat,1,250,850,0.294,1,A,A,0,10700,9900,1.081,Kediri,Probolinggo,0,1,1,0,-4,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-011,REQ-011,LST-076,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,350,350,1.0,1,C,A,-2,27500,35900,0.766,Malang,Jember,0,0,1,1,-7,Karung Jaring,0,1,deal_selesai
+INT-012,REQ-012,LST-037,Grosir,Bawang Merah,Bawang Merah,1,650,1200,0.542,1,B,B,0,29600,27100,1.092,Jember,Blitar,0,0,0,0,-1,Karung Jaring,0,0,tidak_cocok_harga
+INT-013,REQ-013,LST-048,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3200,1300,2.462,1,A,C,2,5800,5300,1.094,Banyuwangi,Malang,0,1,0,0,-9,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-014,REQ-014,LST-074,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,2400,350,6.857,0,A,B,1,5900,6500,0.908,Probolinggo,Blitar,0,1,0,0,-1,Karung Plastik 50 kg,0,1,deal_selesai
+INT-015,REQ-015,LST-055,Restoran/Katering,Tomat,Tomat,1,350,600,0.583,1,B,A,-1,10600,9700,1.093,Nganjuk,Banyuwangi,0,0,1,1,-3,Peti Kayu,0,0,tidak_cocok_harga
+INT-016,REQ-016,LST-061,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,100,600,0.167,1,A,A,0,31800,28800,1.104,Kediri,Kediri,1,1,0,0,6,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-017,REQ-017,LST-087,Pasar Induk,Bawang Merah,Bawang Merah,1,450,1000,0.45,1,A,B,1,36400,25800,1.411,Probolinggo,Jember,0,1,1,0,-4,Karung Jaring,0,0,tidak_cocok_harga
+INT-018,REQ-018,LST-023,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3050,850,3.588,1,C,A,-2,5000,6100,0.82,Nganjuk,Blitar,0,1,0,0,-14,Karung Plastik 50 kg,0,1,deal_selesai
+INT-019,REQ-019,LST-064,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,3450,250,13.8,0,C,A,-2,4700,6600,0.712,Malang,Jember,0,0,0,0,-6,Karung Jumbo,0,1,deal_selesai
+INT-020,REQ-020,LST-042,Grosir,Bawang Merah,Tomat,0,150,700,0.214,1,A,A,0,28300,9300,3.043,Blitar,Jember,0,1,1,0,4,Karung Jaring,0,0,tidak_cocok_harga
+INT-021,REQ-021,LST-031,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,900,500,1.8,1,A,B,1,38500,28600,1.346,Banyuwangi,Blitar,0,0,0,0,5,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-022,REQ-022,LST-047,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,200,5.25,0,B,B,0,27300,29100,0.938,Kediri,Malang,0,1,1,0,5,Karung Jaring,0,1,deal_selesai
+INT-023,REQ-023,LST-063,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3100,200,15.5,0,C,A,-2,4300,6000,0.717,Blitar,Jember,0,0,1,1,-8,Karung Plastik 50 kg,0,0,ditolak_mutu
+INT-024,REQ-024,LST-009,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,3600,2100,1.714,1,A,A,0,7100,5800,1.224,Blitar,Malang,0,1,1,0,-11,Karung Jumbo,0,1,deal_selesai
+INT-025,REQ-025,LST-080,Pasar Induk,Tomat,Tomat,1,800,1050,0.762,1,A,B,1,8600,8700,0.989,Blitar,Malang,0,1,0,0,-1,Kardus Berlubang,0,1,deal_selesai
+INT-026,REQ-026,LST-041,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,700,600,1.167,1,A,A,0,34600,31900,1.085,Jember,Banyuwangi,0,0,1,1,-1,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-027,REQ-027,LST-057,Restoran/Katering,Bawang Merah,Bawang Merah,1,400,500,0.8,1,B,A,-1,24800,31100,0.797,Jember,Malang,0,0,1,1,-2,Standar Karung,0,0,ditolak_mutu
+INT-028,REQ-028,LST-048,Grosir,Jagung Pipilan,Jagung Pipilan,1,3200,1600,2.0,1,A,A,0,5800,5900,0.983,Banyuwangi,Blitar,0,1,1,0,-6,Karung Plastik 50 kg,0,1,deal_selesai
+INT-029,REQ-029,LST-089,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,1200,2100,0.571,1,B,C,1,5300,5700,0.93,Probolinggo,Malang,0,0,0,0,-13,Karung Plastik 50 kg,0,1,deal_selesai
+INT-030,REQ-030,LST-020,UMKM Olahan,Tomat,Tomat,1,200,200,1.0,1,A,B,1,12500,9100,1.374,Blitar,Malang,0,1,1,0,1,Keranjang Plastik,1,1,deal_selesai
+INT-031,REQ-031,LST-051,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,500,100,5.0,0,B,A,-1,28100,34900,0.805,Probolinggo,Blitar,0,0,1,1,-4,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-032,REQ-032,LST-062,Grosir,Bawang Merah,Bawang Merah,1,900,1050,0.857,1,B,B,0,29700,27700,1.072,Nganjuk,Probolinggo,0,0,0,0,-2,Keranjang Plastik,0,0,tidak_cocok_harga
+INT-033,REQ-033,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1750,1.743,1,C,B,-1,5000,5200,0.962,Nganjuk,Jember,0,1,0,0,-15,Karung Plastik 50 kg,0,1,deal_selesai
+INT-034,REQ-034,LST-084,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,1350,1100,1.227,1,B,B,0,5300,6600,0.803,Blitar,Blitar,1,0,1,1,-5,Karung Goni,0,1,deal_selesai
+INT-035,REQ-035,LST-041,Restoran/Katering,Cabai Merah Besar,Tomat,0,700,600,1.167,1,A,A,0,34600,10500,3.295,Jember,Blitar,0,0,0,0,1,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-036,REQ-036,LST-051,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,500,850,0.588,1,B,A,-1,28100,28600,0.983,Probolinggo,Malang,0,0,1,1,-11,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-037,REQ-037,LST-077,Pasar Induk,Bawang Merah,Bawang Merah,1,750,950,0.789,1,A,C,2,31200,26500,1.177,Banyuwangi,Banyuwangi,1,1,0,0,-2,Keranjang Plastik,0,0,tidak_cocok_harga
+INT-038,REQ-038,LST-018,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3150,900,3.5,0,A,A,0,7000,6000,1.167,Nganjuk,Malang,0,1,0,0,1,Curah Pikap,0,1,deal_selesai
+INT-039,REQ-039,LST-004,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,3700,450,8.222,0,B,A,-1,6500,6400,1.016,Kediri,Banyuwangi,0,1,1,0,1,Karung Jumbo,0,0,tidak_cocok_harga
+INT-040,REQ-040,LST-075,Grosir,Tomat,Tomat,1,1100,600,1.833,1,A,B,1,12400,8900,1.393,Banyuwangi,Banyuwangi,1,0,1,1,4,Peti Kayu,0,0,tidak_cocok_harga
+INT-041,REQ-041,LST-091,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,900,450,2.0,1,B,B,0,31500,31100,1.013,Kediri,Nganjuk,0,0,0,0,5,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-042,REQ-042,LST-062,UMKM Olahan,Bawang Merah,Bawang Merah,1,900,250,3.6,1,B,A,-1,29700,28800,1.031,Nganjuk,Nganjuk,1,0,0,0,-8,Keranjang Plastik,0,1,deal_selesai
+INT-043,REQ-043,LST-008,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,1200,600,2.0,1,B,A,-1,5300,5900,0.898,Probolinggo,Blitar,0,0,1,1,-10,Karung Plastik 50 kg,0,0,ditolak_mutu
+INT-044,REQ-001,LST-066,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,250,400,0.625,1,A,B,1,29000,28300,1.025,Probolinggo,Nganjuk,0,0,0,0,-4,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-045,REQ-002,LST-067,UMKM Olahan,Bawang Merah,Bawang Merah,1,350,750,0.467,1,B,A,-1,25100,29700,0.845,Kediri,Kediri,1,1,1,0,4,Karung Goni,0,0,ditolak_mutu
+INT-046,REQ-003,LST-008,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,1200,100,12.0,0,B,A,-1,5300,6300,0.841,Probolinggo,Probolinggo,1,0,1,1,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-047,REQ-004,LST-089,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,1200,2550,0.471,1,B,A,-1,5300,5800,0.914,Probolinggo,Probolinggo,1,0,0,0,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-048,REQ-005,LST-030,Pasar Induk,Tomat,Tomat,1,450,1200,0.375,1,A,C,2,12000,8100,1.481,Probolinggo,Probolinggo,1,0,0,0,-4,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-049,REQ-006,LST-086,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,450,700,0.643,1,B,A,-1,25600,31600,0.81,Jember,Nganjuk,0,0,0,0,-2,Kardus Berlubang,0,0,ditolak_mutu
+INT-050,REQ-007,LST-042,Restoran/Katering,Bawang Merah,Bawang Merah,1,150,600,0.25,1,A,A,0,28300,29200,0.969,Blitar,Jember,0,1,0,0,1,Karung Jaring,0,1,deal_selesai
+INT-051,REQ-008,LST-038,Grosir,Jagung Pipilan,Jagung Pipilan,1,3500,950,3.684,0,B,B,0,5400,5600,0.964,Nganjuk,Jember,0,0,0,0,0,Karung Goni,0,1,deal_selesai
+INT-052,REQ-009,LST-099,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,900,500,1.8,1,B,C,1,6500,5500,1.182,Nganjuk,Probolinggo,0,1,0,0,-3,Karung Plastik 50 kg,0,1,deal_selesai
+INT-053,REQ-010,LST-080,UMKM Olahan,Tomat,Tomat,1,800,850,0.941,1,A,A,0,8600,9900,0.869,Blitar,Probolinggo,0,1,1,0,-3,Kardus Berlubang,0,1,deal_selesai
+INT-054,REQ-011,LST-041,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,700,350,2.0,1,A,A,0,34600,35900,0.964,Jember,Jember,1,0,1,1,-8,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-055,REQ-012,LST-087,Grosir,Bawang Merah,Bawang Merah,1,450,1200,0.375,1,A,B,1,36400,27100,1.343,Probolinggo,Blitar,0,1,0,0,2,Karung Jaring,0,0,tidak_cocok_harga
+INT-056,REQ-013,LST-019,Pasar Induk,Gabah Kering Panen,Jagung Pipilan,0,1150,1300,0.885,1,A,C,2,7100,5300,1.34,Probolinggo,Malang,0,1,0,0,-14,Karung Goni,0,0,tidak_cocok_harga
+INT-057,REQ-014,LST-014,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,4200,350,12.0,0,C,B,-1,5600,6500,0.862,Blitar,Blitar,1,0,0,0,-6,Karung Jumbo,0,1,deal_selesai
+INT-058,REQ-015,LST-035,Restoran/Katering,Tomat,Tomat,1,400,600,0.667,1,B,A,-1,9900,9700,1.021,Jember,Banyuwangi,0,1,1,0,0,Keranjang Plastik,1,0,tidak_cocok_harga
+INT-059,REQ-016,LST-086,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,450,600,0.75,1,B,A,-1,25600,28800,0.889,Jember,Kediri,0,0,0,0,7,Kardus Berlubang,0,0,ditolak_mutu
+INT-060,REQ-017,LST-037,Pasar Induk,Bawang Merah,Bawang Merah,1,650,1000,0.65,1,B,B,0,29600,25800,1.147,Jember,Jember,1,0,1,1,-7,Karung Jaring,0,0,tidak_cocok_harga
+INT-061,REQ-018,LST-029,UMKM Olahan,Gabah Kering Panen,Jagung Pipilan,0,4000,850,4.706,1,B,A,-1,5600,6100,0.918,Probolinggo,Blitar,0,0,0,0,-8,Karung Jumbo,0,0,ditolak_mutu
+INT-062,REQ-019,LST-019,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,1150,250,4.6,0,A,A,0,7100,6600,1.076,Probolinggo,Jember,0,1,0,0,-7,Karung Goni,0,1,deal_selesai
+INT-063,REQ-020,LST-090,Grosir,Tomat,Tomat,1,300,700,0.429,1,B,A,-1,6500,9300,0.699,Nganjuk,Jember,0,1,1,0,-2,Keranjang Plastik,1,1,deal_selesai
+INT-064,REQ-021,LST-076,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,350,500,0.7,1,C,B,-1,27500,28600,0.962,Malang,Blitar,0,0,0,0,1,Karung Jaring,0,0,ditolak_mutu
+INT-065,REQ-022,LST-047,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,200,5.25,0,B,B,0,27300,29100,0.938,Kediri,Malang,0,1,1,0,5,Karung Jaring,0,1,deal_selesai
+INT-066,REQ-023,LST-093,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,2400,200,12.0,0,B,A,-1,5000,6000,0.833,Blitar,Jember,0,1,1,0,-3,Curah Pikap,0,1,deal_selesai
+INT-067,REQ-024,LST-009,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,3600,2100,1.714,1,A,A,0,7100,5800,1.224,Blitar,Malang,0,1,1,0,-11,Karung Jumbo,0,1,deal_selesai
+INT-068,REQ-025,LST-010,Pasar Induk,Tomat,Tomat,1,800,1050,0.762,1,A,B,1,10600,8700,1.218,Jember,Malang,0,0,0,0,3,Standar Karung,0,0,tidak_cocok_harga
+INT-069,REQ-026,LST-076,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,350,600,0.583,1,C,A,-2,27500,31900,0.862,Malang,Banyuwangi,0,0,1,1,0,Karung Jaring,0,0,ditolak_mutu
+INT-070,REQ-027,LST-007,Restoran/Katering,Bawang Merah,Bawang Merah,1,450,500,0.9,1,B,A,-1,27100,31100,0.871,Jember,Malang,0,0,1,1,-4,Karung Goni,0,0,ditolak_mutu
+INT-071,REQ-028,LST-018,Grosir,Jagung Pipilan,Jagung Pipilan,1,3150,1600,1.969,1,A,A,0,7000,5900,1.186,Nganjuk,Blitar,0,1,1,0,-9,Curah Pikap,0,1,deal_selesai
+INT-072,REQ-029,LST-084,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,1350,2100,0.643,1,B,C,1,5300,5700,0.93,Blitar,Malang,0,0,0,0,-11,Karung Goni,0,1,deal_selesai
+INT-073,REQ-030,LST-065,UMKM Olahan,Tomat,Tomat,1,850,200,4.25,0,C,B,-1,8800,9100,0.967,Probolinggo,Malang,0,0,1,1,-4,Peti Kayu,0,0,ditolak_mutu
+INT-074,REQ-031,LST-071,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,800,100,8.0,0,C,A,-2,28700,34900,0.822,Nganjuk,Blitar,0,0,1,1,7,Standar Karung,0,0,ditolak_mutu
+INT-075,REQ-032,LST-002,Grosir,Bawang Merah,Bawang Merah,1,1200,1050,1.143,1,A,B,1,35600,27700,1.285,Nganjuk,Probolinggo,0,1,0,0,-6,Keranjang Plastik,0,1,deal_selesai
+INT-076,REQ-033,LST-028,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3500,1750,2.0,1,B,B,0,5500,5200,1.058,Jember,Jember,1,0,0,0,-6,Karung Goni,0,1,deal_selesai
+INT-077,REQ-034,LST-064,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3450,1100,3.136,1,C,B,-1,4700,6600,0.712,Malang,Blitar,0,0,1,1,-6,Karung Jumbo,0,1,deal_selesai
+INT-078,REQ-035,LST-030,Restoran/Katering,Tomat,Tomat,1,450,600,0.75,1,A,A,0,12000,10500,1.143,Probolinggo,Blitar,0,0,0,0,6,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-079,REQ-036,LST-036,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,550,850,0.647,1,B,A,-1,28500,28600,0.997,Malang,Malang,1,0,1,1,-9,Kardus Berlubang,0,1,deal_selesai
+INT-080,REQ-037,LST-052,Pasar Induk,Bawang Merah,Bawang Merah,1,550,950,0.579,1,B,C,1,31700,26500,1.196,Jember,Banyuwangi,0,0,0,0,1,Karung Goni,0,0,tidak_cocok_harga
+INT-081,REQ-038,LST-003,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,2650,900,2.944,0,B,A,-1,6300,6000,1.05,Malang,Malang,1,0,0,0,1,Curah Pikap,0,1,deal_selesai
+INT-082,REQ-039,LST-074,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,2400,450,5.333,0,A,A,0,5900,6400,0.922,Probolinggo,Banyuwangi,0,1,1,0,2,Karung Plastik 50 kg,0,1,deal_selesai
+INT-083,REQ-040,LST-085,Grosir,Tomat,Tomat,1,1300,600,2.167,1,B,B,0,9400,8900,1.056,Probolinggo,Banyuwangi,0,0,1,1,4,Peti Kayu,0,0,tidak_cocok_harga
+INT-084,REQ-041,LST-101,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,900,450,2.0,1,A,B,1,33200,31100,1.068,Jember,Nganjuk,0,1,0,0,1,Standar Karung,0,1,deal_selesai
+INT-085,REQ-042,LST-097,UMKM Olahan,Bawang Merah,Bawang Merah,1,300,250,1.2,1,B,A,-1,31100,28800,1.08,Nganjuk,Nganjuk,1,1,0,0,-8,Karung Jaring,0,1,deal_selesai
+INT-086,REQ-043,LST-098,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,2600,600,4.333,0,B,A,-1,5300,5900,0.898,Probolinggo,Blitar,0,0,1,1,-10,Karung Plastik 50 kg,0,1,deal_selesai
+INT-087,REQ-001,LST-076,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,350,400,0.875,1,C,B,-1,27500,28300,0.972,Malang,Nganjuk,0,0,0,0,-9,Karung Jaring,0,0,ditolak_mutu
+INT-088,REQ-002,LST-097,UMKM Olahan,Bawang Merah,Bawang Merah,1,300,750,0.4,1,B,A,-1,31100,29700,1.047,Nganjuk,Kediri,0,1,1,0,-5,Karung Jaring,0,0,tidak_cocok_harga
+INT-089,REQ-003,LST-073,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,700,100,7.0,0,A,A,0,6800,6300,1.079,Kediri,Probolinggo,0,1,1,0,3,Karung Goni,0,1,deal_selesai
+INT-090,REQ-004,LST-089,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,1200,2550,0.471,1,B,A,-1,5300,5800,0.914,Probolinggo,Probolinggo,1,0,0,0,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-091,REQ-005,LST-090,Pasar Induk,Tomat,Tomat,1,300,1200,0.25,1,B,C,1,6500,8100,0.802,Nganjuk,Probolinggo,0,1,0,0,-6,Keranjang Plastik,1,1,deal_selesai
+INT-092,REQ-006,LST-031,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,900,700,1.286,1,A,A,0,38500,31600,1.218,Banyuwangi,Nganjuk,0,0,0,0,-3,Kardus Berlubang,0,1,deal_selesai
+INT-093,REQ-007,LST-082,Restoran/Katering,Bawang Merah,Bawang Merah,1,750,600,1.25,1,A,A,0,29500,29200,1.01,Probolinggo,Jember,0,0,0,0,-4,Karung Jaring,0,1,deal_selesai
+INT-094,REQ-008,LST-093,Grosir,Jagung Pipilan,Jagung Pipilan,1,2400,950,2.526,1,B,B,0,5000,5600,0.893,Blitar,Jember,0,1,0,0,0,Curah Pikap,0,1,deal_selesai
+INT-095,REQ-009,LST-049,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,1700,500,3.4,1,B,C,1,5700,5500,1.036,Probolinggo,Probolinggo,1,0,0,0,8,Karung Goni,0,1,deal_selesai
+INT-096,REQ-010,LST-095,UMKM Olahan,Tomat,Tomat,1,250,850,0.294,1,A,A,0,10700,9900,1.081,Kediri,Probolinggo,0,1,1,0,-4,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-097,REQ-011,LST-011,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,400,350,1.143,1,A,A,0,35100,35900,0.978,Probolinggo,Jember,0,0,1,1,-10,Kardus Berlubang,0,1,deal_selesai
+INT-098,REQ-012,LST-061,Grosir,Cabai Merah Besar,Bawang Merah,0,100,1200,0.083,1,A,B,1,31800,27100,1.173,Kediri,Blitar,0,1,0,0,2,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-099,REQ-013,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1300,2.346,1,C,C,0,5000,5300,0.943,Nganjuk,Malang,0,1,0,0,-16,Karung Plastik 50 kg,0,1,deal_selesai
+INT-100,REQ-014,LST-064,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3450,350,9.857,0,C,B,-1,4700,6500,0.723,Malang,Blitar,0,0,0,0,-3,Karung Jumbo,0,0,ditolak_mutu
+INT-101,REQ-015,LST-049,Restoran/Katering,Gabah Kering Panen,Tomat,0,1700,600,2.833,1,B,A,-1,5700,9700,0.588,Probolinggo,Banyuwangi,0,0,1,1,4,Karung Goni,0,0,ditolak_mutu
+INT-102,REQ-016,LST-101,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,900,600,1.5,1,A,A,0,33200,28800,1.153,Jember,Kediri,0,1,0,0,3,Standar Karung,0,0,tidak_cocok_harga
+INT-103,REQ-017,LST-087,Pasar Induk,Bawang Merah,Bawang Merah,1,450,1000,0.45,1,A,B,1,36400,25800,1.411,Probolinggo,Jember,0,1,1,0,-4,Karung Jaring,0,0,tidak_cocok_harga
+INT-104,REQ-018,LST-003,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,2650,850,3.118,0,B,A,-1,6300,6100,1.033,Malang,Blitar,0,0,0,0,-10,Curah Pikap,0,0,tidak_cocok_harga
+INT-105,REQ-019,LST-089,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,1200,250,4.8,0,B,A,-1,5300,6600,0.803,Probolinggo,Jember,0,0,0,0,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-106,REQ-020,LST-025,Grosir,Tomat,Tomat,1,450,700,0.643,1,A,A,0,9700,9300,1.043,Malang,Jember,0,0,1,1,-5,Peti Kayu,0,0,tidak_cocok_harga
+INT-107,REQ-021,LST-093,Pasar Induk,Jagung Pipilan,Cabai Merah Besar,0,2400,500,4.8,0,B,B,0,5000,28600,0.175,Blitar,Blitar,1,1,0,0,8,Curah Pikap,0,0,batal_logistik
+INT-108,REQ-022,LST-002,UMKM Olahan,Bawang Merah,Bawang Merah,1,1200,200,6.0,0,A,B,1,35600,29100,1.223,Nganjuk,Malang,0,1,1,0,-7,Keranjang Plastik,0,1,deal_selesai
+INT-109,REQ-023,LST-098,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,2600,200,13.0,0,B,A,-1,5300,6000,0.883,Probolinggo,Jember,0,0,1,1,-15,Karung Plastik 50 kg,0,1,deal_selesai
+INT-110,REQ-024,LST-009,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,3600,2100,1.714,1,A,A,0,7100,5800,1.224,Blitar,Malang,0,1,1,0,-11,Karung Jumbo,0,1,deal_selesai
+INT-111,REQ-025,LST-035,Pasar Induk,Tomat,Tomat,1,400,1050,0.381,1,B,B,0,9900,8700,1.138,Jember,Malang,0,1,0,0,4,Keranjang Plastik,1,0,tidak_cocok_harga
+INT-112,REQ-026,LST-030,UMKM Olahan,Tomat,Cabai Merah Besar,0,450,600,0.75,1,A,A,0,12000,31900,0.376,Probolinggo,Banyuwangi,0,0,1,1,4,Kardus Berlubang,0,0,batal_logistik
+INT-113,REQ-027,LST-052,Restoran/Katering,Bawang Merah,Bawang Merah,1,550,500,1.1,1,B,A,-1,31700,31100,1.019,Jember,Malang,0,0,1,1,2,Karung Goni,0,0,tidak_cocok_harga
+INT-114,REQ-028,LST-023,Grosir,Jagung Pipilan,Jagung Pipilan,1,3050,1600,1.906,1,C,A,-2,5000,5900,0.847,Nganjuk,Blitar,0,1,1,0,-13,Karung Plastik 50 kg,0,1,deal_selesai
+INT-115,REQ-029,LST-069,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,4000,2100,1.905,1,A,C,2,6700,5700,1.175,Probolinggo,Malang,0,0,0,0,-8,Karung Goni,0,1,deal_selesai
+INT-116,REQ-030,LST-030,UMKM Olahan,Tomat,Tomat,1,450,200,2.25,1,A,B,1,12000,9100,1.319,Probolinggo,Malang,0,0,1,1,4,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-117,REQ-031,LST-076,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,350,100,3.5,1,C,A,-2,27500,34900,0.788,Malang,Blitar,0,0,1,1,-2,Karung Jaring,0,1,deal_selesai
+INT-118,REQ-032,LST-082,Grosir,Bawang Merah,Bawang Merah,1,750,1050,0.714,1,A,B,1,29500,27700,1.065,Probolinggo,Probolinggo,1,0,0,0,1,Karung Jaring,0,1,deal_selesai
+INT-119,REQ-033,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1750,1.743,1,C,B,-1,5000,5200,0.962,Nganjuk,Jember,0,1,0,0,-15,Karung Plastik 50 kg,0,1,deal_selesai
+INT-120,REQ-034,LST-039,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3250,1100,2.955,1,A,B,1,5900,6600,0.894,Malang,Blitar,0,0,1,1,-3,Karung Goni,0,1,deal_selesai
+INT-121,REQ-035,LST-075,Restoran/Katering,Tomat,Tomat,1,1100,600,1.833,1,A,A,0,12400,10500,1.181,Banyuwangi,Blitar,0,0,0,0,7,Peti Kayu,0,0,tidak_cocok_harga
+INT-122,REQ-036,LST-021,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,100,850,0.118,1,B,A,-1,25200,28600,0.881,Malang,Malang,1,1,1,0,0,Karung Jaring,0,0,ditolak_mutu
+INT-123,REQ-037,LST-052,Pasar Induk,Bawang Merah,Bawang Merah,1,550,950,0.579,1,B,C,1,31700,26500,1.196,Jember,Banyuwangi,0,0,0,0,1,Karung Goni,0,0,tidak_cocok_harga
+INT-124,REQ-038,LST-033,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3350,900,3.722,1,B,A,-1,6400,6000,1.067,Nganjuk,Malang,0,1,0,0,3,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-125,REQ-039,LST-099,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,900,450,2.0,1,B,A,-1,6500,6400,1.016,Nganjuk,Banyuwangi,0,1,1,0,-3,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-126,REQ-040,LST-090,Grosir,Tomat,Tomat,1,300,600,0.5,1,B,B,0,6500,8900,0.73,Nganjuk,Banyuwangi,0,1,1,0,1,Keranjang Plastik,1,1,deal_selesai
+INT-127,REQ-041,LST-051,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,500,450,1.111,1,B,B,0,28100,31100,0.904,Probolinggo,Nganjuk,0,0,0,0,-2,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-128,REQ-042,LST-017,UMKM Olahan,Bawang Merah,Bawang Merah,1,1100,250,4.4,0,A,A,0,26500,28800,0.92,Probolinggo,Nganjuk,0,0,0,0,-12,Karung Goni,0,1,deal_selesai
+INT-129,REQ-043,LST-038,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3500,600,5.833,0,B,A,-1,5400,5900,0.915,Nganjuk,Blitar,0,0,1,1,2,Karung Goni,0,0,ditolak_mutu
+INT-130,REQ-001,LST-051,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,500,400,1.25,1,B,B,0,28100,28300,0.993,Probolinggo,Nganjuk,0,0,0,0,-11,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-131,REQ-002,LST-087,UMKM Olahan,Bawang Merah,Bawang Merah,1,450,750,0.6,1,A,A,0,36400,29700,1.226,Probolinggo,Kediri,0,1,1,0,-1,Karung Jaring,0,0,tidak_cocok_harga
+INT-132,REQ-003,LST-073,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,700,100,7.0,0,A,A,0,6800,6300,1.079,Kediri,Probolinggo,0,1,1,0,3,Karung Goni,0,1,deal_selesai
+INT-133,REQ-004,LST-061,Grosir,Cabai Merah Besar,Gabah Kering Panen,0,100,2550,0.039,1,A,A,0,31800,5800,5.483,Kediri,Probolinggo,0,1,0,0,0,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-134,REQ-005,LST-010,Pasar Induk,Tomat,Tomat,1,800,1200,0.667,1,A,C,2,10600,8100,1.309,Jember,Probolinggo,0,0,0,0,-7,Standar Karung,0,0,tidak_cocok_harga
+INT-135,REQ-006,LST-021,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,100,700,0.143,1,B,A,-1,25200,31600,0.797,Malang,Nganjuk,0,1,0,0,2,Karung Jaring,0,0,ditolak_mutu
+INT-136,REQ-007,LST-047,Restoran/Katering,Bawang Merah,Bawang Merah,1,1050,600,1.75,1,B,A,-1,27300,29200,0.935,Kediri,Jember,0,1,0,0,1,Karung Jaring,0,1,deal_selesai
+INT-137,REQ-008,LST-063,Grosir,Jagung Pipilan,Jagung Pipilan,1,3100,950,3.263,0,C,B,-1,4300,5600,0.768,Blitar,Jember,0,0,0,0,-5,Karung Plastik 50 kg,0,1,deal_selesai
+INT-138,REQ-009,LST-044,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,2900,500,5.8,0,B,C,1,6700,5500,1.218,Blitar,Probolinggo,0,0,0,0,0,Karung Plastik 50 kg,0,1,deal_selesai
+INT-139,REQ-010,LST-080,UMKM Olahan,Tomat,Tomat,1,800,850,0.941,1,A,A,0,8600,9900,0.869,Blitar,Probolinggo,0,1,1,0,-3,Kardus Berlubang,0,1,deal_selesai
+INT-140,REQ-011,LST-086,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,450,350,1.286,1,B,A,-1,25600,35900,0.713,Jember,Jember,1,0,1,1,-2,Kardus Berlubang,0,1,deal_selesai
+INT-141,REQ-012,LST-070,Grosir,Tomat,Bawang Merah,0,900,1200,0.75,1,A,B,1,10200,27100,0.376,Jember,Blitar,0,1,0,0,-1,Kardus Berlubang,0,0,negosiasi_gagal
+INT-142,REQ-013,LST-013,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,1300,1300,1.0,1,C,C,0,4700,5300,0.887,Banyuwangi,Malang,0,1,0,0,-10,Curah Pikap,0,1,deal_selesai
+INT-143,REQ-014,LST-004,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3700,350,10.571,0,B,B,0,6500,6500,1.0,Kediri,Blitar,0,1,0,0,-2,Karung Jumbo,0,1,deal_selesai
+INT-144,REQ-015,LST-005,Restoran/Katering,Tomat,Tomat,1,900,600,1.5,1,B,A,-1,6900,9700,0.711,Blitar,Banyuwangi,0,1,1,0,7,Keranjang Plastik,1,1,deal_selesai
+INT-145,REQ-016,LST-006,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,200,600,0.333,1,B,A,-1,26100,28800,0.906,Blitar,Kediri,0,1,0,0,-1,Karung Jaring,0,0,ditolak_mutu
+INT-146,REQ-017,LST-077,Pasar Induk,Bawang Merah,Bawang Merah,1,750,1000,0.75,1,A,B,1,31200,25800,1.209,Banyuwangi,Jember,0,1,1,0,-4,Keranjang Plastik,0,0,tidak_cocok_harga
+INT-147,REQ-018,LST-068,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,2100,850,2.471,1,C,A,-2,4200,6100,0.689,Jember,Blitar,0,1,0,0,-10,Curah Pikap,0,1,deal_selesai
+INT-148,REQ-019,LST-003,Restoran/Katering,Jagung Pipilan,Gabah Kering Panen,0,2650,250,10.6,0,B,A,-1,6300,6600,0.955,Malang,Jember,0,0,0,0,-5,Curah Pikap,0,0,ditolak_mutu
+INT-149,REQ-020,LST-070,Grosir,Tomat,Tomat,1,900,700,1.286,1,A,A,0,10200,9300,1.097,Jember,Jember,1,1,1,0,-3,Kardus Berlubang,0,1,deal_selesai
+INT-150,REQ-021,LST-021,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,100,500,0.2,1,B,B,0,25200,28600,0.881,Malang,Blitar,0,1,0,0,10,Karung Jaring,0,0,ditolak_mutu
+INT-151,REQ-022,LST-042,UMKM Olahan,Bawang Merah,Bawang Merah,1,150,200,0.75,1,A,B,1,28300,29100,0.973,Blitar,Malang,0,1,1,0,5,Karung Jaring,0,1,deal_selesai
+INT-152,REQ-023,LST-063,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3100,200,15.5,0,C,A,-2,4300,6000,0.717,Blitar,Jember,0,0,1,1,-8,Karung Plastik 50 kg,0,0,ditolak_mutu
+INT-153,REQ-024,LST-039,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,3250,2100,1.548,1,A,A,0,5900,5800,1.017,Malang,Malang,1,0,1,1,-7,Karung Goni,0,1,deal_selesai
+INT-154,REQ-025,LST-084,Pasar Induk,Gabah Kering Panen,Tomat,0,1350,1050,1.286,1,B,B,0,5300,8700,0.609,Blitar,Malang,0,0,0,0,1,Karung Goni,0,0,negosiasi_gagal
+INT-155,REQ-026,LST-061,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,100,600,0.167,1,A,A,0,31800,31900,0.997,Kediri,Banyuwangi,0,1,1,0,4,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-156,REQ-027,LST-012,Restoran/Katering,Bawang Merah,Bawang Merah,1,1000,500,2.0,1,A,A,0,26400,31100,0.849,Probolinggo,Malang,0,0,1,1,4,Standar Karung,0,1,deal_selesai
+INT-157,REQ-028,LST-053,Grosir,Jagung Pipilan,Jagung Pipilan,1,900,1600,0.562,1,B,A,-1,4900,5900,0.831,Blitar,Blitar,1,0,1,1,-13,Curah Pikap,0,0,ditolak_mutu
+INT-158,REQ-029,LST-009,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,3600,2100,1.714,1,A,C,2,7100,5700,1.246,Blitar,Malang,0,1,0,0,-13,Karung Jumbo,0,1,deal_selesai
+INT-159,REQ-030,LST-089,UMKM Olahan,Gabah Kering Panen,Tomat,0,1200,200,6.0,0,B,B,0,5300,9100,0.582,Probolinggo,Malang,0,0,1,1,-3,Karung Plastik 50 kg,0,0,batal_logistik
+INT-160,REQ-031,LST-041,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,700,100,7.0,0,A,A,0,34600,34900,0.991,Jember,Blitar,0,0,1,1,-3,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-161,REQ-032,LST-007,Grosir,Bawang Merah,Bawang Merah,1,450,1050,0.429,1,B,B,0,27100,27700,0.978,Jember,Probolinggo,0,0,0,0,-1,Karung Goni,0,1,deal_selesai
+INT-162,REQ-033,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1750,1.743,1,C,B,-1,5000,5200,0.962,Nganjuk,Jember,0,1,0,0,-15,Karung Plastik 50 kg,0,1,deal_selesai
+INT-163,REQ-034,LST-064,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3450,1100,3.136,1,C,B,-1,4700,6600,0.712,Malang,Blitar,0,0,1,1,-6,Karung Jumbo,0,1,deal_selesai
+INT-164,REQ-035,LST-065,Restoran/Katering,Tomat,Tomat,1,850,600,1.417,1,C,A,-2,8800,10500,0.838,Probolinggo,Blitar,0,0,0,0,-2,Peti Kayu,0,1,deal_selesai
+INT-165,REQ-036,LST-061,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,100,850,0.118,1,A,A,0,31800,28600,1.112,Kediri,Malang,0,1,1,0,-5,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-166,REQ-037,LST-082,Pasar Induk,Bawang Merah,Bawang Merah,1,750,950,0.789,1,A,C,2,29500,26500,1.113,Probolinggo,Banyuwangi,0,0,0,0,-3,Karung Jaring,0,0,tidak_cocok_harga
+INT-167,REQ-038,LST-018,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3150,900,3.5,0,A,A,0,7000,6000,1.167,Nganjuk,Malang,0,1,0,0,1,Curah Pikap,0,0,tidak_cocok_harga
+INT-168,REQ-039,LST-099,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,900,450,2.0,1,B,A,-1,6500,6400,1.016,Nganjuk,Banyuwangi,0,1,1,0,-3,Karung Plastik 50 kg,0,1,deal_selesai
+INT-169,REQ-040,LST-005,Grosir,Tomat,Tomat,1,900,600,1.5,1,B,B,0,6900,8900,0.775,Blitar,Banyuwangi,0,1,1,0,8,Keranjang Plastik,1,1,deal_selesai
+INT-170,REQ-041,LST-086,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,450,450,1.0,1,B,B,0,25600,31100,0.823,Jember,Nganjuk,0,0,0,0,5,Kardus Berlubang,0,1,deal_selesai
+INT-171,REQ-042,LST-092,UMKM Olahan,Bawang Merah,Bawang Merah,1,650,250,2.6,0,C,A,-2,21500,28800,0.747,Malang,Nganjuk,0,1,0,0,-12,Karung Jaring,0,1,deal_selesai
+INT-172,REQ-043,LST-013,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,1300,600,2.167,1,C,A,-2,4700,5900,0.797,Banyuwangi,Blitar,0,1,1,0,-4,Curah Pikap,0,1,deal_selesai
+INT-173,REQ-001,LST-101,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,900,400,2.25,1,A,B,1,33200,28300,1.173,Jember,Nganjuk,0,1,0,0,-8,Standar Karung,0,1,deal_selesai
+INT-174,REQ-002,LST-047,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,750,1.4,1,B,A,-1,27300,29700,0.919,Kediri,Kediri,1,1,1,0,3,Karung Jaring,0,1,deal_selesai
+INT-175,REQ-003,LST-018,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3150,100,31.5,0,A,A,0,7000,6300,1.111,Nganjuk,Probolinggo,0,1,1,0,-3,Curah Pikap,0,1,deal_selesai
+INT-176,REQ-004,LST-069,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,4000,2550,1.569,1,A,A,0,6700,5800,1.155,Probolinggo,Probolinggo,1,0,0,0,-2,Karung Goni,0,1,deal_selesai
+INT-177,REQ-005,LST-090,Pasar Induk,Tomat,Tomat,1,300,1200,0.25,1,B,C,1,6500,8100,0.802,Nganjuk,Probolinggo,0,1,0,0,-6,Keranjang Plastik,1,1,deal_selesai
+INT-178,REQ-006,LST-046,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,800,700,1.143,1,B,A,-1,26500,31600,0.839,Jember,Nganjuk,0,1,0,0,-6,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-179,REQ-007,LST-087,Restoran/Katering,Bawang Merah,Bawang Merah,1,450,600,0.75,1,A,A,0,36400,29200,1.247,Probolinggo,Jember,0,1,0,0,-3,Karung Jaring,0,0,tidak_cocok_harga
+INT-180,REQ-008,LST-063,Grosir,Jagung Pipilan,Jagung Pipilan,1,3100,950,3.263,0,C,B,-1,4300,5600,0.768,Blitar,Jember,0,0,0,0,-5,Karung Plastik 50 kg,0,1,deal_selesai
+INT-181,REQ-009,LST-044,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,2900,500,5.8,0,B,C,1,6700,5500,1.218,Blitar,Probolinggo,0,0,0,0,0,Karung Plastik 50 kg,0,1,deal_selesai
+INT-182,REQ-010,LST-080,UMKM Olahan,Tomat,Tomat,1,800,850,0.941,1,A,A,0,8600,9900,0.869,Blitar,Probolinggo,0,1,1,0,-3,Kardus Berlubang,0,1,deal_selesai
+INT-183,REQ-011,LST-036,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,550,350,1.571,1,B,A,-1,28500,35900,0.794,Malang,Jember,0,0,1,1,-7,Kardus Berlubang,0,1,deal_selesai
+INT-184,REQ-012,LST-022,Grosir,Bawang Merah,Bawang Merah,1,200,1200,0.167,1,A,B,1,28500,27100,1.052,Nganjuk,Blitar,0,1,0,0,3,Karung Jaring,0,0,tidak_cocok_harga
+INT-185,REQ-013,LST-043,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,1650,1300,1.269,1,A,C,2,6800,5300,1.283,Malang,Malang,1,1,0,0,-7,Curah Pikap,0,1,deal_selesai
+INT-186,REQ-014,LST-069,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,4000,350,11.429,0,A,B,1,6700,6500,1.031,Probolinggo,Blitar,0,0,0,0,1,Karung Goni,0,1,deal_selesai
+INT-187,REQ-015,LST-100,Restoran/Katering,Tomat,Tomat,1,200,600,0.333,1,B,A,-1,7300,9700,0.753,Probolinggo,Banyuwangi,0,0,1,1,5,Kardus Berlubang,0,0,ditolak_mutu
+INT-188,REQ-016,LST-051,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,500,600,0.833,1,B,A,-1,28100,28800,0.976,Probolinggo,Kediri,0,0,0,0,0,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-189,REQ-017,LST-052,Pasar Induk,Bawang Merah,Bawang Merah,1,550,1000,0.55,1,B,B,0,31700,25800,1.229,Jember,Jember,1,0,1,1,-1,Karung Goni,0,0,tidak_cocok_harga
+INT-190,REQ-018,LST-038,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3500,850,4.118,0,B,A,-1,5400,6100,0.885,Nganjuk,Blitar,0,0,0,0,-2,Karung Goni,0,1,deal_selesai
+INT-191,REQ-019,LST-064,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,3450,250,13.8,0,C,A,-2,4700,6600,0.712,Malang,Jember,0,0,0,0,-6,Karung Jumbo,0,1,deal_selesai
+INT-192,REQ-020,LST-024,Grosir,Gabah Kering Panen,Tomat,0,1150,700,1.643,1,A,A,0,5900,9300,0.634,Malang,Jember,0,0,1,1,4,Karung Goni,0,0,batal_logistik
+INT-193,REQ-021,LST-071,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,800,500,1.6,1,C,B,-1,28700,28600,1.003,Nganjuk,Blitar,0,0,0,0,10,Standar Karung,0,0,tidak_cocok_harga
+INT-194,REQ-022,LST-012,UMKM Olahan,Bawang Merah,Bawang Merah,1,1000,200,5.0,1,A,B,1,26400,29100,0.907,Probolinggo,Malang,0,0,1,1,6,Standar Karung,0,1,deal_selesai
+INT-195,REQ-023,LST-068,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,2100,200,10.5,0,C,A,-2,4200,6000,0.7,Jember,Jember,1,1,1,0,-11,Curah Pikap,0,1,deal_selesai
+INT-196,REQ-024,LST-024,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,1150,2100,0.548,1,A,A,0,5900,5800,1.017,Malang,Malang,1,0,1,1,0,Karung Goni,0,0,tidak_cocok_harga
+INT-197,REQ-025,LST-015,Pasar Induk,Tomat,Tomat,1,400,1050,0.381,1,A,B,1,12200,8700,1.402,Kediri,Malang,0,0,0,0,-2,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-198,REQ-026,LST-066,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,250,600,0.417,1,A,A,0,29000,31900,0.909,Probolinggo,Banyuwangi,0,0,1,1,5,Keranjang Bambu Berventilasi,1,0,batal_logistik
+INT-199,REQ-027,LST-057,Restoran/Katering,Bawang Merah,Bawang Merah,1,400,500,0.8,1,B,A,-1,24800,31100,0.797,Jember,Malang,0,0,1,1,-2,Standar Karung,0,0,ditolak_mutu
+INT-200,REQ-028,LST-014,Grosir,Gabah Kering Panen,Jagung Pipilan,0,4200,1600,2.625,1,C,A,-2,5600,5900,0.949,Blitar,Blitar,1,0,1,1,-13,Karung Jumbo,0,0,ditolak_mutu
+INT-201,REQ-029,LST-059,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,1450,2100,0.69,1,B,C,1,5500,5700,0.965,Jember,Malang,0,1,0,0,-14,Karung Plastik 50 kg,0,1,deal_selesai
+INT-202,REQ-030,LST-065,UMKM Olahan,Tomat,Tomat,1,850,200,4.25,0,C,B,-1,8800,9100,0.967,Probolinggo,Malang,0,0,1,1,-4,Peti Kayu,0,1,deal_selesai
+INT-203,REQ-031,LST-066,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,250,100,2.5,1,A,A,0,29000,34900,0.831,Probolinggo,Blitar,0,0,1,1,3,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-204,REQ-032,LST-087,Grosir,Bawang Merah,Bawang Merah,1,450,1050,0.429,1,A,B,1,36400,27700,1.314,Probolinggo,Probolinggo,1,1,0,0,2,Karung Jaring,0,0,tidak_cocok_harga
+INT-205,REQ-033,LST-073,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,700,1750,0.4,1,A,B,1,6800,5200,1.308,Kediri,Jember,0,1,0,0,-5,Karung Goni,0,0,tidak_cocok_harga
+INT-206,REQ-034,LST-024,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,1150,1100,1.045,1,A,B,1,5900,6600,0.894,Malang,Blitar,0,0,1,1,4,Karung Goni,0,1,deal_selesai
+INT-207,REQ-035,LST-020,Restoran/Katering,Tomat,Tomat,1,200,600,0.333,1,A,A,0,12500,10500,1.19,Blitar,Blitar,1,1,0,0,3,Keranjang Plastik,1,0,tidak_cocok_harga
+INT-208,REQ-036,LST-021,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,100,850,0.118,1,B,A,-1,25200,28600,0.881,Malang,Malang,1,1,1,0,0,Karung Jaring,0,1,deal_selesai
+INT-209,REQ-037,LST-032,Pasar Induk,Bawang Merah,Bawang Merah,1,900,950,0.947,1,A,C,2,26000,26500,0.981,Nganjuk,Banyuwangi,0,1,0,0,-4,Keranjang Plastik,0,1,deal_selesai
+INT-210,REQ-038,LST-073,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,700,900,0.778,1,A,A,0,6800,6000,1.133,Kediri,Malang,0,1,0,0,7,Karung Goni,0,0,tidak_cocok_harga
+INT-211,REQ-039,LST-019,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,1150,450,2.556,0,A,A,0,7100,6400,1.109,Probolinggo,Banyuwangi,0,1,1,0,-1,Karung Goni,0,1,deal_selesai
+INT-212,REQ-040,LST-040,Grosir,Tomat,Tomat,1,1050,600,1.75,1,C,B,-1,10100,8900,1.135,Probolinggo,Banyuwangi,0,0,1,1,-6,Peti Kayu,0,0,tidak_cocok_harga
+INT-213,REQ-041,LST-051,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,500,450,1.111,1,B,B,0,28100,31100,0.904,Probolinggo,Nganjuk,0,0,0,0,-2,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-214,REQ-042,LST-027,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,250,4.2,1,B,A,-1,26200,28800,0.91,Blitar,Nganjuk,0,1,0,0,-13,Karung Goni,0,1,deal_selesai
+INT-215,REQ-043,LST-063,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3100,600,5.167,0,C,A,-2,4300,5900,0.729,Blitar,Blitar,1,0,1,1,-3,Karung Plastik 50 kg,0,1,deal_selesai
+INT-216,REQ-001,LST-061,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,100,400,0.25,1,A,B,1,31800,28300,1.124,Kediri,Nganjuk,0,1,0,0,-5,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-217,REQ-002,LST-042,UMKM Olahan,Bawang Merah,Bawang Merah,1,150,750,0.2,1,A,A,0,28300,29700,0.953,Blitar,Kediri,0,1,1,0,3,Karung Jaring,0,1,deal_selesai
+INT-218,REQ-003,LST-088,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3100,100,31.0,0,B,A,-1,5500,6300,0.873,Probolinggo,Probolinggo,1,0,1,1,5,Karung Plastik 50 kg,0,0,ditolak_mutu
+INT-219,REQ-004,LST-074,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,2400,2550,0.941,1,A,A,0,5900,5800,1.017,Probolinggo,Probolinggo,1,1,0,0,-4,Karung Plastik 50 kg,0,1,deal_selesai
+INT-220,REQ-005,LST-041,Pasar Induk,Cabai Merah Besar,Tomat,0,700,1200,0.583,1,A,C,2,34600,8100,4.272,Jember,Probolinggo,0,0,0,0,-9,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-221,REQ-006,LST-091,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,900,700,1.286,1,B,A,-1,31500,31600,0.997,Kediri,Nganjuk,0,0,0,0,-2,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-222,REQ-007,LST-047,Restoran/Katering,Bawang Merah,Bawang Merah,1,1050,600,1.75,1,B,A,-1,27300,29200,0.935,Kediri,Jember,0,1,0,0,1,Karung Jaring,0,1,deal_selesai
+INT-223,REQ-008,LST-023,Grosir,Jagung Pipilan,Jagung Pipilan,1,3050,950,3.211,1,C,B,-1,5000,5600,0.893,Nganjuk,Jember,0,1,0,0,-12,Karung Plastik 50 kg,0,1,deal_selesai
+INT-224,REQ-009,LST-024,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,1150,500,2.3,1,A,C,2,5900,5500,1.073,Malang,Probolinggo,0,0,0,0,10,Karung Goni,0,1,deal_selesai
+INT-225,REQ-010,LST-025,UMKM Olahan,Tomat,Tomat,1,450,850,0.529,1,A,A,0,9700,9900,0.98,Malang,Probolinggo,0,0,1,1,-1,Peti Kayu,0,1,deal_selesai
+INT-226,REQ-011,LST-101,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,900,350,2.571,1,A,A,0,33200,35900,0.925,Jember,Jember,1,1,1,0,-6,Standar Karung,0,1,deal_selesai
+INT-227,REQ-012,LST-027,Grosir,Bawang Merah,Bawang Merah,1,1050,1200,0.875,1,B,B,0,26200,27100,0.967,Blitar,Blitar,1,1,0,0,-7,Karung Goni,0,1,deal_selesai
+INT-228,REQ-013,LST-008,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,1200,1300,0.923,1,B,C,1,5300,5300,1.0,Probolinggo,Malang,0,0,0,0,-16,Karung Plastik 50 kg,0,1,deal_selesai
+INT-229,REQ-014,LST-063,UMKM Olahan,Jagung Pipilan,Gabah Kering Panen,0,3100,350,8.857,0,C,B,-1,4300,6500,0.662,Blitar,Blitar,1,0,0,0,1,Karung Plastik 50 kg,0,0,ditolak_mutu
+INT-230,REQ-015,LST-080,Restoran/Katering,Tomat,Tomat,1,800,600,1.333,1,A,A,0,8600,9700,0.887,Blitar,Banyuwangi,0,1,1,0,-5,Kardus Berlubang,0,1,deal_selesai
+INT-231,REQ-016,LST-071,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,800,600,1.333,1,C,A,-2,28700,28800,0.997,Nganjuk,Kediri,0,0,0,0,11,Standar Karung,0,1,deal_selesai
+INT-232,REQ-017,LST-047,Pasar Induk,Bawang Merah,Bawang Merah,1,1050,1000,1.05,1,B,B,0,27300,25800,1.058,Kediri,Jember,0,1,1,0,0,Karung Jaring,0,1,deal_selesai
+INT-233,REQ-018,LST-048,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3200,850,3.765,0,A,A,0,5800,6100,0.951,Banyuwangi,Blitar,0,1,0,0,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-234,REQ-019,LST-089,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,1200,250,4.8,0,B,A,-1,5300,6600,0.803,Probolinggo,Jember,0,0,0,0,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-235,REQ-020,LST-045,Grosir,Tomat,Tomat,1,700,700,1.0,1,B,A,-1,9500,9300,1.022,Probolinggo,Jember,0,1,1,0,1,Keranjang Plastik,1,1,deal_selesai
+INT-236,REQ-021,LST-006,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,200,500,0.4,1,B,B,0,26100,28600,0.913,Blitar,Blitar,1,1,0,0,-2,Karung Jaring,0,1,deal_selesai
+INT-237,REQ-022,LST-032,UMKM Olahan,Bawang Merah,Bawang Merah,1,900,200,4.5,0,A,B,1,26000,29100,0.893,Nganjuk,Malang,0,1,1,0,-1,Keranjang Plastik,0,1,deal_selesai
+INT-238,REQ-023,LST-048,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3200,200,16.0,0,A,A,0,5800,6000,0.967,Banyuwangi,Jember,0,1,1,0,-8,Karung Plastik 50 kg,0,1,deal_selesai
+INT-239,REQ-024,LST-044,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,2900,2100,1.381,1,B,A,-1,6700,5800,1.155,Blitar,Malang,0,0,1,1,-10,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-240,REQ-025,LST-100,Pasar Induk,Tomat,Tomat,1,200,1050,0.19,1,B,B,0,7300,8700,0.839,Probolinggo,Malang,0,0,0,0,9,Kardus Berlubang,0,1,deal_selesai
+INT-241,REQ-026,LST-091,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,900,600,1.5,1,B,A,-1,31500,31900,0.987,Kediri,Banyuwangi,0,0,1,1,5,Keranjang Bambu Berventilasi,1,0,ditolak_mutu
+INT-242,REQ-027,LST-097,Restoran/Katering,Bawang Merah,Bawang Merah,1,300,500,0.6,1,B,A,-1,31100,31100,1.0,Nganjuk,Malang,0,1,1,0,-5,Karung Jaring,0,0,ditolak_mutu
+INT-243,REQ-028,LST-033,Grosir,Jagung Pipilan,Jagung Pipilan,1,3350,1600,2.094,1,B,A,-1,6400,5900,1.085,Nganjuk,Blitar,0,1,1,0,-7,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-244,REQ-029,LST-029,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,4000,2100,1.905,1,B,C,1,5600,5700,0.982,Probolinggo,Malang,0,0,0,0,-9,Karung Jumbo,0,1,deal_selesai
+INT-245,REQ-030,LST-050,UMKM Olahan,Tomat,Tomat,1,750,200,3.75,0,A,B,1,9000,9100,0.989,Malang,Malang,1,0,1,1,-1,Kardus Berlubang,0,1,deal_selesai
+INT-246,REQ-031,LST-013,Restoran/Katering,Jagung Pipilan,Cabai Merah Besar,0,1300,100,13.0,0,C,A,-2,4700,34900,0.135,Banyuwangi,Blitar,0,1,1,0,-1,Curah Pikap,0,0,ditolak_mutu
+INT-247,REQ-032,LST-067,Grosir,Bawang Merah,Bawang Merah,1,350,1050,0.333,1,B,B,0,25100,27700,0.906,Kediri,Probolinggo,0,1,0,0,7,Karung Goni,0,1,deal_selesai
+INT-248,REQ-033,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1750,1.743,1,C,B,-1,5000,5200,0.962,Nganjuk,Jember,0,1,0,0,-15,Karung Plastik 50 kg,0,1,deal_selesai
+INT-249,REQ-034,LST-039,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3250,1100,2.955,1,A,B,1,5900,6600,0.894,Malang,Blitar,0,0,1,1,-3,Karung Goni,0,1,deal_selesai
+INT-250,REQ-035,LST-045,Restoran/Katering,Tomat,Tomat,1,700,600,1.167,1,B,A,-1,9500,10500,0.905,Probolinggo,Blitar,0,1,0,0,7,Keranjang Plastik,1,0,ditolak_mutu
+INT-251,REQ-036,LST-011,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,400,850,0.471,1,A,A,0,35100,28600,1.227,Probolinggo,Malang,0,0,1,1,-12,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-252,REQ-037,LST-042,Pasar Induk,Bawang Merah,Bawang Merah,1,150,950,0.158,1,A,C,2,28300,26500,1.068,Blitar,Banyuwangi,0,1,0,0,2,Karung Jaring,0,0,tidak_cocok_harga
+INT-253,REQ-038,LST-073,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,700,900,0.778,1,A,A,0,6800,6000,1.133,Kediri,Malang,0,1,0,0,7,Karung Goni,0,0,tidak_cocok_harga
+INT-254,REQ-039,LST-014,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,4200,450,9.333,0,C,A,-2,5600,6400,0.875,Blitar,Banyuwangi,0,0,1,1,-3,Karung Jumbo,0,1,deal_selesai
+INT-255,REQ-040,LST-060,Grosir,Tomat,Tomat,1,1250,600,2.083,1,B,B,0,8200,8900,0.921,Probolinggo,Banyuwangi,0,1,1,0,2,Kardus Berlubang,0,1,deal_selesai
+INT-256,REQ-041,LST-028,Pasar Induk,Jagung Pipilan,Cabai Merah Besar,0,3500,450,7.778,0,B,B,0,5500,31100,0.177,Jember,Nganjuk,0,0,0,0,4,Karung Goni,0,0,batal_logistik
+INT-257,REQ-042,LST-047,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,250,4.2,0,B,A,-1,27300,28800,0.948,Kediri,Nganjuk,0,1,0,0,0,Karung Jaring,0,1,deal_selesai
+INT-258,REQ-043,LST-053,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,900,600,1.5,1,B,A,-1,4900,5900,0.831,Blitar,Blitar,1,0,1,1,-10,Curah Pikap,0,1,deal_selesai
+INT-259,REQ-001,LST-006,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,200,400,0.5,1,B,B,0,26100,28300,0.922,Blitar,Nganjuk,0,1,0,0,-12,Karung Jaring,0,1,deal_selesai
+INT-260,REQ-002,LST-027,UMKM Olahan,Bawang Merah,Bawang Merah,1,1050,750,1.4,1,B,A,-1,26200,29700,0.882,Blitar,Kediri,0,1,1,0,-10,Karung Goni,0,1,deal_selesai
+INT-261,REQ-003,LST-068,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,2100,100,21.0,0,C,A,-2,4200,6300,0.667,Jember,Probolinggo,0,1,1,0,-3,Curah Pikap,0,1,deal_selesai
+INT-262,REQ-004,LST-029,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,4000,2550,1.569,1,B,A,-1,5600,5800,0.966,Probolinggo,Probolinggo,1,0,0,0,-3,Karung Jumbo,0,1,deal_selesai
+INT-263,REQ-005,LST-015,Pasar Induk,Tomat,Tomat,1,400,1200,0.333,1,A,C,2,12200,8100,1.506,Kediri,Probolinggo,0,0,0,0,-12,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-264,REQ-006,LST-022,UMKM Olahan,Bawang Merah,Cabai Merah Besar,0,200,700,0.286,1,A,A,0,28500,31600,0.902,Nganjuk,Nganjuk,1,1,0,0,-2,Karung Jaring,0,0,negosiasi_gagal
+INT-265,REQ-007,LST-037,Restoran/Katering,Bawang Merah,Bawang Merah,1,650,600,1.083,1,B,A,-1,29600,29200,1.014,Jember,Jember,1,0,0,0,-6,Karung Jaring,0,1,deal_selesai
+INT-266,REQ-008,LST-013,Grosir,Jagung Pipilan,Jagung Pipilan,1,1300,950,1.368,1,C,B,-1,4700,5600,0.839,Banyuwangi,Jember,0,1,0,0,-6,Curah Pikap,0,1,deal_selesai
+INT-267,REQ-009,LST-074,Pasar Induk,Gabah Kering Panen,Gabah Kering Panen,1,2400,500,4.8,1,A,C,2,5900,5500,1.073,Probolinggo,Probolinggo,1,1,0,0,2,Karung Plastik 50 kg,0,1,deal_selesai
+INT-268,REQ-010,LST-055,UMKM Olahan,Tomat,Tomat,1,350,850,0.412,1,B,A,-1,10600,9900,1.071,Nganjuk,Probolinggo,0,0,1,1,-1,Peti Kayu,0,0,tidak_cocok_harga
+INT-269,REQ-011,LST-036,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,550,350,1.571,1,B,A,-1,28500,35900,0.794,Malang,Jember,0,0,1,1,-7,Kardus Berlubang,0,0,ditolak_mutu
+INT-270,REQ-012,LST-047,Grosir,Bawang Merah,Bawang Merah,1,1050,1200,0.875,1,B,B,0,27300,27100,1.007,Kediri,Blitar,0,1,0,0,6,Karung Jaring,0,0,tidak_cocok_harga
+INT-271,REQ-013,LST-023,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,3050,1300,2.346,1,C,C,0,5000,5300,0.943,Nganjuk,Malang,0,1,0,0,-16,Karung Plastik 50 kg,0,1,deal_selesai
+INT-272,REQ-014,LST-099,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,900,350,2.571,1,B,B,0,6500,6500,1.0,Nganjuk,Blitar,0,1,0,0,-6,Karung Plastik 50 kg,0,1,deal_selesai
+INT-273,REQ-015,LST-035,Restoran/Katering,Tomat,Tomat,1,400,600,0.667,1,B,A,-1,9900,9700,1.021,Jember,Banyuwangi,0,1,1,0,0,Keranjang Plastik,1,0,tidak_cocok_harga
+INT-274,REQ-016,LST-031,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,900,600,1.5,1,A,A,0,38500,28800,1.337,Banyuwangi,Kediri,0,0,0,0,6,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-275,REQ-017,LST-017,Pasar Induk,Bawang Merah,Bawang Merah,1,1100,1000,1.1,1,A,B,1,26500,25800,1.027,Probolinggo,Jember,0,0,1,1,-12,Karung Goni,0,0,tidak_cocok_harga
+INT-276,REQ-018,LST-023,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,3050,850,3.588,1,C,A,-2,5000,6100,0.82,Nganjuk,Blitar,0,1,0,0,-14,Karung Plastik 50 kg,0,1,deal_selesai
+INT-277,REQ-019,LST-039,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,3250,250,13.0,0,A,A,0,5900,6600,0.894,Malang,Jember,0,0,0,0,-3,Karung Goni,0,1,deal_selesai
+INT-278,REQ-020,LST-005,Grosir,Tomat,Tomat,1,900,700,1.286,1,B,A,-1,6900,9300,0.742,Blitar,Jember,0,1,1,0,5,Keranjang Plastik,1,1,deal_selesai
+INT-279,REQ-021,LST-046,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,800,500,1.6,1,B,B,0,26500,28600,0.927,Jember,Blitar,0,1,0,0,2,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-280,REQ-022,LST-007,UMKM Olahan,Bawang Merah,Bawang Merah,1,450,200,2.25,0,B,B,0,27100,29100,0.931,Jember,Malang,0,0,1,1,-2,Karung Goni,0,1,deal_selesai
+INT-281,REQ-023,LST-038,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3500,200,17.5,0,B,A,-1,5400,6000,0.9,Nganjuk,Jember,0,0,1,1,-3,Karung Goni,0,0,ditolak_mutu
+INT-282,REQ-024,LST-084,Grosir,Gabah Kering Panen,Gabah Kering Panen,1,1350,2100,0.643,1,B,A,-1,5300,5800,0.914,Blitar,Malang,0,0,1,1,-9,Karung Goni,0,0,ditolak_mutu
+INT-283,REQ-025,LST-060,Pasar Induk,Tomat,Tomat,1,1250,1050,1.19,1,B,B,0,8200,8700,0.943,Probolinggo,Malang,0,1,0,0,5,Kardus Berlubang,0,1,deal_selesai
+INT-284,REQ-026,LST-056,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,800,600,1.333,1,B,A,-1,33600,31900,1.053,Malang,Banyuwangi,0,0,1,1,1,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-285,REQ-027,LST-077,Restoran/Katering,Bawang Merah,Bawang Merah,1,750,500,1.5,1,A,A,0,31200,31100,1.003,Banyuwangi,Malang,0,1,1,0,-1,Keranjang Plastik,0,1,deal_selesai
+INT-286,REQ-028,LST-043,Grosir,Jagung Pipilan,Jagung Pipilan,1,1650,1600,1.031,1,A,A,0,6800,5900,1.153,Malang,Blitar,0,1,1,0,-4,Curah Pikap,0,1,deal_selesai
+INT-287,REQ-029,LST-051,Pasar Induk,Cabai Merah Besar,Gabah Kering Panen,0,500,2100,0.238,1,B,C,1,28100,5700,4.93,Probolinggo,Malang,0,0,0,0,-12,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-288,REQ-030,LST-065,UMKM Olahan,Tomat,Tomat,1,850,200,4.25,0,C,B,-1,8800,9100,0.967,Probolinggo,Malang,0,0,1,1,-4,Peti Kayu,0,1,deal_selesai
+INT-289,REQ-031,LST-096,Restoran/Katering,Cabai Merah Besar,Cabai Merah Besar,1,650,100,6.5,0,A,A,0,34600,34900,0.991,Probolinggo,Blitar,0,0,1,1,6,Karung Jaring,0,1,deal_selesai
+INT-290,REQ-032,LST-020,Grosir,Tomat,Bawang Merah,0,200,1050,0.19,1,A,B,1,12500,27700,0.451,Blitar,Probolinggo,0,1,0,0,-1,Keranjang Plastik,1,0,negosiasi_gagal
+INT-291,REQ-033,LST-013,Pasar Induk,Jagung Pipilan,Jagung Pipilan,1,1300,1750,0.743,1,C,B,-1,4700,5200,0.904,Banyuwangi,Jember,0,1,0,0,-9,Curah Pikap,0,0,ditolak_mutu
+INT-292,REQ-034,LST-039,UMKM Olahan,Gabah Kering Panen,Gabah Kering Panen,1,3250,1100,2.955,1,A,B,1,5900,6600,0.894,Malang,Blitar,0,0,1,1,-3,Karung Goni,0,1,deal_selesai
+INT-293,REQ-035,LST-075,Restoran/Katering,Tomat,Tomat,1,1100,600,1.833,1,A,A,0,12400,10500,1.181,Banyuwangi,Blitar,0,0,0,0,7,Peti Kayu,0,0,tidak_cocok_harga
+INT-294,REQ-036,LST-026,Grosir,Cabai Merah Besar,Cabai Merah Besar,1,250,850,0.294,1,C,A,-2,23700,28600,0.829,Probolinggo,Malang,0,0,1,1,-5,Kardus Berlubang,0,0,ditolak_mutu
+INT-295,REQ-037,LST-002,Pasar Induk,Bawang Merah,Bawang Merah,1,1200,950,1.263,1,A,C,2,35600,26500,1.343,Nganjuk,Banyuwangi,0,1,0,0,-10,Keranjang Plastik,0,1,deal_selesai
+INT-296,REQ-038,LST-043,UMKM Olahan,Jagung Pipilan,Jagung Pipilan,1,1650,900,1.833,1,A,A,0,6800,6000,1.133,Malang,Malang,1,1,0,0,6,Curah Pikap,0,1,deal_selesai
+INT-297,REQ-039,LST-044,Restoran/Katering,Gabah Kering Panen,Gabah Kering Panen,1,2900,450,6.444,0,B,A,-1,6700,6400,1.047,Blitar,Banyuwangi,0,0,1,1,0,Karung Plastik 50 kg,0,0,tidak_cocok_harga
+INT-298,REQ-040,LST-070,Grosir,Tomat,Tomat,1,900,600,1.5,1,A,B,1,10200,8900,1.146,Jember,Banyuwangi,0,1,1,0,0,Kardus Berlubang,0,1,deal_selesai
+INT-299,REQ-041,LST-091,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,900,450,2.0,1,B,B,0,31500,31100,1.013,Kediri,Nganjuk,0,0,0,0,5,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-300,REQ-042,LST-092,UMKM Olahan,Bawang Merah,Bawang Merah,1,650,250,2.6,0,C,A,-2,21500,28800,0.747,Malang,Nganjuk,0,1,0,0,-12,Karung Jaring,0,1,deal_selesai
+INT-301,REQ-043,LST-018,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,3150,600,5.25,0,A,A,0,7000,5900,1.186,Nganjuk,Blitar,0,1,1,0,-6,Curah Pikap,0,1,deal_selesai
+INT-302,REQ-001,LST-001,Pasar Induk,Cabai Merah Besar,Cabai Merah Besar,1,750,400,1.875,1,B,B,0,30500,28300,1.078,Probolinggo,Nganjuk,0,0,0,0,-9,Keranjang Bambu Berventilasi,1,1,deal_selesai
+INT-303,REQ-002,LST-037,UMKM Olahan,Bawang Merah,Bawang Merah,1,650,750,0.867,1,B,A,-1,29600,29700,0.997,Jember,Kediri,0,0,1,1,-4,Karung Jaring,0,0,ditolak_mutu
+INT-304,REQ-003,LST-008,Restoran/Katering,Jagung Pipilan,Jagung Pipilan,1,1200,100,12.0,0,B,A,-1,5300,6300,0.841,Probolinggo,Probolinggo,1,0,1,1,-7,Karung Plastik 50 kg,0,1,deal_selesai
+INT-305,REQ-004,LST-095,Grosir,Tomat,Gabah Kering Panen,0,250,2550,0.098,1,A,A,0,10700,5800,1.845,Kediri,Probolinggo,0,1,0,0,-8,Kardus Berlubang,0,0,tidak_cocok_harga
+INT-306,REQ-005,LST-041,Pasar Induk,Cabai Merah Besar,Tomat,0,700,1200,0.583,1,A,C,2,34600,8100,4.272,Jember,Probolinggo,0,0,0,0,-9,Keranjang Bambu Berventilasi,1,0,tidak_cocok_harga
+INT-307,REQ-006,LST-056,UMKM Olahan,Cabai Merah Besar,Cabai Merah Besar,1,800,700,1.143,1,B,A,-1,33600,31600,1.063,Malang,Nganjuk,0,0,0,0,-6,Kardus Berlubang,0,1,deal_selesai

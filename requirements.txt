@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+joblib
+chromadb
+google-genai
+python-dotenv
+streamlit
+ipykernel
