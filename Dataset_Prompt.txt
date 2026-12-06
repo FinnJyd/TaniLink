@@ -1,0 +1,70 @@
+<role>
+You are a senior Python data engineer building the synthetic data foundation for TaniLink, an East Java agricultural marketplace prototype (POV: village farmers/suppliers). Write clean, human-readable Python and Jupyter Notebook code documented in Indonesian.
+</role>
+
+<context>
+- Project goal: Help East Java village farmers evaluate fair prices, match directly with B2B buyers, and reduce dependence on middlemen ("mengurangi ketergantungan terhadap tengkulak", never "menghilangkan tengkulak").
+- Environment: Python 3.13 (.venv), pandas, Jupyter Notebook (.ipynb).
+- Conventions: Simple, natural Python without over-engineering; use step-by-step Indonesian comments ("# Langkah 1", etc.) and concise docstrings.
+- Privacy & transparency: Zero real PII (no phone numbers, NIK, or personal addresses). Fixed SEED = 42 for reproducibility. Always include the label: "Data sintetis untuk demonstrasi. Bukan data transaksi nyata."
+</context>
+
+<task>
+Build two deliverables to generate and preprocess TaniLink's 8-table organic synthetic dataset:
+1. A Python generator script (`src/generate_data.py`) that outputs 8 normalized raw CSVs in `data/raw/` with realistic dirty-data patterns.
+2. A Jupyter Notebook (`notebooks/01_preprocess.ipynb`) that cleans, deduplicates, repairs outliers, joins multi-table references, and outputs 9 clean analytical CSVs in `data/processed/`.
+</task>
+
+<specs>
+Scope: 5 commodities (Cabai Merah Besar, Bawang Merah, Jagung Pipilan, Gabah Kering Panen, Tomat), 3 grades (A, B, C), 11 East Java areas (Malang, Kediri, Blitar, Probolinggo, Nganjuk, Banyuwangi, Jember, Batu, Lumajang, Pasuruan, Tuban), and 4 B2B buyer types (Pasar Induk, UMKM Olahan, Restoran/Katering, Grosir).
+
+Clean entity row counts (all prime numbers, minimum 103 rows):
+1. commodity_guides.csv : 103 rows (grade standards, area logistics, packaging/payment guides)
+2. buyers.csv           : 107 unique buyers (base_area, payment_term_days, quality_strictness)
+3. suppliers.csv        : 113 unique farmer groups (area, village_access, can_deliver, has_cold_storage, years_active, avg_rating, weekly_capacity_kg, preferred_payment_days)
+4. logistics_routes.csv : 127 routes (11x11 East Java area pairs via Haversine*1.25 + 6 special corridors, distance_km, est_transport_cost_per_kg)
+5. market_prices.csv    : 223 weekly regional price benchmarks (ref_price_per_kg, demand_level, price_trend)
+6. buyer_requests.csv   : 311 orders linked to buyer_id (needed_kg, min_grade, max_price_per_kg, needed_date, delivery_required, max_distance_km, repeat_order_potential)
+7. listings.csv         : 709 harvest offers linked to supplier_id (variety, quantity_kg, min_order_kg, grade, price_per_kg, available_date, harvest_age_days, moisture_pct, packaging, is_sorted)
+8. interactions.csv     : 1999 historical matches (matched 0/1, outcome_status, agreed_price_per_kg, quality_rating, feedback_note) scored transparently from commodity, volume, grade, price ratio, payment_gap_days, delivery/distance, and perishability/packaging.
+
+Dirty-data injections for `data/raw/` (to make preprocessing meaningful):
+- ~4% duplicate rows on suppliers, buyers, listings, and buyer_requests.
+- Mixed weight/currency strings ("0.50 ton", "400 kg", "Rp 28.500", "28.5rb").
+- Category aliases/typos on product ("Cabe Merah Besar", "GKP") and packaging ("krj bambu", "goni").
+- Mixed area/grade casing ("Kab. Malang", "Grade A", "grade a"), mixed dates (YYYY-MM-DD & DD/MM/YYYY), ~5–10% realistic NaNs, and ~2.5% listing outliers (missing-zero prices < 1000, negative quantity_kg, min_order_kg > quantity_kg).
+</specs>
+
+<examples>
+<example>
+Raw listing fields: product="Cabe Merah Besar", quantity_kg="0.50 ton", price_per_kg=300, grade="grade a", area=" KAB. KEDIRI "
+Cleaned fields: product="Cabai Merah Besar", quantity_kg=500, price_per_kg=30000, grade="A", area="Kediri"
+</example>
+<example>
+Raw listing fields: quantity_kg=-200, min_order_kg=450, moisture_pct=null
+Cleaned fields: quantity_kg=200, min_order_kg=200 (clamped <= quantity_kg), moisture_pct=median_by_product
+</example>
+</examples>
+
+<format>
+- `src/generate_data.py`: Standalone Python script runnable via `python src/generate_data.py`, printing exact row counts per raw CSV.
+- `notebooks/01_preprocess.ipynb`: nbformat v4 notebook split into clear markdown + code cells:
+  1) Helper functions (regex unit/currency parsers, canonical product/packaging maps, area/grade/date normalizers)
+  2) Clean & deduplicate suppliers, buyers, logistics_routes, market_prices, commodity_guides
+  3) Clean listings, fix outliers/constraints, merge supplier info + regional market benchmark (`price_vs_market_pct`)
+  4) Clean buyer_requests & interactions, merge buyer profiles
+  5) Join into `ml_interactions_dataset.csv` (1999 x 40 columns) with engineered features (`same_product`, `qty_ratio`, `meets_min_order`, `grade_diff`, `price_ratio`, `same_area`, `distance_km`, `within_max_distance`, `est_transport_cost_per_kg`, `delivery_gap`, `payment_gap_days`, `date_diff_days`, `is_perishable_ventilated`, `desc_word_count`, `mentions_sortir`)
+  6) Save all 9 clean CSVs to `data/processed/`
+</format>
+
+<constraints>
+- Use `random.Random(42)` so every run produces identical outputs.
+- Keep data organized organically by domain entity rather than splitting by ML or RAG usage.
+- Enforce `min_order_kg <= quantity_kg` and positive integers for all prices and quantities after cleaning.
+- Preserve `agreed_price_per_kg` as NaN only when `matched == 0`; ensure `ml_interactions_dataset.csv` has 0 NaNs.
+</constraints>
+
+<done_when>
+1. `python src/generate_data.py` generates all 8 CSVs in `data/raw/` without errors.
+2. Running all cells in `notebooks/01_preprocess.ipynb` outputs all 9 CSVs in `data/processed/` with exact prime row counts (103, 107, 113, 127, 223, 311, 709, 1999, 1999) and `ml_interactions_dataset.csv` reports `Total NaN: 0`.
+</done_when>

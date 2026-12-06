@@ -1,0 +1,224 @@
+market_id,product,area,price_date,ref_price_per_kg,demand_level,price_trend,market_note
+MKT-001,Cabai Merah Besar,Malang,2026-11-10,29700,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Malang pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-002,Cabai Merah Besar,Kediri,2026-11-10,28300,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Kediri pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-003,Cabai Merah Besar,Blitar,2026-11-10,28600,Sedang,Stabil,Harga acuan Cabai Merah Besar di Blitar pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-004,Cabai Merah Besar,Probolinggo,2026-11-10,30500,Sedang,Stabil,Harga acuan Cabai Merah Besar di Probolinggo pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-005,Cabai Merah Besar,Nganjuk,2026-11-10,30700,Sedang,Stabil,Harga acuan Cabai Merah Besar di Nganjuk pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-006,Cabai Merah Besar,Banyuwangi,2026-11-10,28000,Tinggi,Turun,Harga acuan Cabai Merah Besar di Banyuwangi pada 2026-11-10 cenderung turun dengan permintaan tinggi.
+MKT-007,Cabai Merah Besar,Jember,2026-11-10,31200,Sedang,Stabil,Harga acuan Cabai Merah Besar di Jember pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-008,Cabai Merah Besar,Batu,2026-11-10,30800,Sedang,Stabil,Harga acuan Cabai Merah Besar di Batu pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-009,Cabai Merah Besar,Lumajang,2026-11-10,29400,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Lumajang pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-010,Cabai Merah Besar,Pasuruan,2026-11-10,28700,Sedang,Turun,Harga acuan Cabai Merah Besar di Pasuruan pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-011,Cabai Merah Besar,Tuban,2026-11-10,30900,Tinggi,Naik,Harga acuan Cabai Merah Besar di Tuban pada 2026-11-10 cenderung naik dengan permintaan tinggi.
+MKT-012,Bawang Merah,Malang,2026-11-10,26000,Sedang,Naik,Harga acuan Bawang Merah di Malang pada 2026-11-10 cenderung naik dengan permintaan sedang.
+MKT-013,Bawang Merah,Kediri,2026-11-10,28700,Tinggi,Stabil,Harga acuan Bawang Merah di Kediri pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-014,Bawang Merah,Blitar,2026-11-10,29000,Tinggi,Naik,Harga acuan Bawang Merah di Blitar pada 2026-11-10 cenderung naik dengan permintaan tinggi.
+MKT-015,Bawang Merah,Probolinggo,2026-11-10,27000,Rendah,Naik,Harga acuan Bawang Merah di Probolinggo pada 2026-11-10 cenderung naik dengan permintaan rendah.
+MKT-016,Bawang Merah,Nganjuk,2026-11-10,27500,Tinggi,Stabil,Harga acuan Bawang Merah di Nganjuk pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-017,Bawang Merah,Banyuwangi,2026-11-10,26100,Rendah,Naik,Harga acuan Bawang Merah di Banyuwangi pada 2026-11-10 cenderung naik dengan permintaan rendah.
+MKT-018,Bawang Merah,Jember,2026-11-10,27600,Tinggi,Stabil,Harga acuan Bawang Merah di Jember pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-019,Bawang Merah,Batu,2026-11-10,27300,Tinggi,Turun,Harga acuan Bawang Merah di Batu pada 2026-11-10 cenderung turun dengan permintaan tinggi.
+MKT-020,Bawang Merah,Lumajang,2026-11-10,28000,Rendah,Naik,Harga acuan Bawang Merah di Lumajang pada 2026-11-10 cenderung naik dengan permintaan rendah.
+MKT-021,Bawang Merah,Pasuruan,2026-11-10,26100,Sedang,Naik,Harga acuan Bawang Merah di Pasuruan pada 2026-11-10 cenderung naik dengan permintaan sedang.
+MKT-022,Bawang Merah,Tuban,2026-11-10,26900,Sedang,Turun,Harga acuan Bawang Merah di Tuban pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-023,Jagung Pipilan,Malang,2026-11-10,5600,Tinggi,Naik,Harga acuan Jagung Pipilan di Malang pada 2026-11-10 cenderung naik dengan permintaan tinggi.
+MKT-024,Jagung Pipilan,Kediri,2026-11-10,5300,Rendah,Turun,Harga acuan Jagung Pipilan di Kediri pada 2026-11-10 cenderung turun dengan permintaan rendah.
+MKT-025,Jagung Pipilan,Blitar,2026-11-10,5500,Rendah,Turun,Harga acuan Jagung Pipilan di Blitar pada 2026-11-10 cenderung turun dengan permintaan rendah.
+MKT-026,Jagung Pipilan,Probolinggo,2026-11-10,5700,Sedang,Turun,Harga acuan Jagung Pipilan di Probolinggo pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-027,Jagung Pipilan,Nganjuk,2026-11-10,5700,Tinggi,Stabil,Harga acuan Jagung Pipilan di Nganjuk pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-028,Jagung Pipilan,Banyuwangi,2026-11-10,5400,Sedang,Turun,Harga acuan Jagung Pipilan di Banyuwangi pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-029,Jagung Pipilan,Jember,2026-11-10,5600,Sedang,Stabil,Harga acuan Jagung Pipilan di Jember pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-030,Jagung Pipilan,Batu,2026-11-10,5800,Sedang,Turun,Harga acuan Jagung Pipilan di Batu pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-031,Jagung Pipilan,Lumajang,2026-11-10,5600,Rendah,Stabil,Harga acuan Jagung Pipilan di Lumajang pada 2026-11-10 cenderung stabil dengan permintaan rendah.
+MKT-032,Jagung Pipilan,Pasuruan,2026-11-10,5300,Sedang,Stabil,Harga acuan Jagung Pipilan di Pasuruan pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-033,Jagung Pipilan,Tuban,2026-11-10,5900,Tinggi,Stabil,Harga acuan Jagung Pipilan di Tuban pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-034,Gabah Kering Panen,Malang,2026-11-10,6400,Sedang,Stabil,Harga acuan Gabah Kering Panen di Malang pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-035,Gabah Kering Panen,Kediri,2026-11-10,5900,Rendah,Stabil,Harga acuan Gabah Kering Panen di Kediri pada 2026-11-10 cenderung stabil dengan permintaan rendah.
+MKT-036,Gabah Kering Panen,Blitar,2026-11-10,5900,Tinggi,Turun,Harga acuan Gabah Kering Panen di Blitar pada 2026-11-10 cenderung turun dengan permintaan tinggi.
+MKT-037,Gabah Kering Panen,Probolinggo,2026-11-10,5900,Tinggi,Stabil,Harga acuan Gabah Kering Panen di Probolinggo pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-038,Gabah Kering Panen,Nganjuk,2026-11-10,5600,Rendah,Turun,Harga acuan Gabah Kering Panen di Nganjuk pada 2026-11-10 cenderung turun dengan permintaan rendah.
+MKT-039,Gabah Kering Panen,Banyuwangi,2026-11-10,5900,Sedang,Turun,Harga acuan Gabah Kering Panen di Banyuwangi pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-040,Gabah Kering Panen,Jember,2026-11-10,5600,Sedang,Naik,Harga acuan Gabah Kering Panen di Jember pada 2026-11-10 cenderung naik dengan permintaan sedang.
+MKT-041,Gabah Kering Panen,Batu,2026-11-10,5800,Rendah,Naik,Harga acuan Gabah Kering Panen di Batu pada 2026-11-10 cenderung naik dengan permintaan rendah.
+MKT-042,Gabah Kering Panen,Lumajang,2026-11-10,5600,Sedang,Turun,Harga acuan Gabah Kering Panen di Lumajang pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-043,Gabah Kering Panen,Pasuruan,2026-11-10,6300,Sedang,Naik,Harga acuan Gabah Kering Panen di Pasuruan pada 2026-11-10 cenderung naik dengan permintaan sedang.
+MKT-044,Gabah Kering Panen,Tuban,2026-11-10,6000,Tinggi,Stabil,Harga acuan Gabah Kering Panen di Tuban pada 2026-11-10 cenderung stabil dengan permintaan tinggi.
+MKT-045,Tomat,Malang,2026-11-10,9000,Sedang,Stabil,Harga acuan Tomat di Malang pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-046,Tomat,Kediri,2026-11-10,9300,Sedang,Turun,Harga acuan Tomat di Kediri pada 2026-11-10 cenderung turun dengan permintaan sedang.
+MKT-047,Tomat,Blitar,2026-11-10,8200,Sedang,Stabil,Harga acuan Tomat di Blitar pada 2026-11-10 cenderung stabil dengan permintaan sedang.
+MKT-048,Tomat,Probolinggo,2026-11-10,8800,Rendah,Turun,Harga acuan Tomat di Probolinggo pada 2026-11-10 cenderung turun dengan permintaan rendah.
+MKT-049,Tomat,Nganjuk,2026-11-10,8900,Rendah,Stabil,Harga acuan Tomat di Nganjuk pada 2026-11-10 cenderung stabil dengan permintaan rendah.
+MKT-050,Tomat,Banyuwangi,2026-11-10,9000,Rendah,Naik,Harga acuan Tomat di Banyuwangi pada 2026-11-10 cenderung naik dengan permintaan rendah.
+MKT-051,Tomat,Jember,2026-11-10,8400,Tinggi,Turun,Harga acuan Tomat di Jember pada 2026-11-10 cenderung turun dengan permintaan tinggi.
+MKT-052,Tomat,Batu,2026-11-10,8200,Tinggi,Naik,Harga acuan Tomat di Batu pada 2026-11-10 cenderung naik dengan permintaan tinggi.
+MKT-053,Tomat,Lumajang,2026-11-10,8800,Rendah,Stabil,Harga acuan Tomat di Lumajang pada 2026-11-10 cenderung stabil dengan permintaan rendah.
+MKT-054,Tomat,Pasuruan,2026-11-10,9000,Tinggi,Turun,Harga acuan Tomat di Pasuruan pada 2026-11-10 cenderung turun dengan permintaan tinggi.
+MKT-055,Tomat,Tuban,2026-11-10,8400,Sedang,Naik,Harga acuan Tomat di Tuban pada 2026-11-10 cenderung naik dengan permintaan sedang.
+MKT-056,Cabai Merah Besar,Malang,2026-11-17,29100,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Malang pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-057,Cabai Merah Besar,Kediri,2026-11-17,29400,Sedang,Turun,Harga acuan Cabai Merah Besar di Kediri pada 2026-11-17 cenderung turun dengan permintaan sedang.
+MKT-058,Cabai Merah Besar,Blitar,2026-11-17,31700,Sedang,Stabil,Harga acuan Cabai Merah Besar di Blitar pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-059,Cabai Merah Besar,Probolinggo,2026-11-17,29100,Rendah,Turun,Harga acuan Cabai Merah Besar di Probolinggo pada 2026-11-17 cenderung turun dengan permintaan rendah.
+MKT-060,Cabai Merah Besar,Nganjuk,2026-11-17,29900,Tinggi,Naik,Harga acuan Cabai Merah Besar di Nganjuk pada 2026-11-17 cenderung naik dengan permintaan tinggi.
+MKT-061,Cabai Merah Besar,Banyuwangi,2026-11-17,28400,Tinggi,Turun,Harga acuan Cabai Merah Besar di Banyuwangi pada 2026-11-17 cenderung turun dengan permintaan tinggi.
+MKT-062,Cabai Merah Besar,Jember,2026-11-17,28800,Rendah,Naik,Harga acuan Cabai Merah Besar di Jember pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-063,Cabai Merah Besar,Batu,2026-11-17,30800,Rendah,Naik,Harga acuan Cabai Merah Besar di Batu pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-064,Cabai Merah Besar,Lumajang,2026-11-17,30600,Sedang,Stabil,Harga acuan Cabai Merah Besar di Lumajang pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-065,Cabai Merah Besar,Pasuruan,2026-11-17,29100,Rendah,Naik,Harga acuan Cabai Merah Besar di Pasuruan pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-066,Cabai Merah Besar,Tuban,2026-11-17,31500,Rendah,Naik,Harga acuan Cabai Merah Besar di Tuban pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-067,Bawang Merah,Malang,2026-11-17,25700,Sedang,Stabil,Harga acuan Bawang Merah di Malang pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-068,Bawang Merah,Kediri,2026-11-17,26700,Rendah,Naik,Harga acuan Bawang Merah di Kediri pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-069,Bawang Merah,Blitar,2026-11-17,26900,Tinggi,Stabil,Harga acuan Bawang Merah di Blitar pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-070,Bawang Merah,Probolinggo,2026-11-17,28900,Sedang,Stabil,Harga acuan Bawang Merah di Probolinggo pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-071,Bawang Merah,Nganjuk,2026-11-17,27300,Tinggi,Stabil,Harga acuan Bawang Merah di Nganjuk pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-072,Bawang Merah,Banyuwangi,2026-11-17,27800,Rendah,Naik,Harga acuan Bawang Merah di Banyuwangi pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-073,Bawang Merah,Jember,2026-11-17,27200,Rendah,Stabil,Harga acuan Bawang Merah di Jember pada 2026-11-17 cenderung stabil dengan permintaan rendah.
+MKT-074,Bawang Merah,Batu,2026-11-17,27400,Rendah,Naik,Harga acuan Bawang Merah di Batu pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-075,Bawang Merah,Lumajang,2026-11-17,29200,Tinggi,Stabil,Harga acuan Bawang Merah di Lumajang pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-076,Bawang Merah,Pasuruan,2026-11-17,28200,Tinggi,Naik,Harga acuan Bawang Merah di Pasuruan pada 2026-11-17 cenderung naik dengan permintaan tinggi.
+MKT-077,Bawang Merah,Tuban,2026-11-17,27500,Sedang,Turun,Harga acuan Bawang Merah di Tuban pada 2026-11-17 cenderung turun dengan permintaan sedang.
+MKT-078,Jagung Pipilan,Malang,2026-11-17,5500,Rendah,Naik,Harga acuan Jagung Pipilan di Malang pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-079,Jagung Pipilan,Kediri,2026-11-17,6000,Sedang,Stabil,Harga acuan Jagung Pipilan di Kediri pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-080,Jagung Pipilan,Blitar,2026-11-17,5800,Rendah,Naik,Harga acuan Jagung Pipilan di Blitar pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-081,Jagung Pipilan,Probolinggo,2026-11-17,5600,Tinggi,Turun,Harga acuan Jagung Pipilan di Probolinggo pada 2026-11-17 cenderung turun dengan permintaan tinggi.
+MKT-082,Jagung Pipilan,Nganjuk,2026-11-17,5900,Rendah,Turun,Harga acuan Jagung Pipilan di Nganjuk pada 2026-11-17 cenderung turun dengan permintaan rendah.
+MKT-083,Jagung Pipilan,Banyuwangi,2026-11-17,5600,Tinggi,Naik,Harga acuan Jagung Pipilan di Banyuwangi pada 2026-11-17 cenderung naik dengan permintaan tinggi.
+MKT-084,Jagung Pipilan,Jember,2026-11-17,5600,Sedang,Naik,Harga acuan Jagung Pipilan di Jember pada 2026-11-17 cenderung naik dengan permintaan sedang.
+MKT-085,Jagung Pipilan,Batu,2026-11-17,5600,Sedang,Turun,Harga acuan Jagung Pipilan di Batu pada 2026-11-17 cenderung turun dengan permintaan sedang.
+MKT-086,Jagung Pipilan,Lumajang,2026-11-17,5800,Rendah,Turun,Harga acuan Jagung Pipilan di Lumajang pada 2026-11-17 cenderung turun dengan permintaan rendah.
+MKT-087,Jagung Pipilan,Pasuruan,2026-11-17,6000,Sedang,Naik,Harga acuan Jagung Pipilan di Pasuruan pada 2026-11-17 cenderung naik dengan permintaan sedang.
+MKT-088,Jagung Pipilan,Tuban,2026-11-17,5800,Tinggi,Turun,Harga acuan Jagung Pipilan di Tuban pada 2026-11-17 cenderung turun dengan permintaan tinggi.
+MKT-089,Gabah Kering Panen,Malang,2026-11-17,5900,Sedang,Stabil,Harga acuan Gabah Kering Panen di Malang pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-090,Gabah Kering Panen,Kediri,2026-11-17,5600,Rendah,Stabil,Harga acuan Gabah Kering Panen di Kediri pada 2026-11-17 cenderung stabil dengan permintaan rendah.
+MKT-091,Gabah Kering Panen,Blitar,2026-11-17,6100,Rendah,Naik,Harga acuan Gabah Kering Panen di Blitar pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-092,Gabah Kering Panen,Probolinggo,2026-11-17,6100,Tinggi,Stabil,Harga acuan Gabah Kering Panen di Probolinggo pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-093,Gabah Kering Panen,Nganjuk,2026-11-17,5700,Tinggi,Naik,Harga acuan Gabah Kering Panen di Nganjuk pada 2026-11-17 cenderung naik dengan permintaan tinggi.
+MKT-094,Gabah Kering Panen,Banyuwangi,2026-11-17,6000,Rendah,Naik,Harga acuan Gabah Kering Panen di Banyuwangi pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-095,Gabah Kering Panen,Jember,2026-11-17,6000,Rendah,Turun,Harga acuan Gabah Kering Panen di Jember pada 2026-11-17 cenderung turun dengan permintaan rendah.
+MKT-096,Gabah Kering Panen,Batu,2026-11-17,6000,Rendah,Naik,Harga acuan Gabah Kering Panen di Batu pada 2026-11-17 cenderung naik dengan permintaan rendah.
+MKT-097,Gabah Kering Panen,Lumajang,2026-11-17,6100,Tinggi,Stabil,Harga acuan Gabah Kering Panen di Lumajang pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-098,Gabah Kering Panen,Pasuruan,2026-11-17,5800,Tinggi,Naik,Harga acuan Gabah Kering Panen di Pasuruan pada 2026-11-17 cenderung naik dengan permintaan tinggi.
+MKT-099,Gabah Kering Panen,Tuban,2026-11-17,6000,Tinggi,Turun,Harga acuan Gabah Kering Panen di Tuban pada 2026-11-17 cenderung turun dengan permintaan tinggi.
+MKT-100,Tomat,Malang,2026-11-17,8700,Tinggi,Stabil,Harga acuan Tomat di Malang pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-101,Tomat,Kediri,2026-11-17,8600,Sedang,Naik,Harga acuan Tomat di Kediri pada 2026-11-17 cenderung naik dengan permintaan sedang.
+MKT-102,Tomat,Blitar,2026-11-17,9200,Tinggi,Stabil,Harga acuan Tomat di Blitar pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-103,Tomat,Probolinggo,2026-11-17,8600,Tinggi,Stabil,Harga acuan Tomat di Probolinggo pada 2026-11-17 cenderung stabil dengan permintaan tinggi.
+MKT-104,Tomat,Nganjuk,2026-11-17,8500,Sedang,Naik,Harga acuan Tomat di Nganjuk pada 2026-11-17 cenderung naik dengan permintaan sedang.
+MKT-105,Tomat,Banyuwangi,2026-11-17,8400,Sedang,Stabil,Harga acuan Tomat di Banyuwangi pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-106,Tomat,Jember,2026-11-17,8400,Tinggi,Turun,Harga acuan Tomat di Jember pada 2026-11-17 cenderung turun dengan permintaan tinggi.
+MKT-107,Tomat,Batu,2026-11-17,9200,Rendah,Stabil,Harga acuan Tomat di Batu pada 2026-11-17 cenderung stabil dengan permintaan rendah.
+MKT-108,Tomat,Lumajang,2026-11-17,9100,Rendah,Stabil,Harga acuan Tomat di Lumajang pada 2026-11-17 cenderung stabil dengan permintaan rendah.
+MKT-109,Tomat,Pasuruan,2026-11-17,8400,Sedang,Stabil,Harga acuan Tomat di Pasuruan pada 2026-11-17 cenderung stabil dengan permintaan sedang.
+MKT-110,Tomat,Tuban,2026-11-17,8500,Sedang,Turun,Harga acuan Tomat di Tuban pada 2026-11-17 cenderung turun dengan permintaan sedang.
+MKT-111,Cabai Merah Besar,Malang,2026-11-24,31100,Rendah,Stabil,Harga acuan Cabai Merah Besar di Malang pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-112,Cabai Merah Besar,Kediri,2026-11-24,28800,Rendah,Naik,Harga acuan Cabai Merah Besar di Kediri pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-113,Cabai Merah Besar,Blitar,2026-11-24,29700,Rendah,Naik,Harga acuan Cabai Merah Besar di Blitar pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-114,Cabai Merah Besar,Probolinggo,2026-11-24,30000,Tinggi,Turun,Harga acuan Cabai Merah Besar di Probolinggo pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-115,Cabai Merah Besar,Nganjuk,2026-11-24,30900,Sedang,Turun,Harga acuan Cabai Merah Besar di Nganjuk pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-116,Cabai Merah Besar,Banyuwangi,2026-11-24,28500,Sedang,Turun,Harga acuan Cabai Merah Besar di Banyuwangi pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-117,Cabai Merah Besar,Jember,2026-11-24,31900,Rendah,Turun,Harga acuan Cabai Merah Besar di Jember pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-118,Cabai Merah Besar,Batu,2026-11-24,28100,Sedang,Naik,Harga acuan Cabai Merah Besar di Batu pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-119,Cabai Merah Besar,Lumajang,2026-11-24,28500,Tinggi,Naik,Harga acuan Cabai Merah Besar di Lumajang pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-120,Cabai Merah Besar,Pasuruan,2026-11-24,31800,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Pasuruan pada 2026-11-24 cenderung stabil dengan permintaan tinggi.
+MKT-121,Cabai Merah Besar,Tuban,2026-11-24,27900,Tinggi,Turun,Harga acuan Cabai Merah Besar di Tuban pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-122,Bawang Merah,Malang,2026-11-24,28700,Sedang,Turun,Harga acuan Bawang Merah di Malang pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-123,Bawang Merah,Kediri,2026-11-24,25900,Rendah,Naik,Harga acuan Bawang Merah di Kediri pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-124,Bawang Merah,Blitar,2026-11-24,26600,Rendah,Stabil,Harga acuan Bawang Merah di Blitar pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-125,Bawang Merah,Probolinggo,2026-11-24,29400,Sedang,Naik,Harga acuan Bawang Merah di Probolinggo pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-126,Bawang Merah,Nganjuk,2026-11-24,28900,Rendah,Naik,Harga acuan Bawang Merah di Nganjuk pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-127,Bawang Merah,Banyuwangi,2026-11-24,28000,Rendah,Turun,Harga acuan Bawang Merah di Banyuwangi pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-128,Bawang Merah,Jember,2026-11-24,26900,Tinggi,Naik,Harga acuan Bawang Merah di Jember pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-129,Bawang Merah,Batu,2026-11-24,28200,Sedang,Turun,Harga acuan Bawang Merah di Batu pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-130,Bawang Merah,Lumajang,2026-11-24,26700,Tinggi,Turun,Harga acuan Bawang Merah di Lumajang pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-131,Bawang Merah,Pasuruan,2026-11-24,25600,Tinggi,Naik,Harga acuan Bawang Merah di Pasuruan pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-132,Bawang Merah,Tuban,2026-11-24,29200,Rendah,Stabil,Harga acuan Bawang Merah di Tuban pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-133,Jagung Pipilan,Malang,2026-11-24,5700,Sedang,Turun,Harga acuan Jagung Pipilan di Malang pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-134,Jagung Pipilan,Kediri,2026-11-24,5700,Tinggi,Naik,Harga acuan Jagung Pipilan di Kediri pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-135,Jagung Pipilan,Blitar,2026-11-24,5400,Sedang,Naik,Harga acuan Jagung Pipilan di Blitar pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-136,Jagung Pipilan,Probolinggo,2026-11-24,6000,Rendah,Stabil,Harga acuan Jagung Pipilan di Probolinggo pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-137,Jagung Pipilan,Nganjuk,2026-11-24,5400,Sedang,Turun,Harga acuan Jagung Pipilan di Nganjuk pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-138,Jagung Pipilan,Banyuwangi,2026-11-24,5300,Sedang,Turun,Harga acuan Jagung Pipilan di Banyuwangi pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-139,Jagung Pipilan,Jember,2026-11-24,5300,Tinggi,Turun,Harga acuan Jagung Pipilan di Jember pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-140,Jagung Pipilan,Batu,2026-11-24,5300,Sedang,Stabil,Harga acuan Jagung Pipilan di Batu pada 2026-11-24 cenderung stabil dengan permintaan sedang.
+MKT-141,Jagung Pipilan,Lumajang,2026-11-24,5400,Tinggi,Stabil,Harga acuan Jagung Pipilan di Lumajang pada 2026-11-24 cenderung stabil dengan permintaan tinggi.
+MKT-142,Jagung Pipilan,Pasuruan,2026-11-24,5500,Tinggi,Naik,Harga acuan Jagung Pipilan di Pasuruan pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-143,Jagung Pipilan,Tuban,2026-11-24,5400,Rendah,Stabil,Harga acuan Jagung Pipilan di Tuban pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-144,Gabah Kering Panen,Malang,2026-11-24,5700,Rendah,Turun,Harga acuan Gabah Kering Panen di Malang pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-145,Gabah Kering Panen,Kediri,2026-11-24,5800,Rendah,Naik,Harga acuan Gabah Kering Panen di Kediri pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-146,Gabah Kering Panen,Blitar,2026-11-24,6200,Sedang,Stabil,Harga acuan Gabah Kering Panen di Blitar pada 2026-11-24 cenderung stabil dengan permintaan sedang.
+MKT-147,Gabah Kering Panen,Probolinggo,2026-11-24,6000,Rendah,Stabil,Harga acuan Gabah Kering Panen di Probolinggo pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-148,Gabah Kering Panen,Nganjuk,2026-11-24,6200,Sedang,Stabil,Harga acuan Gabah Kering Panen di Nganjuk pada 2026-11-24 cenderung stabil dengan permintaan sedang.
+MKT-149,Gabah Kering Panen,Banyuwangi,2026-11-24,6100,Rendah,Turun,Harga acuan Gabah Kering Panen di Banyuwangi pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-150,Gabah Kering Panen,Jember,2026-11-24,5900,Sedang,Naik,Harga acuan Gabah Kering Panen di Jember pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-151,Gabah Kering Panen,Batu,2026-11-24,5900,Rendah,Turun,Harga acuan Gabah Kering Panen di Batu pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-152,Gabah Kering Panen,Lumajang,2026-11-24,5800,Rendah,Turun,Harga acuan Gabah Kering Panen di Lumajang pada 2026-11-24 cenderung turun dengan permintaan rendah.
+MKT-153,Gabah Kering Panen,Pasuruan,2026-11-24,6000,Sedang,Turun,Harga acuan Gabah Kering Panen di Pasuruan pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-154,Gabah Kering Panen,Tuban,2026-11-24,6200,Sedang,Naik,Harga acuan Gabah Kering Panen di Tuban pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-155,Tomat,Malang,2026-11-24,8400,Tinggi,Naik,Harga acuan Tomat di Malang pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-156,Tomat,Kediri,2026-11-24,8900,Sedang,Turun,Harga acuan Tomat di Kediri pada 2026-11-24 cenderung turun dengan permintaan sedang.
+MKT-157,Tomat,Blitar,2026-11-24,8600,Sedang,Naik,Harga acuan Tomat di Blitar pada 2026-11-24 cenderung naik dengan permintaan sedang.
+MKT-158,Tomat,Probolinggo,2026-11-24,9300,Rendah,Naik,Harga acuan Tomat di Probolinggo pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-159,Tomat,Nganjuk,2026-11-24,8200,Tinggi,Turun,Harga acuan Tomat di Nganjuk pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-160,Tomat,Banyuwangi,2026-11-24,9100,Rendah,Naik,Harga acuan Tomat di Banyuwangi pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-161,Tomat,Jember,2026-11-24,8800,Tinggi,Turun,Harga acuan Tomat di Jember pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-162,Tomat,Batu,2026-11-24,9000,Tinggi,Turun,Harga acuan Tomat di Batu pada 2026-11-24 cenderung turun dengan permintaan tinggi.
+MKT-163,Tomat,Lumajang,2026-11-24,8500,Rendah,Naik,Harga acuan Tomat di Lumajang pada 2026-11-24 cenderung naik dengan permintaan rendah.
+MKT-164,Tomat,Pasuruan,2026-11-24,8600,Tinggi,Naik,Harga acuan Tomat di Pasuruan pada 2026-11-24 cenderung naik dengan permintaan tinggi.
+MKT-165,Tomat,Tuban,2026-11-24,9000,Rendah,Stabil,Harga acuan Tomat di Tuban pada 2026-11-24 cenderung stabil dengan permintaan rendah.
+MKT-166,Cabai Merah Besar,Malang,2026-12-01,31500,Rendah,Turun,Harga acuan Cabai Merah Besar di Malang pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-167,Cabai Merah Besar,Kediri,2026-12-01,28900,Tinggi,Naik,Harga acuan Cabai Merah Besar di Kediri pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-168,Cabai Merah Besar,Blitar,2026-12-01,28900,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Blitar pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-169,Cabai Merah Besar,Probolinggo,2026-12-01,28000,Rendah,Turun,Harga acuan Cabai Merah Besar di Probolinggo pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-170,Cabai Merah Besar,Nganjuk,2026-12-01,28800,Tinggi,Stabil,Harga acuan Cabai Merah Besar di Nganjuk pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-171,Cabai Merah Besar,Banyuwangi,2026-12-01,31600,Sedang,Naik,Harga acuan Cabai Merah Besar di Banyuwangi pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-172,Cabai Merah Besar,Jember,2026-12-01,31500,Tinggi,Turun,Harga acuan Cabai Merah Besar di Jember pada 2026-12-01 cenderung turun dengan permintaan tinggi.
+MKT-173,Cabai Merah Besar,Batu,2026-12-01,28400,Sedang,Stabil,Harga acuan Cabai Merah Besar di Batu pada 2026-12-01 cenderung stabil dengan permintaan sedang.
+MKT-174,Cabai Merah Besar,Lumajang,2026-12-01,29100,Tinggi,Turun,Harga acuan Cabai Merah Besar di Lumajang pada 2026-12-01 cenderung turun dengan permintaan tinggi.
+MKT-175,Cabai Merah Besar,Pasuruan,2026-12-01,29200,Sedang,Naik,Harga acuan Cabai Merah Besar di Pasuruan pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-176,Cabai Merah Besar,Tuban,2026-12-01,28500,Sedang,Stabil,Harga acuan Cabai Merah Besar di Tuban pada 2026-12-01 cenderung stabil dengan permintaan sedang.
+MKT-177,Bawang Merah,Malang,2026-12-01,28100,Tinggi,Naik,Harga acuan Bawang Merah di Malang pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-178,Bawang Merah,Kediri,2026-12-01,28800,Rendah,Turun,Harga acuan Bawang Merah di Kediri pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-179,Bawang Merah,Blitar,2026-12-01,26300,Tinggi,Stabil,Harga acuan Bawang Merah di Blitar pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-180,Bawang Merah,Probolinggo,2026-12-01,27200,Sedang,Stabil,Harga acuan Bawang Merah di Probolinggo pada 2026-12-01 cenderung stabil dengan permintaan sedang.
+MKT-181,Bawang Merah,Nganjuk,2026-12-01,26400,Sedang,Naik,Harga acuan Bawang Merah di Nganjuk pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-182,Bawang Merah,Banyuwangi,2026-12-01,27800,Tinggi,Stabil,Harga acuan Bawang Merah di Banyuwangi pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-183,Bawang Merah,Jember,2026-12-01,27700,Tinggi,Stabil,Harga acuan Bawang Merah di Jember pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-184,Bawang Merah,Batu,2026-12-01,27700,Rendah,Stabil,Harga acuan Bawang Merah di Batu pada 2026-12-01 cenderung stabil dengan permintaan rendah.
+MKT-185,Bawang Merah,Lumajang,2026-12-01,28900,Sedang,Naik,Harga acuan Bawang Merah di Lumajang pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-186,Bawang Merah,Pasuruan,2026-12-01,28900,Rendah,Naik,Harga acuan Bawang Merah di Pasuruan pada 2026-12-01 cenderung naik dengan permintaan rendah.
+MKT-187,Bawang Merah,Tuban,2026-12-01,28900,Tinggi,Turun,Harga acuan Bawang Merah di Tuban pada 2026-12-01 cenderung turun dengan permintaan tinggi.
+MKT-188,Jagung Pipilan,Malang,2026-12-01,5800,Tinggi,Naik,Harga acuan Jagung Pipilan di Malang pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-189,Jagung Pipilan,Kediri,2026-12-01,5500,Sedang,Turun,Harga acuan Jagung Pipilan di Kediri pada 2026-12-01 cenderung turun dengan permintaan sedang.
+MKT-190,Jagung Pipilan,Blitar,2026-12-01,6000,Rendah,Turun,Harga acuan Jagung Pipilan di Blitar pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-191,Jagung Pipilan,Probolinggo,2026-12-01,5300,Tinggi,Stabil,Harga acuan Jagung Pipilan di Probolinggo pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-192,Jagung Pipilan,Nganjuk,2026-12-01,5800,Tinggi,Naik,Harga acuan Jagung Pipilan di Nganjuk pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-193,Jagung Pipilan,Banyuwangi,2026-12-01,5700,Sedang,Stabil,Harga acuan Jagung Pipilan di Banyuwangi pada 2026-12-01 cenderung stabil dengan permintaan sedang.
+MKT-194,Jagung Pipilan,Jember,2026-12-01,5500,Sedang,Turun,Harga acuan Jagung Pipilan di Jember pada 2026-12-01 cenderung turun dengan permintaan sedang.
+MKT-195,Jagung Pipilan,Batu,2026-12-01,5600,Rendah,Turun,Harga acuan Jagung Pipilan di Batu pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-196,Jagung Pipilan,Lumajang,2026-12-01,6000,Tinggi,Turun,Harga acuan Jagung Pipilan di Lumajang pada 2026-12-01 cenderung turun dengan permintaan tinggi.
+MKT-197,Jagung Pipilan,Pasuruan,2026-12-01,5500,Rendah,Stabil,Harga acuan Jagung Pipilan di Pasuruan pada 2026-12-01 cenderung stabil dengan permintaan rendah.
+MKT-198,Jagung Pipilan,Tuban,2026-12-01,5600,Tinggi,Naik,Harga acuan Jagung Pipilan di Tuban pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-199,Gabah Kering Panen,Malang,2026-12-01,6200,Rendah,Naik,Harga acuan Gabah Kering Panen di Malang pada 2026-12-01 cenderung naik dengan permintaan rendah.
+MKT-200,Gabah Kering Panen,Kediri,2026-12-01,6300,Sedang,Naik,Harga acuan Gabah Kering Panen di Kediri pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-201,Gabah Kering Panen,Blitar,2026-12-01,6400,Tinggi,Naik,Harga acuan Gabah Kering Panen di Blitar pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-202,Gabah Kering Panen,Probolinggo,2026-12-01,5600,Sedang,Stabil,Harga acuan Gabah Kering Panen di Probolinggo pada 2026-12-01 cenderung stabil dengan permintaan sedang.
+MKT-203,Gabah Kering Panen,Nganjuk,2026-12-01,5600,Sedang,Turun,Harga acuan Gabah Kering Panen di Nganjuk pada 2026-12-01 cenderung turun dengan permintaan sedang.
+MKT-204,Gabah Kering Panen,Banyuwangi,2026-12-01,5600,Rendah,Naik,Harga acuan Gabah Kering Panen di Banyuwangi pada 2026-12-01 cenderung naik dengan permintaan rendah.
+MKT-205,Gabah Kering Panen,Jember,2026-12-01,6000,Rendah,Stabil,Harga acuan Gabah Kering Panen di Jember pada 2026-12-01 cenderung stabil dengan permintaan rendah.
+MKT-206,Gabah Kering Panen,Batu,2026-12-01,6300,Rendah,Turun,Harga acuan Gabah Kering Panen di Batu pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-207,Gabah Kering Panen,Lumajang,2026-12-01,6200,Sedang,Naik,Harga acuan Gabah Kering Panen di Lumajang pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-208,Gabah Kering Panen,Pasuruan,2026-12-01,6200,Tinggi,Naik,Harga acuan Gabah Kering Panen di Pasuruan pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-209,Gabah Kering Panen,Tuban,2026-12-01,5500,Rendah,Turun,Harga acuan Gabah Kering Panen di Tuban pada 2026-12-01 cenderung turun dengan permintaan rendah.
+MKT-210,Tomat,Malang,2026-12-01,8300,Tinggi,Stabil,Harga acuan Tomat di Malang pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-211,Tomat,Kediri,2026-12-01,8300,Tinggi,Naik,Harga acuan Tomat di Kediri pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-212,Tomat,Blitar,2026-12-01,9100,Sedang,Naik,Harga acuan Tomat di Blitar pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-213,Tomat,Probolinggo,2026-12-01,9000,Tinggi,Stabil,Harga acuan Tomat di Probolinggo pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-214,Tomat,Nganjuk,2026-12-01,8400,Tinggi,Turun,Harga acuan Tomat di Nganjuk pada 2026-12-01 cenderung turun dengan permintaan tinggi.
+MKT-215,Tomat,Banyuwangi,2026-12-01,9100,Sedang,Naik,Harga acuan Tomat di Banyuwangi pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-216,Tomat,Jember,2026-12-01,8200,Sedang,Naik,Harga acuan Tomat di Jember pada 2026-12-01 cenderung naik dengan permintaan sedang.
+MKT-217,Tomat,Batu,2026-12-01,8800,Tinggi,Stabil,Harga acuan Tomat di Batu pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-218,Tomat,Lumajang,2026-12-01,9100,Tinggi,Naik,Harga acuan Tomat di Lumajang pada 2026-12-01 cenderung naik dengan permintaan tinggi.
+MKT-219,Tomat,Pasuruan,2026-12-01,8200,Tinggi,Stabil,Harga acuan Tomat di Pasuruan pada 2026-12-01 cenderung stabil dengan permintaan tinggi.
+MKT-220,Tomat,Tuban,2026-12-01,8700,Rendah,Stabil,Harga acuan Tomat di Tuban pada 2026-12-01 cenderung stabil dengan permintaan rendah.
+MKT-221,Cabai Merah Besar,Malang,2026-12-01,35500,Tinggi,Naik,Permintaan UMKM sambal meningkat menjelang akhir pekan.
+MKT-222,Bawang Merah,Nganjuk,2026-12-01,31500,Tinggi,Naik,Serapan pedagang besar luar kota meningkat.
+MKT-223,Tomat,Batu,2026-12-01,10500,Tinggi,Stabil,Kualitas panen dataran tinggi banyak dicari restoran.
