@@ -10,6 +10,7 @@ Catatan: Seluruh prediksi berbasis data sintetis untuk demonstrasi.
 
 from pathlib import Path
 import joblib
+import numpy as np
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -74,6 +75,9 @@ def predict_fair_price(farmer_input, model_path=DEFAULT_MODEL_PATH):
     - price_high (int): batas atas harga wajar (Rp/kg)
     - status (str): "Di Bawah Pasar", "Kompetitif", atau "Terlalu Mahal"
     - diff_pct (float): selisih persentase harga petani terhadap price_mid
+    - negotiation_margin_pct (float): rata-rata margin negosiasi historis (%)
+    - recommended_opening_price (int): saran harga buka untuk ruang negosiasi (Rp/kg)
+    - area_comparison (list[dict]): perbandingan harga acuan antar wilayah Jawa Timur
     - top_drivers (list[dict]): faktor pendorong utama harga (`feature`, `impact`)
     """
     artifact = _load_artifact(model_path)
@@ -101,9 +105,16 @@ def predict_fair_price(farmer_input, model_path=DEFAULT_MODEL_PATH):
     }])
 
     # Pastikan urutan batas bawah <= tengah <= atas selalu konsisten
-    pred_low = int(round(pipelines["low"].predict(row_df)[0], -2))
-    pred_mid = int(round(pipelines["mid"].predict(row_df)[0], -2))
-    pred_high = int(round(pipelines["high"].predict(row_df)[0], -2))
+    use_log = artifact.get("use_log_target", False)
+    raw_low = pipelines["low"].predict(row_df)[0]
+    raw_mid = pipelines["mid"].predict(row_df)[0]
+    raw_high = pipelines["high"].predict(row_df)[0]
+    if use_log:
+        raw_low, raw_mid, raw_high = np.exp(raw_low), np.exp(raw_mid), np.exp(raw_high)
+
+    pred_low = int(round(raw_low, -2))
+    pred_mid = int(round(raw_mid, -2))
+    pred_high = int(round(raw_high, -2))
     price_low, price_mid, price_high = sorted([pred_low, pred_mid, pred_high])
 
     if farmer_price < price_low:
@@ -115,13 +126,41 @@ def predict_fair_price(farmer_input, model_path=DEFAULT_MODEL_PATH):
 
     diff_pct = round(((farmer_price - price_mid) / max(1, price_mid)) * 100, 1)
 
-    top_drivers = [
+    # Susun penjelasan spesifik untuk input petani + bobot faktor utama model
+    ref_diff_pct = round(((farmer_price - ref_price) / max(1, ref_price)) * 100, 1)
+    ref_sign = "+" if ref_diff_pct > 0 else ""
+    grade_notes = {
+        "A": "Grade A (mutu tertinggi, umumnya +10–12% di atas standar)",
+        "B": "Grade B (mutu menengah, acuan standar pasar induk & UMKM)",
+        "C": "Grade C (mutu ekonomis, biasanya -10–12% di bawah standar)",
+    }
+
+    tailored_drivers = [
         {
-            "feature": _format_driver_label(item["feature"]),
-            "impact": round(float(item["importance"]) * 100, 1),
-        }
-        for item in artifact["feature_importances"][:5]
+            "feature": f"Acuan pasar {area} untuk {product}: Rp {ref_price:,}/kg (harga Anda {ref_sign}{ref_diff_pct}%)",
+            "impact": round(ref_diff_pct, 1),
+        },
+        {
+            "feature": grade_notes.get(grade, f"Grade {grade}"),
+            "impact": 12.0 if grade == "A" else (-12.0 if grade == "C" else 0.0),
+        },
+        {
+            "feature": f"Kemasan '{packaging}' & volume {quantity_kg:,} kg ({'siap antar' if can_deliver_flag else 'ambil di desa'})",
+            "impact": round(float(artifact["feature_importances"][0]["importance"]) * 100, 1),
+        },
     ]
+
+    # Hitung saran harga buka (margin negosiasi) & perbandingan harga antar wilayah
+    margin_map = artifact.get("negotiation_margin_by_product", {})
+    margin_pct = float(margin_map.get(product, 2.0))
+    recommended_opening_price = int(round(price_mid * (1 + margin_pct / 100), -2))
+
+    ref_table = artifact["market_ref_table"]
+    area_comparison = (
+        ref_table[ref_table["product"] == product]
+        .sort_values("ref_price_per_kg", ascending=False)[["area", "ref_price_per_kg"]]
+        .to_dict("records")
+    )
 
     return {
         "price_low": price_low,
@@ -129,7 +168,10 @@ def predict_fair_price(farmer_input, model_path=DEFAULT_MODEL_PATH):
         "price_high": price_high,
         "status": status,
         "diff_pct": diff_pct,
-        "top_drivers": top_drivers,
+        "negotiation_margin_pct": margin_pct,
+        "recommended_opening_price": recommended_opening_price,
+        "area_comparison": area_comparison,
+        "top_drivers": tailored_drivers,
     }
 
 
