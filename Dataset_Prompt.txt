@@ -18,6 +18,11 @@ Build two deliverables to generate and preprocess TaniLink's 8-table organic syn
 <specs>
 Scope: 5 commodities (Cabai Merah Besar, Bawang Merah, Jagung Pipilan, Gabah Kering Panen, Tomat), 3 grades (A, B, C), 11 East Java areas (Malang, Kediri, Blitar, Probolinggo, Nganjuk, Banyuwangi, Jember, Batu, Lumajang, Pasuruan, Tuban), and 4 B2B buyer types (Pasar Induk, UMKM Olahan, Restoran/Katering, Grosir).
 
+Realistic distribution & variability (avoid uniform round-robin):
+- Use weighted sampling for areas (larger agricultural hubs like Malang, Kediri, Jember, Nganjuk appear more often than Batu/Tuban) and buyer types (Pasar Induk ~34%, Grosir ~28%, UMKM Olahan ~24%, Restoran/Katering ~14%).
+- Apply regional commodity specialization (e.g., Batu/Malang lean toward Tomat/Cabai, Nganjuk/Probolinggo toward Bawang Merah, Tuban/Kediri/Blitar toward Jagung/Gabah).
+- Apply buyer-type commodity preferences (Restoran/UMKM prefer horticulture over raw grains) and varied repeat-order/interaction frequencies across buyers and requests.
+
 Clean entity row counts (all prime numbers, minimum 103 rows):
 1. commodity_guides.csv : 103 rows (grade standards, area logistics, packaging/payment guides)
 2. buyers.csv           : 107 unique buyers (base_area, payment_term_days, quality_strictness)

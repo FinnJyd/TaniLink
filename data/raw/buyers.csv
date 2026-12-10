@@ -1,112 +1,112 @@
 buyer_id,buyer_name,buyer_type,base_area,payment_term_days,quality_strictness,buyer_notes
-BUY-001,Lapak Segar Malang #1,Pasar Induk,Malang,0,Sedang,Lapak Segar Malang #1 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-002,Dapur Pangan Kediri #1,UMKM Olahan,Kediri,3,Sedang,Dapur Pangan Kediri #1 (UMKM Olahan) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-003,Dapur Kuliner Blitar #1,Restoran/Katering,Blitar,14,Tinggi,Dapur Kuliner Blitar #1 (Restoran/Katering) di Blitar. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-004,CV Pangan Raya Probolinggo #1,Grosir,Kab. Probolinggo,0,Tinggi,CV Pangan Raya Probolinggo #1 (Grosir) di Probolinggo. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-005,Lapak Segar Nganjuk #1,Pasar Induk,Nganjuk,1,Sedang,Lapak Segar Nganjuk #1 (Pasar Induk) di Nganjuk. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-006,Dapur Pangan Banyuwangi #1,UMKM Olahan,Kab. Banyuwangi,1,Tinggi,Dapur Pangan Banyuwangi #1 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
-BUY-007,Dapur Kuliner Jember #1,Restoran/Katering,Kab. Jember,3,Tinggi,Dapur Kuliner Jember #1 (Restoran/Katering) di Jember. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-008,CV Pangan Raya Batu #1,Grosir,Batu,3,Tinggi,CV Pangan Raya Batu #1 (Grosir) di Batu. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-009,Lapak Segar Lumajang #1,Pasar Induk,Lumajang,1,Sedang,Lapak Segar Lumajang #1 (Pasar Induk) di Lumajang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-010,Dapur Pangan Pasuruan #1,UMKM Olahan,pasuruan,1,Sedang,Dapur Pangan Pasuruan #1 (UMKM Olahan) di Pasuruan. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-011,Dapur Kuliner Tuban #1,Restoran/Katering,Tuban,3,Tinggi,Dapur Kuliner Tuban #1 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-012,CV Pangan Raya Malang #2,Grosir,Malang,7,Tinggi,CV Pangan Raya Malang #2 (Grosir) di Malang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-013,Lapak Segar Kediri #2,Pasar Induk,Kediri,1,Rendah,Lapak Segar Kediri #2 (Pasar Induk) di Kediri. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-014,Dapur Pangan Blitar #2,UMKM Olahan,Blitar,3,Sedang,Dapur Pangan Blitar #2 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-015,Dapur Kuliner Probolinggo #2,Restoran/Katering,Probolinggo,7,Tinggi,Dapur Kuliner Probolinggo #2 (Restoran/Katering) di Probolinggo. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-016,CV Pangan Raya Nganjuk #2,Grosir,Nganjuk,0,Tinggi,
-BUY-017,Lapak Segar Banyuwangi #2,Pasar Induk,Banyuwangi,0,Sedang,Lapak Segar Banyuwangi #2 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-018,Dapur Pangan Jember #2,UMKM Olahan,Jember,3,Tinggi,
-BUY-019,Dapur Kuliner Batu #2,Restoran/Katering,Batu,14,Tinggi,Dapur Kuliner Batu #2 (Restoran/Katering) di Batu. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-020,CV Pangan Raya Lumajang #2,Grosir,Lumajang,7,Sedang,CV Pangan Raya Lumajang #2 (Grosir) di Lumajang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-021,Lapak Segar Pasuruan #2,Pasar Induk,Pasuruan,1,Rendah,Lapak Segar Pasuruan #2 (Pasar Induk) di Pasuruan. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-022,Dapur Pangan Tuban #2,UMKM Olahan,Tuban,3,Sedang,Dapur Pangan Tuban #2 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-023,Dapur Kuliner Malang #3,Restoran/Katering,Malang,7,Tinggi,Dapur Kuliner Malang #3 (Restoran/Katering) di Malang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-024,CV Pangan Raya Kediri #3,Grosir,Kediri,7,Tinggi,CV Pangan Raya Kediri #3 (Grosir) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-025,Lapak Segar Blitar #3,Pasar Induk,Blitar,1,Rendah,Lapak Segar Blitar #3 (Pasar Induk) di Blitar. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-026,Dapur Pangan Probolinggo #3,UMKM Olahan,Kab. Probolinggo,7,Tinggi,Dapur Pangan Probolinggo #3 (UMKM Olahan) di Probolinggo. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-027,Dapur Kuliner Nganjuk #3,Restoran/Katering,Nganjuk,3,Tinggi,Dapur Kuliner Nganjuk #3 (Restoran/Katering) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-028,CV Pangan Raya Banyuwangi #3,Grosir,Banyuwangi,0,Tinggi,CV Pangan Raya Banyuwangi #3 (Grosir) di Banyuwangi. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-029,Lapak Segar Jember #3,Pasar Induk,Jember,0,Sedang,Lapak Segar Jember #3 (Pasar Induk) di Jember. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-030,Dapur Pangan Batu #3,UMKM Olahan,Batu,7,Sedang,Dapur Pangan Batu #3 (UMKM Olahan) di Batu. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-031,Dapur Kuliner Lumajang #3,Restoran/Katering,Lumajang,7,Tinggi,Dapur Kuliner Lumajang #3 (Restoran/Katering) di Lumajang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-032,CV Pangan Raya Pasuruan #3,Grosir, KAB. PASURUAN ,7,Sedang,CV Pangan Raya Pasuruan #3 (Grosir) di Pasuruan. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-033,Lapak Segar Tuban #3,Pasar Induk,Tuban,0,Rendah,Lapak Segar Tuban #3 (Pasar Induk) di Tuban. Termin pembayaran: Tunai. Ketatnya sortir mutu: Rendah.
-BUY-034,Dapur Pangan Malang #4,UMKM Olahan,malang,7,Sedang,Dapur Pangan Malang #4 (UMKM Olahan) di Malang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-035,Dapur Kuliner Kediri #4,Restoran/Katering,Kediri,7,Tinggi,Dapur Kuliner Kediri #4 (Restoran/Katering) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-036,CV Pangan Raya Blitar #4,Grosir,Blitar,7,Tinggi,CV Pangan Raya Blitar #4 (Grosir) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-037,Lapak Segar Probolinggo #4,Pasar Induk,Probolinggo,3,Sedang,Lapak Segar Probolinggo #4 (Pasar Induk) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-038,Dapur Pangan Nganjuk #4,UMKM Olahan,Kab. Nganjuk,1,Tinggi,Dapur Pangan Nganjuk #4 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
-BUY-039,Dapur Kuliner Banyuwangi #4,Restoran/Katering,Banyuwangi,7,Tinggi,Dapur Kuliner Banyuwangi #4 (Restoran/Katering) di Banyuwangi. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-040,CV Pangan Raya Jember #4,Grosir,Jember,3,Sedang,CV Pangan Raya Jember #4 (Grosir) di Jember. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-041,Lapak Segar Batu #4,Pasar Induk,Batu,0,Sedang,Lapak Segar Batu #4 (Pasar Induk) di Batu. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-042,Dapur Pangan Lumajang #4,UMKM Olahan,Lumajang,1,Tinggi,Dapur Pangan Lumajang #4 (UMKM Olahan) di Lumajang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
-BUY-043,Dapur Kuliner Pasuruan #4,Restoran/Katering,Pasuruan,14,Tinggi,Dapur Kuliner Pasuruan #4 (Restoran/Katering) di Pasuruan. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-044,CV Pangan Raya Tuban #4,Grosir,Tuban,7,Sedang,CV Pangan Raya Tuban #4 (Grosir) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-045,Lapak Segar Malang #5,Pasar Induk,Malang,0,Rendah,Lapak Segar Malang #5 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Rendah.
-BUY-046,Dapur Pangan Kediri #5,UMKM Olahan,Kediri,3,Sedang,Dapur Pangan Kediri #5 (UMKM Olahan) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-047,Dapur Kuliner Blitar #5,Restoran/Katering,Blitar,3,Tinggi,Dapur Kuliner Blitar #5 (Restoran/Katering) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-048,CV Pangan Raya Probolinggo #5,Grosir,Probolinggo,7,Sedang,CV Pangan Raya Probolinggo #5 (Grosir) di Probolinggo. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-049,Lapak Segar Nganjuk #5,Pasar Induk,Nganjuk,1,Sedang,Lapak Segar Nganjuk #5 (Pasar Induk) di Nganjuk. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-050,Dapur Pangan Banyuwangi #5,UMKM Olahan,Kab. Banyuwangi,1,Tinggi,Dapur Pangan Banyuwangi #5 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
-BUY-051,Dapur Kuliner Jember #5,Restoran/Katering,Jember,14,Tinggi,Dapur Kuliner Jember #5 (Restoran/Katering) di Jember. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-052,CV Pangan Raya Batu #5,Grosir,Batu,7,Sedang,CV Pangan Raya Batu #5 (Grosir) di Batu. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-053,Lapak Segar Lumajang #5,Pasar Induk,Lumajang,0,Sedang,Lapak Segar Lumajang #5 (Pasar Induk) di Lumajang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-054,Dapur Pangan Pasuruan #5,UMKM Olahan,pasuruan,7,Tinggi,Dapur Pangan Pasuruan #5 (UMKM Olahan) di Pasuruan. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-055,Dapur Kuliner Tuban #5,Restoran/Katering,Tuban,3,Tinggi,Dapur Kuliner Tuban #5 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-056,CV Pangan Raya Malang #6,Grosir,Malang,3,Sedang,CV Pangan Raya Malang #6 (Grosir) di Malang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-057,Lapak Segar Kediri #6,Pasar Induk,Kediri,3,Rendah,Lapak Segar Kediri #6 (Pasar Induk) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Rendah.
-BUY-058,Dapur Pangan Blitar #6,UMKM Olahan,Blitar,3,Sedang,Dapur Pangan Blitar #6 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-059,Dapur Kuliner Probolinggo #6,Restoran/Katering,Probolinggo,3,Tinggi,Dapur Kuliner Probolinggo #6 (Restoran/Katering) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-060,CV Pangan Raya Nganjuk #6,Grosir,Nganjuk,0,Sedang,CV Pangan Raya Nganjuk #6 (Grosir) di Nganjuk. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-061,Lapak Segar Banyuwangi #6,Pasar Induk,Banyuwangi,1,Rendah,Lapak Segar Banyuwangi #6 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-062,Dapur Pangan Jember #6,UMKM Olahan,Jember,7,Sedang,Dapur Pangan Jember #6 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-063,Dapur Kuliner Batu #6,Restoran/Katering,batu,14,Tinggi,Dapur Kuliner Batu #6 (Restoran/Katering) di Batu. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-064,CV Pangan Raya Lumajang #6,Grosir,Lumajang,0,Sedang,CV Pangan Raya Lumajang #6 (Grosir) di Lumajang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-065,Lapak Segar Pasuruan #6,Pasar Induk,Kab. Pasuruan,0,Sedang,Lapak Segar Pasuruan #6 (Pasar Induk) di Pasuruan. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-066,Dapur Pangan Tuban #6,UMKM Olahan,Tuban,7,Sedang,Dapur Pangan Tuban #6 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-067,Dapur Kuliner Malang #7,Restoran/Katering,Malang,14,Tinggi,Dapur Kuliner Malang #7 (Restoran/Katering) di Malang. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-068,CV Pangan Raya Kediri #7,Grosir,Kediri,0,Tinggi,CV Pangan Raya Kediri #7 (Grosir) di Kediri. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-069,Lapak Segar Blitar #7,Pasar Induk,Blitar,0,Sedang,Lapak Segar Blitar #7 (Pasar Induk) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-070,Dapur Pangan Probolinggo #7,UMKM Olahan,Probolinggo,3,Tinggi,Dapur Pangan Probolinggo #7 (UMKM Olahan) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-071,Dapur Kuliner Nganjuk #7,Restoran/Katering,Nganjuk,14,Tinggi,Dapur Kuliner Nganjuk #7 (Restoran/Katering) di Nganjuk. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-072,CV Pangan Raya Banyuwangi #7,Grosir,Banyuwangi,0,Sedang,
-BUY-073,Lapak Segar Jember #7,Pasar Induk,Jember,1,Sedang,Lapak Segar Jember #7 (Pasar Induk) di Jember. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-074,Dapur Pangan Batu #7,UMKM Olahan,Batu,7,Sedang,Dapur Pangan Batu #7 (UMKM Olahan) di Batu. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-075,Dapur Kuliner Lumajang #7,Restoran/Katering,Lumajang,7,Tinggi,Dapur Kuliner Lumajang #7 (Restoran/Katering) di Lumajang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-076,CV Pangan Raya Pasuruan #7,Grosir,Pasuruan,3,Sedang,CV Pangan Raya Pasuruan #7 (Grosir) di Pasuruan. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-077,Lapak Segar Tuban #7,Pasar Induk,Tuban,1,Sedang,Lapak Segar Tuban #7 (Pasar Induk) di Tuban. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-078,Dapur Pangan Malang #8,UMKM Olahan, KAB. MALANG ,3,Tinggi,Dapur Pangan Malang #8 (UMKM Olahan) di Malang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-079,Dapur Kuliner Kediri #8,Restoran/Katering, KAB. KEDIRI ,7,Tinggi,Dapur Kuliner Kediri #8 (Restoran/Katering) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-080,CV Pangan Raya Blitar #8,Grosir,Blitar,0,Tinggi,CV Pangan Raya Blitar #8 (Grosir) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-081,Lapak Segar Probolinggo #8,Pasar Induk,Probolinggo,1,Sedang,Lapak Segar Probolinggo #8 (Pasar Induk) di Probolinggo. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-082,Dapur Pangan Nganjuk #8,UMKM Olahan,Nganjuk,7,Tinggi,
-BUY-083,Dapur Kuliner Banyuwangi #8,Restoran/Katering,Kab. Banyuwangi,3,Tinggi,Dapur Kuliner Banyuwangi #8 (Restoran/Katering) di Banyuwangi. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-084,CV Pangan Raya Jember #8,Grosir,Kab. Jember,0,Tinggi,CV Pangan Raya Jember #8 (Grosir) di Jember. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-085,Lapak Segar Batu #8,Pasar Induk,Kab. Batu,1,Rendah,Lapak Segar Batu #8 (Pasar Induk) di Batu. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-086,Dapur Pangan Lumajang #8,UMKM Olahan,Kab. Lumajang,7,Tinggi,Dapur Pangan Lumajang #8 (UMKM Olahan) di Lumajang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-087,Dapur Kuliner Pasuruan #8,Restoran/Katering,Pasuruan,7,Tinggi,
-BUY-088,CV Pangan Raya Tuban #8,Grosir,Tuban,7,Sedang,CV Pangan Raya Tuban #8 (Grosir) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-089,Lapak Segar Malang #9,Pasar Induk, KAB. MALANG ,0,Sedang,Lapak Segar Malang #9 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-090,Dapur Pangan Kediri #9,UMKM Olahan,Kediri,7,Sedang,Dapur Pangan Kediri #9 (UMKM Olahan) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-091,Dapur Kuliner Blitar #9,Restoran/Katering,Blitar,14,Tinggi,Dapur Kuliner Blitar #9 (Restoran/Katering) di Blitar. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-092,CV Pangan Raya Probolinggo #9,Grosir,Probolinggo,7,Sedang,CV Pangan Raya Probolinggo #9 (Grosir) di Probolinggo. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
-BUY-093,Lapak Segar Nganjuk #9,Pasar Induk,Nganjuk,3,Sedang,Lapak Segar Nganjuk #9 (Pasar Induk) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
-BUY-094,Dapur Pangan Banyuwangi #9,UMKM Olahan,Banyuwangi,1,Tinggi,Dapur Pangan Banyuwangi #9 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
-BUY-095,Dapur Kuliner Jember #9,Restoran/Katering,Jember,14,Tinggi,Dapur Kuliner Jember #9 (Restoran/Katering) di Jember. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
-BUY-096,CV Pangan Raya Batu #9,Grosir,batu,7,Tinggi,CV Pangan Raya Batu #9 (Grosir) di Batu. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-097,Lapak Segar Lumajang #9,Pasar Induk,Lumajang,1,Rendah,Lapak Segar Lumajang #9 (Pasar Induk) di Lumajang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
-BUY-098,Dapur Pangan Pasuruan #9,UMKM Olahan,Pasuruan,7,Tinggi,Dapur Pangan Pasuruan #9 (UMKM Olahan) di Pasuruan. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-099,Dapur Kuliner Tuban #9,Restoran/Katering,Tuban,3,Tinggi,Dapur Kuliner Tuban #9 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-100,CV Pangan Raya Malang #10,Grosir, KAB. MALANG ,0,Tinggi,CV Pangan Raya Malang #10 (Grosir) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-101,Lapak Segar Kediri #10,Pasar Induk,Kediri,0,Sedang,Lapak Segar Kediri #10 (Pasar Induk) di Kediri. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
-BUY-102,Dapur Pangan Blitar #10,UMKM Olahan, KAB. BLITAR ,7,Tinggi,Dapur Pangan Blitar #10 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-103,Dapur Kuliner Probolinggo #10,Restoran/Katering,Probolinggo,3,Tinggi,Dapur Kuliner Probolinggo #10 (Restoran/Katering) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-104,CV Pangan Raya Nganjuk #10,Grosir,Nganjuk,0,Tinggi,CV Pangan Raya Nganjuk #10 (Grosir) di Nganjuk. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
-BUY-105,Lapak Segar Banyuwangi #10,Pasar Induk,Banyuwangi,1,Sedang,Lapak Segar Banyuwangi #10 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
-BUY-106,Dapur Pangan Jember #10,UMKM Olahan,Jember,3,Tinggi,Dapur Pangan Jember #10 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-107,Dapur Kuliner Batu #10,Restoran/Katering,Batu,7,Tinggi,Dapur Kuliner Batu #10 (Restoran/Katering) di Batu. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-035,Dapur Kuliner Kediri #4,Restoran/Katering,Kediri,7,Tinggi,Dapur Kuliner Kediri #4 (Restoran/Katering) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
-BUY-103,Dapur Kuliner Probolinggo #10,Restoran/Katering,Probolinggo,3,Tinggi,Dapur Kuliner Probolinggo #10 (Restoran/Katering) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-011,Dapur Kuliner Tuban #1,Restoran/Katering,Tuban,3,Tinggi,Dapur Kuliner Tuban #1 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
-BUY-094,Dapur Pangan Banyuwangi #9,UMKM Olahan,Banyuwangi,1,Tinggi,Dapur Pangan Banyuwangi #9 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
+BUY-001,Lapak Segar Kediri #1,Pasar Induk,kediri,3,Rendah,Lapak Segar Kediri #1 (Pasar Induk) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Rendah.
+BUY-002,Dapur Pangan Jember #1,UMKM Olahan,Jember,7,Tinggi,Dapur Pangan Jember #1 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-003,Dapur Kuliner Tuban #1,Restoran/Katering,Tuban,7,Tinggi,Dapur Kuliner Tuban #1 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-004,Sentra Induk Malang #1,Pasar Induk,Malang,1,Sedang,Sentra Induk Malang #1 (Pasar Induk) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-005,UMKM Olahan Malang #1,UMKM Olahan,Kab. Malang,3,Tinggi,UMKM Olahan Malang #1 (UMKM Olahan) di Malang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-006,Kios Utama Banyuwangi #1,Pasar Induk,Banyuwangi,0,Sedang,Kios Utama Banyuwangi #1 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-007,Distributor Tani Pasuruan #1,Grosir,Pasuruan,3,Sedang,Distributor Tani Pasuruan #1 (Grosir) di Pasuruan. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-008,Sentra Induk Malang #1,Pasar Induk,Malang,0,Sedang,Sentra Induk Malang #1 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-009,Katering Sehat Malang #1,Restoran/Katering,Malang,14,Tinggi,Katering Sehat Malang #1 (Restoran/Katering) di Malang. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
+BUY-010,Dapur Pangan Kediri #1,UMKM Olahan,Kediri,3,Tinggi,Dapur Pangan Kediri #1 (UMKM Olahan) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-011,Dapur Kuliner Malang #1,Restoran/Katering,Malang,14,Tinggi,Dapur Kuliner Malang #1 (Restoran/Katering) di Malang. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
+BUY-012,Sentra Induk Jember #2,Pasar Induk,Jember,1,Sedang,Sentra Induk Jember #2 (Pasar Induk) di Jember. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-013,UD Hasil Bumi Pasuruan #2,Grosir,Pasuruan,3,Sedang,UD Hasil Bumi Pasuruan #2 (Grosir) di Pasuruan. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-014,Dapur Pangan Tuban #2,UMKM Olahan,tuban,7,Tinggi,Dapur Pangan Tuban #2 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-015,Mitra Sayur Nganjuk #2,Pasar Induk,Nganjuk,3,Sedang,Mitra Sayur Nganjuk #2 (Pasar Induk) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-016,CV Pangan Raya Jember #2,Grosir,Jember,7,Sedang,CV Pangan Raya Jember #2 (Grosir) di Jember. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-017,UMKM Olahan Blitar #2,UMKM Olahan,Blitar,1,Sedang,UMKM Olahan Blitar #2 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-018,Kios Utama Tuban #2,Pasar Induk,Tuban,0,Rendah,Kios Utama Tuban #2 (Pasar Induk) di Tuban. Termin pembayaran: Tunai. Ketatnya sortir mutu: Rendah.
+BUY-019,Pabrik Sambal Nganjuk #2,UMKM Olahan,Nganjuk,7,Sedang,Pabrik Sambal Nganjuk #2 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-020,Resto Sari Banyuwangi #2,Restoran/Katering,banyuwangi,3,Tinggi,Resto Sari Banyuwangi #2 (Restoran/Katering) di Banyuwangi. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-021,UD Hasil Bumi Batu #2,Grosir,Kab. Batu,0,Tinggi,UD Hasil Bumi Batu #2 (Grosir) di Batu. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-022,Warung Nusantara Tuban #2,Restoran/Katering,Tuban,14,Tinggi,Warung Nusantara Tuban #2 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
+BUY-023,Pabrik Sambal Nganjuk #3,UMKM Olahan,Nganjuk,3,Tinggi,Pabrik Sambal Nganjuk #3 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-024,Resto Sari Banyuwangi #3,Restoran/Katering,Banyuwangi,7,Tinggi,Resto Sari Banyuwangi #3 (Restoran/Katering) di Banyuwangi. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-025,UMKM Olahan Nganjuk #3,UMKM Olahan,Nganjuk,1,Sedang,UMKM Olahan Nganjuk #3 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-026,Kios Utama Banyuwangi #3,Pasar Induk,Banyuwangi,1,Rendah,Kios Utama Banyuwangi #3 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
+BUY-027,Mitra Sayur Malang #3,Pasar Induk,Malang,0,Sedang,Mitra Sayur Malang #3 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-028,CV Pangan Raya Malang #3,Grosir,Malang,0,Tinggi,CV Pangan Raya Malang #3 (Grosir) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-029,UMKM Olahan Probolinggo #3,UMKM Olahan,Probolinggo,3,Sedang,UMKM Olahan Probolinggo #3 (UMKM Olahan) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-030,Kios Utama Blitar #3,Pasar Induk,Blitar,0,Sedang,Kios Utama Blitar #3 (Pasar Induk) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-031,Mitra Sayur Lumajang #3,Pasar Induk,Lumajang,3,Rendah,Mitra Sayur Lumajang #3 (Pasar Induk) di Lumajang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Rendah.
+BUY-032,Resto Sari Pasuruan #3,Restoran/Katering, KAB. PASURUAN ,3,Tinggi,Resto Sari Pasuruan #3 (Restoran/Katering) di Pasuruan. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-033,UMKM Olahan Jember #3,UMKM Olahan,Kab. Jember,7,Tinggi,UMKM Olahan Jember #3 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-034,Kios Utama Malang #4,Pasar Induk,Kab. Malang,1,Sedang,Kios Utama Malang #4 (Pasar Induk) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-035,Pabrik Sambal Nganjuk #4,UMKM Olahan,Nganjuk,7,Sedang,Pabrik Sambal Nganjuk #4 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-036,Sentra Induk Blitar #4,Pasar Induk,blitar,3,Sedang,Sentra Induk Blitar #4 (Pasar Induk) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-037,UMKM Olahan Blitar #4,UMKM Olahan,Blitar,7,Sedang,UMKM Olahan Blitar #4 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-038,Warung Nusantara Tuban #4,Restoran/Katering,Tuban,7,Tinggi,Warung Nusantara Tuban #4 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-039,Mitra Sayur Kediri #4,Pasar Induk,Kediri,3,Rendah,Mitra Sayur Kediri #4 (Pasar Induk) di Kediri. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Rendah.
+BUY-040,Sentra Induk Malang #4,Pasar Induk,Malang,3,Sedang,Sentra Induk Malang #4 (Pasar Induk) di Malang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-041,UD Hasil Bumi Nganjuk #4,Grosir,Nganjuk,7,Tinggi,UD Hasil Bumi Nganjuk #4 (Grosir) di Nganjuk. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-042,Kios Utama Batu #4,Pasar Induk,Batu,1,Rendah,
+BUY-043,Mitra Sayur Malang #4,Pasar Induk,Malang,1,Sedang,Mitra Sayur Malang #4 (Pasar Induk) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-044,Sentra Induk Jember #4,Pasar Induk,Jember,0,Sedang,Sentra Induk Jember #4 (Pasar Induk) di Jember. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-045,UD Hasil Bumi Blitar #5,Grosir,Blitar,0,Tinggi,UD Hasil Bumi Blitar #5 (Grosir) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-046,Dapur Pangan Tuban #5,UMKM Olahan,Tuban,3,Sedang,Dapur Pangan Tuban #5 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-047,Distributor Tani Nganjuk #5,Grosir,Kab. Nganjuk,0,Tinggi,Distributor Tani Nganjuk #5 (Grosir) di Nganjuk. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-048,CV Pangan Raya Nganjuk #5,Grosir,Kab. Nganjuk,3,Sedang,CV Pangan Raya Nganjuk #5 (Grosir) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-049,Lapak Segar Banyuwangi #5,Pasar Induk,Banyuwangi,1,Rendah,Lapak Segar Banyuwangi #5 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
+BUY-050,Kios Utama Pasuruan #5,Pasar Induk,Pasuruan,1,Sedang,Kios Utama Pasuruan #5 (Pasar Induk) di Pasuruan. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-051,Distributor Tani Malang #5,Grosir,Malang,7,Tinggi,Distributor Tani Malang #5 (Grosir) di Malang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-052,Resto Sari Tuban #5,Restoran/Katering,Tuban,3,Tinggi,Resto Sari Tuban #5 (Restoran/Katering) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-053,UMKM Olahan Malang #5,UMKM Olahan,Malang,1,Tinggi,UMKM Olahan Malang #5 (UMKM Olahan) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
+BUY-054,Kios Utama Kediri #5,Pasar Induk,Kediri,1,Sedang,Kios Utama Kediri #5 (Pasar Induk) di Kediri. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-055,Pabrik Sambal Nganjuk #5,UMKM Olahan,Nganjuk,3,Tinggi,Pabrik Sambal Nganjuk #5 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-056,Sentra Induk Jember #6,Pasar Induk,Jember,1,Sedang,Sentra Induk Jember #6 (Pasar Induk) di Jember. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-057,UD Hasil Bumi Jember #6,Grosir,Jember,0,Tinggi,UD Hasil Bumi Jember #6 (Grosir) di Jember. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-058,Kios Utama Malang #6,Pasar Induk,malang,0,Sedang,Kios Utama Malang #6 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-059,Distributor Tani Lumajang #6,Grosir,Lumajang,3,Tinggi,Distributor Tani Lumajang #6 (Grosir) di Lumajang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-060,Sentra Induk Blitar #6,Pasar Induk,Blitar,0,Rendah,Sentra Induk Blitar #6 (Pasar Induk) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Rendah.
+BUY-061,Lapak Segar Kediri #6,Pasar Induk,Kediri,0,Rendah,
+BUY-062,Dapur Pangan Blitar #6,UMKM Olahan,Blitar,7,Sedang,Dapur Pangan Blitar #6 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-063,Mitra Sayur Tuban #6,Pasar Induk,Tuban,3,Sedang,Mitra Sayur Tuban #6 (Pasar Induk) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-064,CV Pangan Raya Malang #6,Grosir,Malang,3,Sedang,CV Pangan Raya Malang #6 (Grosir) di Malang. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-065,UMKM Olahan Pasuruan #6,UMKM Olahan,Pasuruan,7,Sedang,UMKM Olahan Pasuruan #6 (UMKM Olahan) di Pasuruan. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-066,Dapur Pangan Lumajang #6,UMKM Olahan,Lumajang,1,Sedang,Dapur Pangan Lumajang #6 (UMKM Olahan) di Lumajang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-067,Distributor Tani Kediri #7,Grosir,Kediri,7,Tinggi,Distributor Tani Kediri #7 (Grosir) di Kediri. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-068,Resto Sari Nganjuk #7,Restoran/Katering,Nganjuk,3,Tinggi,Resto Sari Nganjuk #7 (Restoran/Katering) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-069,Lapak Segar Banyuwangi #7,Pasar Induk,banyuwangi,3,Rendah,Lapak Segar Banyuwangi #7 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Rendah.
+BUY-070,Grosir Pangan Blitar #7,Grosir,Blitar,7,Sedang,
+BUY-071,Mitra Sayur Banyuwangi #7,Pasar Induk,Banyuwangi,3,Sedang,Mitra Sayur Banyuwangi #7 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-072,Sentra Kripik Banyuwangi #7,UMKM Olahan,Banyuwangi,3,Tinggi,Sentra Kripik Banyuwangi #7 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-073,Lapak Segar Batu #7,Pasar Induk,Batu,1,Sedang,Lapak Segar Batu #7 (Pasar Induk) di Batu. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-074,Kios Utama Probolinggo #7,Pasar Induk,Probolinggo,1,Rendah,Kios Utama Probolinggo #7 (Pasar Induk) di Probolinggo. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.
+BUY-075,Distributor Tani Blitar #7,Grosir,blitar,3,Tinggi,Distributor Tani Blitar #7 (Grosir) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-076,Sentra Kripik Blitar #7,UMKM Olahan,Blitar,3,Sedang,Sentra Kripik Blitar #7 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-077,Lapak Segar Blitar #7,Pasar Induk, KAB. BLITAR ,1,Sedang,Lapak Segar Blitar #7 (Pasar Induk) di Blitar. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-078,Kios Utama Blitar #8,Pasar Induk,blitar,3,Sedang,Kios Utama Blitar #8 (Pasar Induk) di Blitar. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-079,Distributor Tani Nganjuk #8,Grosir,Kab. Nganjuk,3,Tinggi,Distributor Tani Nganjuk #8 (Grosir) di Nganjuk. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-080,Sentra Kripik Tuban #8,UMKM Olahan,Kab. Tuban,1,Tinggi,Sentra Kripik Tuban #8 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
+BUY-081,Katering Sehat Lumajang #8,Restoran/Katering,Lumajang,14,Tinggi,Katering Sehat Lumajang #8 (Restoran/Katering) di Lumajang. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
+BUY-082,Grosir Pangan Probolinggo #8,Grosir,Probolinggo,3,Tinggi,Grosir Pangan Probolinggo #8 (Grosir) di Probolinggo. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-083,Pabrik Sambal Banyuwangi #8,UMKM Olahan,Banyuwangi,1,Tinggi,Pabrik Sambal Banyuwangi #8 (UMKM Olahan) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
+BUY-084,Sentra Kripik Jember #8,UMKM Olahan,jember,3,Sedang,Sentra Kripik Jember #8 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-085,UMKM Olahan Tuban #8,UMKM Olahan,Tuban,7,Tinggi,UMKM Olahan Tuban #8 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-086,Dapur Pangan Nganjuk #8,UMKM Olahan,nganjuk,1,Sedang,Dapur Pangan Nganjuk #8 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-087,Pabrik Sambal Nganjuk #8,UMKM Olahan,Nganjuk,7,Sedang,Pabrik Sambal Nganjuk #8 (UMKM Olahan) di Nganjuk. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-088,Sentra Induk Tuban #8,Pasar Induk,Tuban,3,Sedang,Sentra Induk Tuban #8 (Pasar Induk) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-089,UMKM Olahan Nganjuk #9,UMKM Olahan,Nganjuk,7,Tinggi,
+BUY-090,Kios Utama Malang #9,Pasar Induk,Malang,1,Sedang,Kios Utama Malang #9 (Pasar Induk) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-091,Dapur Kuliner Malang #9,Restoran/Katering,Malang,7,Tinggi,Dapur Kuliner Malang #9 (Restoran/Katering) di Malang. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-092,CV Pangan Raya Banyuwangi #9,Grosir,Banyuwangi,0,Sedang,CV Pangan Raya Banyuwangi #9 (Grosir) di Banyuwangi. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-093,Katering Sehat Banyuwangi #9,Restoran/Katering,banyuwangi,7,Tinggi,Katering Sehat Banyuwangi #9 (Restoran/Katering) di Banyuwangi. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-094,Kios Utama Pasuruan #9,Pasar Induk,Kab. Pasuruan,0,Rendah,Kios Utama Pasuruan #9 (Pasar Induk) di Pasuruan. Termin pembayaran: Tunai. Ketatnya sortir mutu: Rendah.
+BUY-095,Mitra Sayur Jember #9,Pasar Induk,Jember,1,Sedang,Mitra Sayur Jember #9 (Pasar Induk) di Jember. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-096,Sentra Induk Malang #9,Pasar Induk,Malang,0,Sedang,Sentra Induk Malang #9 (Pasar Induk) di Malang. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-097,UMKM Olahan Tuban #9,UMKM Olahan,Tuban,3,Tinggi,UMKM Olahan Tuban #9 (UMKM Olahan) di Tuban. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Tinggi.
+BUY-098,Grosir Pangan Jember #9,Grosir,Jember,7,Tinggi,Grosir Pangan Jember #9 (Grosir) di Jember. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-099,Mitra Sayur Nganjuk #9,Pasar Induk,Nganjuk,0,Sedang,Mitra Sayur Nganjuk #9 (Pasar Induk) di Nganjuk. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-100,Resto Sari Nganjuk #10,Restoran/Katering,Nganjuk,7,Tinggi,Resto Sari Nganjuk #10 (Restoran/Katering) di Nganjuk. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-101,UD Hasil Bumi Blitar #10,Grosir,Blitar,0,Tinggi,UD Hasil Bumi Blitar #10 (Grosir) di Blitar. Termin pembayaran: Tunai. Ketatnya sortir mutu: Tinggi.
+BUY-102,Dapur Pangan Batu #10,UMKM Olahan,Kab. Batu,1,Tinggi,Dapur Pangan Batu #10 (UMKM Olahan) di Batu. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Tinggi.
+BUY-103,Mitra Sayur Pasuruan #10,Pasar Induk,Pasuruan,3,Sedang,Mitra Sayur Pasuruan #10 (Pasar Induk) di Pasuruan. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-104,CV Pangan Raya Blitar #10,Grosir,blitar,7,Tinggi,CV Pangan Raya Blitar #10 (Grosir) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Tinggi.
+BUY-105,Katering Sehat Kediri #10,Restoran/Katering,Kediri,14,Tinggi,Katering Sehat Kediri #10 (Restoran/Katering) di Kediri. Termin pembayaran: Tempo 14 hari. Ketatnya sortir mutu: Tinggi.
+BUY-106,Kios Utama Malang #10,Pasar Induk,Kab. Malang,1,Sedang,Kios Utama Malang #10 (Pasar Induk) di Malang. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Sedang.
+BUY-107,Mitra Sayur Nganjuk #10,Pasar Induk,Nganjuk,0,Sedang,Mitra Sayur Nganjuk #10 (Pasar Induk) di Nganjuk. Termin pembayaran: Tunai. Ketatnya sortir mutu: Sedang.
+BUY-061,Lapak Segar Kediri #6,Pasar Induk,Kediri,0,Rendah,
+BUY-062,Dapur Pangan Blitar #6,UMKM Olahan,Blitar,7,Sedang,Dapur Pangan Blitar #6 (UMKM Olahan) di Blitar. Termin pembayaran: Tempo 7 hari. Ketatnya sortir mutu: Sedang.
+BUY-084,Sentra Kripik Jember #8,UMKM Olahan,jember,3,Sedang,Sentra Kripik Jember #8 (UMKM Olahan) di Jember. Termin pembayaran: Tempo 3 hari. Ketatnya sortir mutu: Sedang.
+BUY-026,Kios Utama Banyuwangi #3,Pasar Induk,Banyuwangi,1,Rendah,Kios Utama Banyuwangi #3 (Pasar Induk) di Banyuwangi. Termin pembayaran: Tempo 1 hari. Ketatnya sortir mutu: Rendah.

@@ -38,6 +38,30 @@ AREA_COORDS = {
     "Tuban": (-6.90, 112.05),
 }
 AREAS = list(AREA_COORDS.keys())
+AREA_WEIGHTS = [14, 13, 10, 8, 11, 9, 12, 4, 6, 8, 5]
+
+# Spesialisasi komoditas tiap wilayah (Cabai, Bawang, Jagung, Gabah, Tomat)
+AREA_COMMODITY_WEIGHTS = {
+    "Malang": [0.28, 0.14, 0.14, 0.16, 0.28],
+    "Kediri": [0.18, 0.16, 0.28, 0.28, 0.10],
+    "Blitar": [0.16, 0.12, 0.30, 0.30, 0.12],
+    "Probolinggo": [0.16, 0.34, 0.20, 0.20, 0.10],
+    "Nganjuk": [0.14, 0.38, 0.20, 0.22, 0.06],
+    "Banyuwangi": [0.22, 0.12, 0.22, 0.32, 0.12],
+    "Jember": [0.18, 0.12, 0.28, 0.32, 0.10],
+    "Batu": [0.30, 0.14, 0.06, 0.06, 0.44],
+    "Lumajang": [0.20, 0.14, 0.26, 0.28, 0.12],
+    "Pasuruan": [0.20, 0.16, 0.22, 0.26, 0.16],
+    "Tuban": [0.10, 0.12, 0.38, 0.34, 0.06],
+}
+
+BUYER_TYPE_WEIGHTS = [0.34, 0.24, 0.14, 0.28]
+BUYER_TYPE_COMMODITY_WEIGHTS = {
+    "Pasar Induk": [0.24, 0.22, 0.18, 0.18, 0.18],
+    "UMKM Olahan": [0.34, 0.28, 0.12, 0.06, 0.20],
+    "Restoran/Katering": [0.35, 0.28, 0.04, 0.03, 0.30],
+    "Grosir": [0.14, 0.16, 0.32, 0.30, 0.08],
+}
 
 COMMODITIES = {
     "Cabai Merah Besar": {
@@ -187,7 +211,7 @@ def build_suppliers(rng):
     ]
     for i in range(1, NUM_SUPPLIERS + 1):
         sup_id = f"SUP-{i:03d}"
-        area = AREAS[(i - 1) % len(AREAS)]
+        area = rng.choices(AREAS, weights=AREA_WEIGHTS)[0]
         name = (
             f"{SUPPLIER_PREFIXES[(i - 1) % len(SUPPLIER_PREFIXES)]} "
             f"{SUPPLIER_CORES[(i - 1) % len(SUPPLIER_CORES)]} "
@@ -237,8 +261,8 @@ def build_buyers(rng):
     clean_rows, raw_rows = [], []
     for i in range(1, NUM_BUYERS + 1):
         buyer_id = f"BUY-{i:03d}"
-        b_type = BUYER_TYPES[(i - 1) % len(BUYER_TYPES)]
-        base_area = AREAS[(i - 1) % len(AREAS)]
+        b_type = rng.choices(BUYER_TYPES, weights=BUYER_TYPE_WEIGHTS)[0]
+        base_area = rng.choices(AREAS, weights=AREA_WEIGHTS)[0]
         prefix = BUYER_PREFIXES[b_type][(i - 1) % len(BUYER_PREFIXES[b_type])]
         buyer_name = f"{prefix} {base_area} #{(i - 1) // len(AREAS) + 1}"
 
@@ -374,7 +398,8 @@ def build_listings(rng, suppliers_clean):
     for i in range(1, NUM_LISTINGS + 1):
         lst_id = f"LST-{i:03d}"
         sup = suppliers_clean.iloc[rng.randrange(len(suppliers_clean))]
-        product = commodity_names[(i - 1) % len(commodity_names)]
+        prod_weights = AREA_COMMODITY_WEIGHTS.get(sup["area"], [0.2, 0.2, 0.2, 0.2, 0.2])
+        product = rng.choices(commodity_names, weights=prod_weights)[0]
         spec = COMMODITIES[product]
 
         variety = rng.choice(spec["varieties"])
@@ -442,11 +467,14 @@ def build_buyer_requests(rng, buyers_clean):
     clean_rows, raw_rows = [], []
     commodity_names = list(COMMODITIES.keys())
 
+    buyer_activity_weights = [rng.uniform(0.5, 2.5) for _ in range(len(buyers_clean))]
+
     for i in range(1, NUM_BUYER_REQUESTS + 1):
         req_id = f"REQ-{i:03d}"
-        buyer = buyers_clean.iloc[(i - 1) % len(buyers_clean)]
+        buyer = buyers_clean.iloc[rng.choices(range(len(buyers_clean)), weights=buyer_activity_weights)[0]]
         b_type = buyer["buyer_type"]
-        product = commodity_names[(i - 1) % len(commodity_names)]
+        prod_weights = BUYER_TYPE_COMMODITY_WEIGHTS.get(b_type, [0.2, 0.2, 0.2, 0.2, 0.2])
+        product = rng.choices(commodity_names, weights=prod_weights)[0]
         spec = COMMODITIES[product]
         target_area = buyer["base_area"] if rng.random() < 0.80 else AREAS[rng.randrange(len(AREAS))]
 
@@ -520,8 +548,10 @@ def build_interactions(rng, suppliers_clean, buyers_clean, listings_clean, reque
     buy_map = buyers_clean.set_index("buyer_id").to_dict("index")
     rows = []
 
+    req_weights = [rng.uniform(0.4, 2.5) for _ in range(len(requests_clean))]
+
     for i in range(1, NUM_INTERACTIONS + 1):
-        req = requests_clean.iloc[(i - 1) % len(requests_clean)]
+        req = requests_clean.iloc[rng.choices(range(len(requests_clean)), weights=req_weights)[0]]
         same_prod = listings_clean[listings_clean["product"] == req["product"]]
         if len(same_prod) > 0 and rng.random() < 0.92:
             lst = same_prod.iloc[rng.randrange(len(same_prod))]
