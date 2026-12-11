@@ -1,38 +1,30 @@
-
 """
-TaniLink — Corporate Agritech E-Commerce Website
+TaniLink - Asisten pemasaran panen untuk petani (POV petani).
 
 Run:
     streamlit run app.py
 
-Required CSV in data/processed:
-- listings_clean.csv
-- buyer_requests_clean.csv
-- interactions_clean.csv
-- market_prices_clean.csv
-- suppliers_clean.csv
+CSV di data/processed:
+    listings_clean.csv, buyer_requests_clean.csv, interactions_clean.csv,
+    market_prices_clean.csv, suppliers_clean.csv
 
-Optional modules:
-- src.tab_harga.render_tab(input_petani)
-- src.tab_buyer.render_tab(input_petani)
-- src.tab_deal.render_tab(input_petani)
-- src.tab_chatbot.render_tab(input_petani)
+Modul anggota (opsional). Jika file ada, otomatis dipakai menggantikan preview:
+    src.tab_harga.render_tab(input_petani)    -> halaman Harga Pasar (tambahan)
+    src.tab_buyer.render_tab(input_petani)    -> halaman Segmen Buyer
+    src.tab_deal.render_tab(input_petani)     -> halaman Peluang Deal
+    src.tab_chatbot.render_tab(input_petani)  -> halaman Asisten
 """
 
-from pathlib import Path
 from datetime import date
+from html import escape
+from pathlib import Path
 import importlib
 import textwrap
-from html import escape
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-
-# =========================================================
-# PAGE CONFIGURATION
-# =========================================================
 
 st.set_page_config(
     page_title="TaniLink | Connecting Agriculture",
@@ -44,38 +36,27 @@ st.set_page_config(
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data" / "processed"
 
-GREEN = "#245B43"
-DARK = "#153A2D"
-MINT = "#EAF2EB"
-GOLD = "#D8B56D"
-INK = "#1D2C25"
-MUTED = "#718078"
-LINE = "#E5EAE5"
+# Palet TaniLink
+DARK, GREEN, SAGE, GOLD, MINT = "#153A2D", "#245B43", "#8FA895", "#D8B56D", "#EAF2EB"
+CHART_RANGE = [GREEN, GOLD, SAGE, DARK, "#B9C7BC"]
 
 
 # =========================================================
-# IMAGE SOURCES
+# IMAGES
 # =========================================================
-
-# Foto cadangan berupa lanskap pertanian.
-# Digunakan agar produk yang fotonya gagal dimuat
-# tidak berubah menjadi foto komoditas yang salah.
 
 IMAGE_FARM = (
     "https://images.unsplash.com/photo-1500382017468-9049fed747ef"
     "?auto=format&fit=crop&w=1800&q=90"
 )
 
-# Gabah kering / padi yang masih memiliki kulit.
-IMAGE_GABAH = (
-    "https://greenboiler.vn/vnt_upload/news/05_2025/hat_lua.jpg"
-)
 
-# Beras.
-IMAGE_RICE = (
-    "https://images.unsplash.com/photo-1586201375761-83865001e31c"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
+def unsplash(photo_id):
+    return f"https://images.unsplash.com/{photo_id}?auto=format&fit=crop&w=1200&q=85"
+
+
+# Gabah kering / padi yang masih memiliki kulit.
+IMAGE_GABAH = "https://greenboiler.vn/vnt_upload/news/05_2025/hat_lua.jpg"
 
 # Cabai merah.
 IMAGE_CHILI = (
@@ -95,44 +76,413 @@ IMAGE_GARLIC = (
     "inline-images/garlic2_600x600.jpg"
 )
 
-# Jagung.
-IMAGE_CORN = (
-    "https://images.unsplash.com/photo-1551754655-cd27e38d2076"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
+IMAGE_RICE = unsplash("photo-1586201375761-83865001e31c")
+IMAGE_CORN = unsplash("photo-1551754655-cd27e38d2076")
+IMAGE_TOMATO = unsplash("photo-1546094096-0df4bcaaa337")
+IMAGE_VEGETABLE = unsplash("photo-1540420773420-3366772f4999")
+IMAGE_FRUIT = unsplash("photo-1619566636858-adf3ef46400b")
+IMAGE_PLANTATION = unsplash("photo-1500382017468-9049fed747ef")
+IMAGE_CARROT = unsplash("photo-1757332914679-0906a57881e1")
+IMAGE_POTATO = unsplash("photo-1673533548476-2674de9560e7")
 
-# Tomat.
-IMAGE_TOMATO = (
-    "https://images.unsplash.com/photo-1546094096-0df4bcaaa337"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
 
-# Sayuran campur.
-IMAGE_VEGETABLE = (
-    "https://images.unsplash.com/photo-1540420773420-3366772f4999"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
+def product_image(product):
+    name = str(product or "").lower()
 
-# Buah.
-IMAGE_FRUIT = (
-    "https://images.unsplash.com/photo-1619566636858-adf3ef46400b"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
+    rules = [
+        (["gabah", "paddy"], IMAGE_GABAH),
+        (["cabai", "cabe", "chili", "chilli", "pepper"], IMAGE_CHILI),
+        (["bawang merah", "shallot", "red onion"], IMAGE_SHALLOT),
+        (["bawang putih", "garlic"], IMAGE_GARLIC),
+        (["beras", "rice"], IMAGE_RICE),
+        (["jagung", "corn"], IMAGE_CORN),
+        (["tomat", "tomato"], IMAGE_TOMATO),
+        (["wortel", "carrot"], IMAGE_CARROT),
+        (["kentang", "potato"], IMAGE_POTATO),
+        (["mangga", "mango", "jeruk", "orange", "apel", "apple", "pisang",
+          "banana", "semangka", "melon", "pepaya", "nanas", "anggur",
+          "buah", "fruit"], IMAGE_FRUIT),
+        (["kubis", "kol", "cabbage", "terong", "eggplant", "bayam",
+          "kangkung", "sawi", "selada", "brokoli", "sayur", "vegetable",
+          "spinach", "lettuce"], IMAGE_VEGETABLE),
+        (["kopi", "coffee", "kakao", "cocoa", "teh", "tea", "karet",
+          "kelapa", "cengkeh", "vanili", "lada"], IMAGE_PLANTATION),
+    ]
 
-# Komoditas perkebunan.
-IMAGE_PLANTATION = (
-    "https://images.unsplash.com/photo-1500382017468-9049fed747ef"
-    "?auto=format&fit=crop&w=1200&q=85"
-)
+    for keywords, image in rules:
+        if any(k in name for k in keywords):
+            return image
+
+    return IMAGE_FARM
+
+
+CATEGORY_KEYWORDS = {
+    "Sayuran": ["cabai", "cabe", "bawang", "tomat", "kentang", "wortel", "kubis",
+                "kol", "terong", "bayam", "kangkung", "sawi", "selada", "brokoli", "sayur"],
+    "Buah-buahan": ["mangga", "jeruk", "apel", "pisang", "buah", "semangka",
+                    "melon", "pepaya", "nanas", "anggur"],
+    "Beras & Padi": ["gabah", "padi", "beras", "rice", "paddy"],
+    "Palawija": ["jagung", "kedelai", "kacang", "singkong", "ubi"],
+    "Perkebunan": ["kopi", "kakao", "teh", "karet", "kelapa", "cengkeh", "vanili", "lada"],
+}
+
+CATEGORY_IMAGES = {
+    "Sayuran": IMAGE_VEGETABLE,
+    "Buah-buahan": IMAGE_FRUIT,
+    "Beras & Padi": IMAGE_GABAH,
+    "Palawija": IMAGE_CORN,
+    "Perkebunan": IMAGE_PLANTATION,
+}
 
 
 # =========================================================
-# DATA LOADING
+# STYLE
 # =========================================================
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --dark: #153A2D;
+    --green: #245B43;
+    --mint: #EAF2EB;
+    --gold: #D8B56D;
+    --cream: #F7F8F3;
+    --text: #46564B;
+    --line: #E5EAE5;
+    --white: #FFFFFF;
+}
+
+html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; color: var(--text); }
+.stApp { background: var(--cream); }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stToolbar"], footer { visibility: hidden; }
+.block-container { max-width: 1280px; padding: 0 2rem 3rem 2rem; }
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif !important;
+    letter-spacing: -.03em;
+    color: var(--dark) !important;
+    font-weight: 800 !important;
+}
+p { line-height: 1.7; }
+
+/* ---------- Brand ---------- */
+.brandbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--dark);
+    border-bottom: 3px solid var(--gold);
+    border-radius: 8px 8px 0 0;
+    padding: 10px 22px; min-height: 66px;
+}
+.brand { display: flex; align-items: center; gap: 11px; padding: 5px 0; }
+.brand-icon {
+    width: 42px; height: 42px; border-radius: 50%; background: white; color: var(--green);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.brand-title { font-family: 'Manrope'; font-weight: 800; color: white; font-size: 21px; line-height: 1; }
+.brand-sub {
+    font-size: 9px; color: #C4D6CA; letter-spacing: .15em;
+    text-transform: uppercase; margin-top: 5px;
+}
+
+/* ---------- Navigation (wrap di HP) ---------- */
+.stButton button, .stFormSubmitButton button {
+    border-radius: 6px !important; font-weight: 700 !important; font-size: 12px !important;
+    padding: 11px 10px !important; min-height: 39px;
+    background: white !important; color: var(--dark) !important;
+    border: 1px solid var(--line) !important; transition: all .2s ease !important;
+}
+.stButton button:hover {
+    border-color: var(--green) !important; color: var(--green) !important;
+    background: var(--mint) !important;
+}
+.stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"],
+.stFormSubmitButton button[kind="primaryFormSubmit"] {
+    background: var(--green) !important; color: white !important; border-color: var(--green) !important;
+}
+.st-key-nav { margin: 10px 0 4px; }
+.st-key-nav [data-testid="stHorizontalBlock"] { flex-wrap: wrap; gap: .4rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: 455px; border-radius: 0 0 8px 8px; overflow: hidden; position: relative;
+    display: flex; align-items: center;
+    background-image:
+        linear-gradient(90deg, rgba(9,31,23,.84) 0%, rgba(9,31,23,.57) 48%, rgba(9,31,23,.12) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover; background-position: center 52%;
+}
+.hero-inner { padding: 60px 7%; max-width: 790px; color: white; }
+.hero-kicker {
+    display: inline-block; padding: 8px 13px; border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px; background: rgba(255,255,255,.10); font-size: 10px;
+    letter-spacing: .18em; font-weight: 800; text-transform: uppercase; color: #D7E8D9;
+}
+.hero h1 {
+    font-size: clamp(34px, 5.2vw, 64px) !important; line-height: 1.08;
+    color: white !important; margin-top: 20px; margin-bottom: 20px;
+}
+.hero-copy { font-size: 14px; line-height: 1.9; color: #E5EEE7; max-width: 570px; }
+.hero-tag {
+    display: inline-block; margin-top: 22px; padding: 9px 13px;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.10);
+    color: white; font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* ---------- Section ---------- */
+.section { padding: 40px 0 16px 0; }
+.eyebrow {
+    font-size: 10px; font-weight: 800; color: var(--green); text-transform: uppercase;
+    letter-spacing: .2em; margin-bottom: 12px;
+}
+.section-title {
+    font-family: 'Manrope'; font-size: 32px; line-height: 1.2; font-weight: 800;
+    color: var(--dark); letter-spacing: -.045em;
+}
+.category-grid-title {
+    font-family: 'Manrope'; font-size: 27px; font-weight: 800; color: var(--dark);
+    margin-bottom: 10px; letter-spacing: -.04em;
+}
+.section-copy { font-size: 13px; line-height: 1.9; color: #68776E; max-width: 650px; }
+
+[class*="st-key-sec_"] {
+    background: #fff; border: 1px solid var(--line) !important;
+    border-radius: 14px !important; padding: 1.2rem 1.4rem !important;
+    box-shadow: 0 6px 20px rgba(21,58,45,.05);
+}
+
+/* ---------- Category ---------- */
+.category-card {
+    height: 155px; border-radius: 9px; overflow: hidden; position: relative;
+    background-size: cover; background-position: center; display: flex;
+    align-items: flex-end; padding: 14px; box-shadow: 0 4px 15px rgba(0,0,0,.09);
+    transition: transform .2s ease;
+}
+.category-card:hover { transform: translateY(-5px); }
+.category-card-title {
+    color: white; font-family: 'Manrope'; font-size: 15px; font-weight: 800;
+    text-shadow: 0 2px 7px rgba(0,0,0,.4);
+}
+.category-card-count { color: white; font-size: 10px; margin-top: 3px; }
+
+/* ---------- Featured ---------- */
+.featured-card {
+    background: white; border: 1px solid #E7EBE6; border-radius: 9px; overflow: hidden;
+    margin-bottom: 18px; box-shadow: 0 4px 15px rgba(21,58,45,.05);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.featured-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(21,58,45,.10); }
+.featured-image { width: 100%; height: 175px; background-size: cover; background-position: center; background-color: #EAF2EB; }
+.featured-content { padding: 15px 17px 18px; }
+.featured-name { font-family: 'Manrope'; font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 5px; }
+.featured-location { font-size: 10px; color: #829087; margin-bottom: 12px; }
+.featured-price { font-size: 19px; font-weight: 800; color: var(--green); }
+.featured-info {
+    border-top: 1px solid #E8EDE8; margin-top: 12px; padding-top: 10px;
+    font-size: 10px; color: #718078; line-height: 1.9;
+}
+
+/* ---------- Stats ---------- */
+.stats-band {
+    display: grid; grid-template-columns: repeat(4, 1fr); background: var(--dark);
+    color: white; padding: 30px 25px; margin-top: 28px; border-radius: 8px 8px 0 0;
+}
+.stat { padding: 8px 25px; border-right: 1px solid rgba(255,255,255,.17); }
+.stat:last-child { border: 0; }
+.stat-number { font-family: 'Manrope'; font-size: 34px; font-weight: 800; color: white; }
+.stat-label { font-size: 11px; color: #C4D6CA; margin-top: 4px; }
+.stats-note {
+    padding: 10px 16px; background: #F5F8F5; border: 1px solid #E8EEE8; border-top: 0;
+    color: #718078; font-size: 10px; text-align: right; border-radius: 0 0 8px 8px;
+}
+
+/* ---------- CTA ---------- */
+.home-cta {
+    background: linear-gradient(110deg, #153A2D, #2E684A); border-radius: 8px;
+    padding: 42px 5%; margin-top: 48px;
+}
+.home-cta .eyebrow { color: var(--gold); }
+.home-cta h2 { color: white !important; font-size: 30px !important; margin-bottom: 10px; }
+.home-cta p { color: #D8E5DA; font-size: 13px; max-width: 550px; }
+
+/* ---------- Metrics ---------- */
+div[data-testid="stMetric"] {
+    background: var(--cream); border: 1px solid var(--line); padding: 14px 16px; border-radius: 12px;
+}
+div[data-testid="stMetricValue"] { color: var(--dark); font-family: 'Manrope'; font-weight: 800; }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); }
+
+/* ---------- Footer ---------- */
+.footer {
+    margin-top: 55px; padding: 27px 0; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;
+    color: #87938B; font-size: 11px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 850px) {
+    .block-container { padding: 0 .8rem 2rem .8rem; }
+    .brandbar { padding: 8px 14px; min-height: 56px; }
+    .st-key-nav [data-testid="stColumn"],
+    .st-key-nav [data-testid="column"] {
+        min-width: calc(33.333% - .4rem) !important;
+        flex: 1 1 calc(33.333% - .4rem) !important;
+        width: auto !important;
+    }
+    .hero { min-height: 380px; }
+    .hero-inner { padding: 36px 6%; }
+    .hero-copy { font-size: 13px; }
+    .section { padding-top: 30px; }
+    .section-title { font-size: 26px; }
+    .category-grid-title { font-size: 22px; }
+    .category-card { height: 120px; }
+    .featured-image { height: 150px; }
+    .stats-band { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 22px 14px; }
+    .stat { padding: 6px 12px; }
+    .stat:nth-child(2) { border: 0; }
+    .stat-number { font-size: 28px; }
+    [class*="st-key-sec_"] { padding: .9rem .8rem !important; }
+    .home-cta { padding: 30px 6%; }
+    .home-cta h2 { font-size: 24px !important; }
+}
+
+/* =========================================
+   FIX LABEL INPUT HASIL PANEN
+========================================= */
+
+.st-key-sec_input label,
+.st-key-sec_input label p,
+.st-key-sec_input [data-testid="stWidgetLabel"],
+.st-key-sec_input [data-testid="stWidgetLabel"] p {
+    color: #245B43 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #245B43 !important;
+    font-weight: 600 !important;
+}
+
+/* Label checkbox */
+.st-key-sec_input [data-testid="stCheckbox"] label,
+.st-key-sec_input [data-testid="stCheckbox"] label p {
+    color: #245B43 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #245B43 !important;
+}
+
+/* Label form lebih mudah dibaca */
+.st-key-sec_input [data-testid="stWidgetLabel"] {
+    margin-bottom: 6px !important;
+}
+
+/* Warna teks di dalam input */
+.st-key-sec_input input,
+.st-key-sec_input [data-baseweb="select"] {
+    color: #FFFFFF !important;
+}
+/* Menyamakan tinggi ketiga kartu harga */
+.st-key-market_avg_card,
+.st-key-market_farmer_card,
+.st-key-price_range_card {
+    min-height: 112px;
+}
+
+/* Angka rata-rata dan harga petani */
+.st-key-market_avg_card [data-testid="stMetricValue"],
+.st-key-market_farmer_card [data-testid="stMetricValue"] {
+    color: #245B43 !important;
+    font-size: 1.8rem !important;
+}
+
+/* Angka rentang harga lebih kecil */
+.st-key-price_range_card [data-testid="stMetricValue"] {
+    color: #245B43 !important;
+    font-size: 1.25rem !important;
+    white-space: normal !important;
+}
+</style>
+"""
+
+# =========================================================
+# HELPERS
+# =========================================================
+
+def html(value):
+    st.html(textwrap.dedent(value).strip())
+
+
+def fmt_int(n):
+    try:
+        return f"{int(n):,}".replace(",", ".")
+    except (TypeError, ValueError):
+        return "-"
+
+
+def rupiah(value):
+    try:
+        number = float(value)
+        if pd.isna(number):
+            return "—"
+        return "Rp " + f"{number:,.0f}".replace(",", ".")
+    except (TypeError, ValueError):
+        return "—"
+
+
+def safe_text(value, default="—"):
+    if value is None:
+        return default
+    try:
+        if pd.isna(value):
+            return default
+    except (TypeError, ValueError):
+        pass
+    result = str(value).strip()
+    return result if result else default
+
+
+def to01(series):
+    return series.astype(str).str.strip().str.lower().isin(
+        ["1", "1.0", "true", "yes", "ya"]
+    ).astype(int)
+
+
+def find_col(df, candidates):
+    return next((c for c in candidates if c in df.columns), None)
+
+
+def deal_rate(interactions):
+    if len(interactions) and "matched" in interactions.columns:
+        return to01(interactions["matched"]).mean() * 100
+    return 0.0
+
+
+def change_page(page):
+    st.session_state["current_page"] = page
+    st.rerun()
+
+
+def section_head(eyebrow, title, copy):
+    html(f"""
+    <div class="section">
+        <div class="eyebrow">{eyebrow}</div>
+        <div class="section-title">{title}</div>
+        <p class="section-copy">{copy}</p>
+    </div>
+    """)
+
+
+def use_module(name, farmer_input):
+    """Pakai modul anggota (src.<name>.render_tab) bila sudah ada."""
+    try:
+        fn = importlib.import_module(f"src.{name}").render_tab
+    except (ImportError, AttributeError):
+        return False
+    fn(farmer_input)
+    return True
+
 
 @st.cache_data
 def load_data():
-
     files = {
         "listings": "listings_clean.csv",
         "requests": "buyer_requests_clean.csv",
@@ -140,2750 +490,1119 @@ def load_data():
         "market": "market_prices_clean.csv",
         "suppliers": "suppliers_clean.csv",
     }
-
-    result = {}
-    missing = []
-
-    for key, filename in files.items():
-
-        path = DATA_DIR / filename
-
-        if not path.exists():
-            missing.append(filename)
-        else:
-            result[key] = pd.read_csv(path)
-
+    missing = [f for f in files.values() if not (DATA_DIR / f).exists()]
     if missing:
-
-        raise FileNotFoundError(
-            "File berikut belum ditemukan di data/processed: "
-            + ", ".join(missing)
-        )
-
-    return result
+        raise FileNotFoundError("File belum ada di data/processed: " + ", ".join(missing))
+    return {k: pd.read_csv(DATA_DIR / f) for k, f in files.items()}
 
 
 # =========================================================
-# GENERAL HELPERS
+# FARMER INPUT (disimpan di session_state)
 # =========================================================
 
-def to01(series):
+PACKAGING_OPTS = [
+    "Keranjang Bambu Berventilasi", "Keranjang Plastik", "Kardus Berlubang",
+    "Karung Jaring", "Karung Plastik 50 kg", "Karung Goni",
+    "Karung Jumbo", "Peti Kayu", "Curah Pikap",
+]
+
+
+def farmer_options(data):
+    listings = data["listings"]
+
+    def options(col, fallback):
+        if col in listings.columns:
+            vals = sorted(listings[col].dropna().astype(str).unique().tolist())
+            if vals:
+                return vals
+        return fallback
 
     return (
-        series.astype(str)
-        .str.strip()
-        .str.lower()
-        .isin(["1", "1.0", "true", "yes", "ya"])
-        .astype(int)
+        options("product", ["Cabai Merah Besar", "Bawang Merah", "Jagung Pipilan",
+                            "Gabah Kering Panen", "Tomat"]),
+        options("area", ["Malang", "Kediri", "Blitar", "Probolinggo", "Nganjuk",
+                         "Banyuwangi", "Jember"]),
+        options("grade", ["A", "B", "C"]),
     )
 
 
-def rupiah(value):
-
-    try:
-
-        number = float(value)
-
-        if pd.isna(number):
-            return "—"
-
-        return (
-            "Rp "
-            + f"{number:,.0f}".replace(",", ".")
-        )
-
-    except (TypeError, ValueError):
-
-        return "—"
+def build_farmer(product, area, grade, packaging, qty, price, available, deliver):
+    # Kunci Inggris dan Indonesia disediakan sekaligus untuk modul anggota.
+    return {
+        "product": product, "area": area, "grade": grade, "packaging": packaging,
+        "quantity_kg": int(qty), "price_per_kg": int(price),
+        "available_date": available, "can_deliver": bool(deliver),
+        "produk": product, "wilayah": area, "jumlah_kg": int(qty),
+        "harga_per_kg": int(price), "tanggal_tersedia": available,
+    }
 
 
-def safe_text(value, default="—"):
+def default_farmer(data):
+    products, areas, grades = farmer_options(data)
+    product = products[0]
+    price = 30000
+    listings = data["listings"]
 
-    if value is None:
-        return default
+    if {"product", "price_per_kg"} <= set(listings.columns):
+        median = pd.to_numeric(
+            listings.loc[listings["product"].astype(str) == product, "price_per_kg"],
+            errors="coerce",
+        ).median()
+        if pd.notna(median):
+            price = int(min(100000, max(1000, round(median / 500) * 500)))
 
-    try:
+    grade = "B" if "B" in grades else grades[0]
 
-        if pd.isna(value):
-            return default
-
-    except (TypeError, ValueError):
-        pass
-
-    result = str(value).strip()
-
-    return result if result else default
-
-
-def html(value):
-
-    st.html(textwrap.dedent(value).strip())
+    return build_farmer(product, areas[0], grade, PACKAGING_OPTS[0],
+                        400, price, date.today(), False)
 
 
-def change_page(page):
+def get_farmer(data):
+    return st.session_state.get("input_petani") or default_farmer(data)
 
-    st.session_state["current_page"] = page
-    st.rerun()
+
+def farmer_notice():
+    if "input_petani" not in st.session_state:
+        st.caption("Memakai contoh data. Isi halaman **Input Hasil Panen** agar hasil sesuai panen Anda.")
 
 
 # =========================================================
-# CATEGORY MAPPING
-# =========================================================
-
-CATEGORY_KEYWORDS = {
-
-    "Sayuran": [
-        "cabai",
-        "cabe",
-        "bawang",
-        "tomat",
-        "kentang",
-        "wortel",
-        "kubis",
-        "kol",
-        "terong",
-        "bayam",
-        "kangkung",
-        "sawi",
-        "selada",
-        "brokoli",
-        "sayur",
-    ],
-
-    "Buah-buahan": [
-        "mangga",
-        "jeruk",
-        "apel",
-        "pisang",
-        "buah",
-        "semangka",
-        "melon",
-        "pepaya",
-        "nanas",
-        "anggur",
-    ],
-
-    "Beras & Padi": [
-        "gabah",
-        "padi",
-        "beras",
-        "rice",
-        "paddy",
-    ],
-
-    "Palawija": [
-        "jagung",
-        "kedelai",
-        "kacang",
-        "singkong",
-        "ubi",
-    ],
-
-    "Perkebunan": [
-        "kopi",
-        "kakao",
-        "teh",
-        "karet",
-        "kelapa",
-        "cengkeh",
-        "vanili",
-        "lada",
-    ],
-}
-
-
-CATEGORY_IMAGES = {
-
-    "Sayuran": IMAGE_VEGETABLE,
-
-    "Buah-buahan": IMAGE_FRUIT,
-
-    "Beras & Padi": IMAGE_GABAH,
-
-    "Palawija": IMAGE_CORN,
-
-    "Perkebunan": IMAGE_PLANTATION,
-}
-
-
-def get_category(product):
-
-    name = safe_text(product, "").lower()
-
-    for category, keywords in CATEGORY_KEYWORDS.items():
-
-        if any(keyword in name for keyword in keywords):
-            return category
-
-    return "Lainnya"
-
-
-# =========================================================
-# PRODUCT IMAGE MAPPING
-# =========================================================
-
-def product_image(product):
-
-    name = safe_text(product, "").lower()
-
-    # -----------------------------------------------------
-    # 1. GABAH KERING PANEN
-    # Diperiksa sebelum beras dan padi umum.
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "gabah",
-        "paddy",
-    ]):
-
-        return IMAGE_GABAH
-
-    # -----------------------------------------------------
-    # 2. CABAI MERAH
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "cabai",
-        "cabe",
-        "chili",
-        "chilli",
-        "pepper",
-    ]):
-
-        return IMAGE_CHILI
-
-    # -----------------------------------------------------
-    # 3. BAWANG MERAH
-    # Diperiksa sebelum kata bawang umum.
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "bawang merah",
-        "shallot",
-        "red onion",
-    ]):
-
-        return IMAGE_SHALLOT
-
-    # -----------------------------------------------------
-    # 4. BAWANG PUTIH
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "bawang putih",
-        "garlic",
-    ]):
-
-        return IMAGE_GARLIC
-
-    # -----------------------------------------------------
-    # 5. BERAS
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "beras",
-        "rice",
-    ]):
-
-        return IMAGE_RICE
-
-    # -----------------------------------------------------
-    # 6. JAGUNG
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "jagung",
-        "corn",
-    ]):
-
-        return IMAGE_CORN
-
-    # -----------------------------------------------------
-    # 7. TOMAT
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "tomat",
-        "tomato",
-    ]):
-
-        return IMAGE_TOMATO
-
-    # -----------------------------------------------------
-    # 8. WORTEL
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "wortel",
-        "carrot",
-    ]):
-
-        return (
-            "https://images.unsplash.com/photo-1757332914679-0906a57881e1"
-            "?auto=format&fit=crop&w=1200&q=85"
-        )
-
-    # -----------------------------------------------------
-    # 9. KENTANG
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "kentang",
-        "potato",
-    ]):
-
-        return (
-            "https://images.unsplash.com/photo-1673533548476-2674de9560e7"
-            "?auto=format&fit=crop&w=1200&q=85"
-        )
-
-    # -----------------------------------------------------
-    # 10. BUAH-BUAHAN
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "mangga",
-        "mango",
-        "jeruk",
-        "orange",
-        "apel",
-        "apple",
-        "pisang",
-        "banana",
-        "semangka",
-        "melon",
-        "pepaya",
-        "nanas",
-        "anggur",
-        "buah",
-        "fruit",
-    ]):
-
-        return IMAGE_FRUIT
-
-    # -----------------------------------------------------
-    # 11. SAYURAN LAINNYA
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "kubis",
-        "kol",
-        "cabbage",
-        "terong",
-        "eggplant",
-        "bayam",
-        "kangkung",
-        "sawi",
-        "selada",
-        "brokoli",
-        "sayur",
-        "vegetable",
-        "spinach",
-        "lettuce",
-    ]):
-
-        return IMAGE_VEGETABLE
-
-    # -----------------------------------------------------
-    # 12. PERKEBUNAN
-    # -----------------------------------------------------
-
-    if any(keyword in name for keyword in [
-        "kopi",
-        "coffee",
-        "kakao",
-        "cocoa",
-        "teh",
-        "tea",
-        "karet",
-        "kelapa",
-        "cengkeh",
-        "vanili",
-        "lada",
-    ]):
-
-        return IMAGE_PLANTATION
-
-    # -----------------------------------------------------
-    # 13. DEFAULT IMAGE
-    # Produk yang tidak dikenali menggunakan foto pertanian.
-    # Tidak lagi menggunakan foto sayuran campur.
-    # -----------------------------------------------------
-
-    return IMAGE_FARM
-
-
-def product_image_fallback(product):
-
-    # Cadangan berupa foto pertanian umum.
-    # Tidak menggunakan gambar komoditas yang berbeda.
-
-    return IMAGE_FARM
-
-
-# =========================================================
-# DESIGN SYSTEM
-# =========================================================
-
-CSS = """
-<style>
-
-@import url(
-'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap'
-);
-
-:root {
-    --green: #245B43;
-    --fresh: #79A52B;
-    --dark: #153A2D;
-    --mint: #EAF2EB;
-    --cream: #F7F8F3;
-    --gold: #D8B56D;
-    --text: #46564B;
-    --white: #FFFFFF;
-    --line: #E5EAE5;
-}
-
-html,
-body,
-[class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-}
-
-.stApp {
-    background: var(--cream);
-}
-
-[data-testid="stHeader"] {
-    background: transparent;
-}
-
-[data-testid="stToolbar"],
-footer {
-    visibility: hidden;
-}
-
-.block-container {
-    max-width: 1440px;
-    padding: 0 4rem 3rem 4rem;
-}
-
-h1,
-h2,
-h3 {
-    font-family: 'Manrope', sans-serif !important;
-    letter-spacing: -.04em;
-}
-
-h1,
-h2 {
-    color: var(--dark) !important;
-    font-weight: 800 !important;
-}
-
-p {
-    line-height: 1.7;
-}
-
-/* =========================================================
-   BRAND HEADER
-========================================================= */
-
-.brandbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--fresh);
-    border-radius: 8px 8px 0 0;
-    padding: 10px 22px;
-    min-height: 66px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 5px 0;
-}
-
-.brand-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: white;
-    color: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-}
-
-.brand-title {
-    font-family: 'Manrope';
-    font-weight: 800;
-    color: white;
-    font-size: 21px;
-    line-height: 1;
-}
-
-.brand-sub {
-    font-size: 9px;
-    color: #EFF7DF;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    margin-top: 5px;
-}
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-.stButton button {
-    border-radius: 6px !important;
-    font-weight: 700 !important;
-    font-size: 11px !important;
-    padding: 11px 10px !important;
-    min-height: 39px;
-    background: white !important;
-    color: var(--dark) !important;
-    border: 1px solid var(--line) !important;
-    transition: all .2s ease !important;
-}
-
-.stButton button:hover {
-    border-color: var(--green) !important;
-    color: var(--green) !important;
-    background: var(--mint) !important;
-}
-
-.stButton button[kind="primary"] {
-    background: var(--green) !important;
-    color: white !important;
-    border-color: var(--green) !important;
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    min-height: 455px;
-    border-radius: 0 0 8px 8px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(9,31,23,.84) 0%,
-            rgba(9,31,23,.57) 48%,
-            rgba(9,31,23,.12) 100%
-        ),
-        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85');
-    background-size: cover;
-    background-position: center 52%;
-}
-
-.hero-inner {
-    padding: 60px 7%;
-    max-width: 790px;
-    color: white;
-}
-
-.hero-kicker {
-    display: inline-block;
-    padding: 8px 13px;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 30px;
-    background: rgba(255,255,255,.10);
-    font-size: 10px;
-    letter-spacing: .18em;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #D7E8D9;
-}
-
-.hero h1 {
-    font-size: clamp(40px, 5.2vw, 64px) !important;
-    line-height: 1.08;
-    color: white !important;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-
-.hero-copy {
-    font-size: 14px;
-    line-height: 1.9;
-    color: #E5EEE7;
-    max-width: 570px;
-}
-
-.hero-tag {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 9px 13px;
-    border: 1px solid rgba(255,255,255,.35);
-    background: rgba(255,255,255,.10);
-    color: white;
-    font-size: 10px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   SECTION
-========================================================= */
-
-.section {
-    padding: 48px 0 18px 0;
-}
-
-.eyebrow {
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--green);
-    text-transform: uppercase;
-    letter-spacing: .2em;
-    margin-bottom: 12px;
-}
-
-.section-title {
-    font-family: 'Manrope';
-    font-size: 34px;
-    line-height: 1.2;
-    font-weight: 800;
-    color: var(--dark);
-    letter-spacing: -.045em;
-}
-
-.category-grid-title {
-    font-family: 'Manrope';
-    font-size: 27px;
-    font-weight: 800;
-    color: var(--dark);
-    margin-bottom: 10px;
-    letter-spacing: -.04em;
-}
-
-.section-copy {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #68776E;
-    max-width: 650px;
-}
-
-/* =========================================================
-   CATEGORY CARDS
-========================================================= */
-
-.category-card {
-    height: 155px;
-    border-radius: 9px;
-    overflow: hidden;
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: flex-end;
-    padding: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,.09);
-    transition: transform .2s ease;
-}
-
-.category-card:hover {
-    transform: translateY(-5px);
-}
-
-.category-card-title {
-    color: white;
-    font-family: 'Manrope';
-    font-size: 15px;
-    font-weight: 800;
-    text-shadow: 0 2px 7px rgba(0,0,0,.4);
-}
-
-.category-card-count {
-    color: white;
-    font-size: 10px;
-    margin-top: 3px;
-}
-
-/* =========================================================
-   FEATURED PRODUCTS
-========================================================= */
-
-.featured-card {
-    background: white;
-    border: 1px solid #E7EBE6;
-    border-radius: 9px;
-    overflow: hidden;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 15px rgba(21,58,45,.05);
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.featured-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(21,58,45,.10);
-}
-
-.featured-image {
-    width: 100%;
-    height: 175px;
-    background-size: cover;
-    background-position: center;
-    background-color: #EAF2EB;
-}
-
-.featured-content {
-    padding: 15px 17px 18px;
-}
-
-.featured-name {
-    font-family: 'Manrope';
-    font-size: 16px;
-    font-weight: 800;
-    color: #153A2D;
-    margin-bottom: 5px;
-}
-
-.featured-location {
-    font-size: 10px;
-    color: #829087;
-    margin-bottom: 12px;
-}
-
-.featured-price {
-    font-size: 19px;
-    font-weight: 800;
-    color: #245B43;
-}
-
-.featured-info {
-    border-top: 1px solid #E8EDE8;
-    margin-top: 12px;
-    padding-top: 10px;
-    font-size: 10px;
-    color: #718078;
-    line-height: 1.9;
-}
-
-/* =========================================================
-   STATISTICS
-========================================================= */
-
-.stats-band {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    background: var(--dark);
-    color: white;
-    padding: 30px 25px;
-    margin-top: 28px;
-    border-radius: 8px 8px 0 0;
-}
-
-.stat {
-    padding: 8px 25px;
-    border-right: 1px solid rgba(255,255,255,.17);
-}
-
-.stat:last-child {
-    border: 0;
-}
-
-.stat-number {
-    font-family: 'Manrope';
-    font-size: 34px;
-    font-weight: 800;
-    color: white;
-}
-
-.stat-label {
-    font-size: 11px;
-    color: #C4D6CA;
-    margin-top: 4px;
-}
-
-.stats-note {
-    padding: 10px 16px;
-    background: #F5F8F5;
-    border: 1px solid #E8EEE8;
-    border-top: 0;
-    color: #718078;
-    font-size: 10px;
-    text-align: right;
-    border-radius: 0 0 8px 8px;
-}
-
-/* =========================================================
-   CTA
-========================================================= */
-
-.home-cta {
-    background: linear-gradient(110deg,#153A2D,#2E684A);
-    border-radius: 8px;
-    padding: 42px 5%;
-    margin-top: 48px;
-}
-
-.home-cta .eyebrow {
-    color: #D8B56D;
-}
-
-.home-cta h2 {
-    color: white !important;
-    font-size: 30px !important;
-    margin-bottom: 10px;
-}
-
-.home-cta p {
-    color: #D8E5DA;
-    font-size: 13px;
-    max-width: 550px;
-}
-
-/* =========================================================
-   MARKETPLACE CARDS
-========================================================= */
-
-.market-card {
-    background: white;
-    border: 1px solid #E5EAE5;
-    border-radius: 10px;
-    overflow: hidden;
-    min-height: 0;
-    margin-bottom: 18px;
-    box-shadow: 0 5px 18px rgba(21,58,45,.06);
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.market-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(21,58,45,.12);
-}
-
-.market-card-image {
-    width: 100%;
-    height: 180px;
-    display: block;
-    background-color: #EAF2EB;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.market-card-content {
-    padding: 18px 20px 20px;
-}
-
-.market-card-label {
-    display: inline-block;
-    color: #245B43;
-    background: #EAF2EB;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    padding: 6px 9px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-}
-
-.market-card-title {
-    color: #153A2D;
-    font-family: 'Manrope', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 3px;
-}
-
-.market-card-variety {
-    color: #718078;
-    font-size: 11px;
-    margin-bottom: 13px;
-}
-
-.market-card-price-label {
-    color: #87938B;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 3px;
-}
-
-.market-card-price {
-    color: #245B43;
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 14px;
-}
-
-.market-card-detail {
-    border-top: 1px solid #E5EAE5;
-    padding-top: 11px;
-    color: #52645A;
-    font-size: 11px;
-    line-height: 2;
-}
-
-.market-card-date {
-    color: #87938B;
-    font-size: 10px;
-    margin-top: 9px;
-}
-
-/* =========================================================
-   METRICS AND DATA
-========================================================= */
-
-div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid var(--line);
-    padding: 15px;
-    border-radius: 7px;
-}
-
-div[data-testid="stMetricValue"] {
-    color: var(--dark);
-    font-family: 'Manrope';
-    font-weight: 800;
-}
-
-[data-testid="stDataFrame"] {
-    border: 1px solid var(--line);
-}
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer {
-    margin-top: 55px;
-    padding: 27px 0;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    color: #87938B;
-    font-size: 10px;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media(max-width: 850px) {
-
-    .block-container {
-        padding: 0 1rem 2rem 1rem;
-    }
-
-    .hero {
-        min-height: 370px;
-    }
-
-    .hero-inner {
-        padding: 38px 7%;
-    }
-
-    .stats-band {
-        grid-template-columns: repeat(2,1fr);
-        gap: 16px;
-    }
-
-    .stat:nth-child(2) {
-        border: 0;
-    }
-
-    .section {
-        padding-top: 38px;
-    }
-
-    .category-card {
-        height: 120px;
-    }
-
-    .featured-image {
-        height: 145px;
-    }
-
-    .market-card-image {
-        height: 150px;
-    }
-
-    .market-card {
-        min-height: 0;
-    }
-}
-
-</style>
-"""
-
-
-# =========================================================
-# BRAND HEADER
+# BRAND + NAV
 # =========================================================
 
 def render_brand():
-
     html("""
     <div class="brandbar">
-
         <div class="brand">
-
             <div class="brand-icon">🌱</div>
-
             <div>
-
-                <div class="brand-title">
-                    TaniLink
-                </div>
-
-                <div class="brand-sub">
-                    Agriculture • Market • Technology
-                </div>
-
+                <div class="brand-title">TaniLink</div>
+                <div class="brand-sub">Agriculture • Market • Technology</div>
             </div>
-
         </div>
-
     </div>
     """)
 
+PAGES = [
+    "Beranda",
+    "Input Hasil Panen",
+    "Harga Pasar",
+    "Profil Pembeli",
+    "Peluang Transaksi",
+    "Asisten Tani"
+]
+
+
+def render_nav():
+    with st.container(key="nav"):
+        cols = st.columns(len(PAGES), gap="small")
+
+        for i, page in enumerate(PAGES):
+            with cols[i]:
+                if st.button(
+                    page,
+                    key=f"nav_button_{i}",
+                    type=(
+                        "primary"
+                        if st.session_state["current_page"] == page
+                        else "secondary"
+                    ),
+                    use_container_width=True,
+                ):
+                    st.session_state["current_page"] = page
+                    st.rerun()
+
+
 
 # =========================================================
-# HERO
+# HOME
 # =========================================================
 
 def render_hero():
-
     html("""
-    <section class="hero">
-
+    <div class="hero">
         <div class="hero-inner">
-
             <div class="hero-kicker">
-                🌱 &nbsp; Growing a smarter agricultural ecosystem
+                PERTANIAN • PASAR • TEKNOLOGI
             </div>
 
             <h1>
-                Connecting Harvests.<br>
-                Creating Opportunities.
+                Hasil Panen Lebih Bernilai.<br>
+                Peluang Pasar Lebih Luas.
             </h1>
 
             <div class="hero-copy">
-                TaniLink menghubungkan petani dan pembeli melalui
-                informasi harga, kebutuhan pasar, serta teknologi
-                analitik untuk menciptakan rantai pasok pertanian
-                yang lebih transparan, efisien, dan berkelanjutan.
+                TaniLink membantu petani membandingkan harga pasar,
+                menawarkan hasil panen, dan menemukan peluang pembeli
+                dalam satu platform.
             </div>
 
             <div class="hero-tag">
-                Empowering Farmers · Enabling Better Markets
+                DEMO PLATFORM · MENGGUNAKAN DATA SINTETIS
             </div>
-
         </div>
-
-    </section>
-    """)
-
-    left, right = st.columns([1, 1])
-
-    with left:
-
-        if st.button(
-            "Explore Marketplace →",
-            type="primary",
-            key="hero_market",
-            use_container_width=True,
-        ):
-
-            st.session_state["market_category_filter"] = None
-            change_page("Marketplace")
-
-    with right:
-
-        if st.button(
-            "Explore Farmer Tools",
-            key="hero_farmer",
-            use_container_width=True,
-        ):
-
-            change_page("For Farmers")
-
-
-# =========================================================
-# CATEGORY SECTION
-# =========================================================
-
-def render_categories(data):
-
-    listings = data["listings"].copy()
-
-    if "product" not in listings.columns:
-        listings["product"] = ""
-
-    products = (
-        listings["product"]
-        .fillna("")
-        .astype(str)
-        .str.lower()
-    )
-
-    categories = list(CATEGORY_KEYWORDS.keys())
-
-    html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            Explore our categories
-        </div>
-
-        <div class="category-grid-title">
-            Jelajahi Kategori Komoditas
-        </div>
-
-        <p class="section-copy">
-            Temukan berbagai komoditas pertanian dari
-            petani dan supplier di TaniLink.
-        </p>
-
     </div>
     """)
 
-    columns = st.columns(5, gap="small")
+    c1, c2 = st.columns(2, gap="medium")
 
-    for col, category in zip(columns, categories):
+    with c1:
+        if st.button(
+            "Input Hasil Panen →",
+            type="primary",
+            key="hero_input",
+            use_container_width=True
+        ):
+            change_page("Input Hasil Panen")
 
+    with c2:
+        if st.button(
+            "Lihat Harga Pasar",
+            key="hero_market",
+            use_container_width=True
+        ):
+            change_page("Harga Pasar")
+
+
+
+
+def render_categories(data):
+    listings = data["listings"]
+
+    products = (
+        listings["product"].fillna("").astype(str).str.lower()
+        if "product" in listings.columns
+        else pd.Series([], dtype=str)
+    )
+
+    html("""
+    <div class="section">
+        <div class="eyebrow">Jelajahi Komoditas</div>
+        <div class="category-grid-title">
+            Apa Hasil Panen Anda?
+        </div>
+        <p class="section-copy">
+            Pilih komoditas untuk melihat penawaran dan informasi harga
+            sebagai bahan pertimbangan sebelum menjual hasil panen.
+        </p>
+    </div>
+    """)
+
+    # Hitung jumlah penawaran setiap kategori
+    category_counts = {}
+
+    for category in CATEGORY_KEYWORDS:
         keywords = CATEGORY_KEYWORDS[category]
 
-        count = products.apply(
-            lambda product: any(
-                keyword in product for keyword in keywords
-            )
-        ).sum()
+        count = int(
+            products.apply(
+                lambda p: any(k in p for k in keywords)
+            ).sum()
+        )
 
-        image_url = CATEGORY_IMAGES[category]
+        category_counts[category] = count
+
+    # Hanya tampilkan kategori yang memiliki penawaran
+    available_categories = [
+        category
+        for category, count in category_counts.items()
+        if count > 0
+    ]
+
+    if not available_categories:
+        st.info("Belum ada penawaran komoditas tersedia.")
+        return
+
+    columns = st.columns(len(available_categories), gap="small")
+
+    for col, category in zip(columns, available_categories):
+        count = category_counts[category]
 
         with col:
-
             html(f"""
-            <div
-                class="category-card"
-                style="
-                    background-image:
+            <div class="category-card"
+                 style="background-image:
                     linear-gradient(
                         0deg,
-                        rgba(12,35,24,.82),
+                        rgba(12,35,24,.85),
                         rgba(12,35,24,.05)
                     ),
-                    url('{image_url}'),
-                    url('{IMAGE_FARM}');
-                "
-            >
+                    url('{CATEGORY_IMAGES[category]}'),
+                    url('{IMAGE_FARM}');">
 
                 <div>
-
                     <div class="category-card-title">
                         {escape(category)}
                     </div>
-
                     <div class="category-card-count">
-                        {count} Produk Tersedia
+                        {count} Penawaran
                     </div>
-
                 </div>
-
             </div>
             """)
 
             if st.button(
-                "Jelajahi →",
+                "Lihat Harga →",
                 key=f"category_{category}",
-                use_container_width=True,
+                use_container_width=True
             ):
-
-                st.session_state["market_category_filter"] = category
-                st.session_state["market_page"] = 1
-                change_page("Marketplace")
+                change_page("Harga Pasar")
 
 
-# =========================================================
-# FEATURED PRODUCTS
-# =========================================================
+
+def market_average(data):
+    market = data.get("market", pd.DataFrame())
+
+    prod_col = find_col(market, ["product", "commodity", "komoditas", "nama_komoditas"])
+    price_col = find_col(market, ["price_per_kg", "market_price", "price", "harga",
+                                  "harga_per_kg", "avg_price"])
+
+    if market.empty or not prod_col or not price_col:
+        return {}
+
+    prices = pd.to_numeric(market[price_col], errors="coerce")
+
+    return prices.groupby(market[prod_col].astype(str)).mean().to_dict()
 
 def render_featured_products(data):
-
-    listings = data["listings"].copy()
+    listings = data["listings"]
+    averages = market_average(data)
 
     html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            Fresh from our farmers
-        </div>
-
-        <div class="category-grid-title">
-            Produk Hasil Panen Terbaru
-        </div>
-
-        <p class="section-copy">
-            Temukan hasil panen yang ditawarkan oleh
-            supplier dan petani TaniLink.
-        </p>
-
+    <div class="eyebrow">Referensi Penawaran</div>
+    <div class="category-grid-title">Contoh Penawaran Hasil Panen</div>
+    <p class="section-copy">
+         Lihat harga penawaran dari petani lain sebagai referensi
+         sebelum menentukan harga jual hasil panen Anda.
+         Data yang ditampilkan merupakan data simulasi.
+</p>
     </div>
     """)
 
     if listings.empty:
-
-        st.info("Belum ada produk yang tersedia.")
+        st.info("Belum ada data pembanding yang tersedia.")
         return
 
     products = listings.head(6)
 
     for row_start in range(0, len(products), 3):
-
         columns = st.columns(3, gap="medium")
-
-        batch = products.iloc[
-            row_start:row_start + 3
-        ]
+        batch = products.iloc[row_start:row_start + 3]
 
         for col, (_, item) in zip(columns, batch.iterrows()):
-
             with col:
-
-                product = safe_text(
-                    item.get("product"),
-                    "Komoditas"
-                )
-
-                area = safe_text(
-                    item.get("area")
-                )
-
-                grade = safe_text(
-                    item.get("grade")
-                )
-
-                variety = safe_text(
-                    item.get("variety")
-                )
-
-                quantity = safe_text(
-                    item.get("quantity_kg")
-                )
-
-                price = rupiah(
-                    item.get("price_per_kg")
-                )
-
+                product = safe_text(item.get("product"), "Komoditas")
                 image_url = product_image(product)
-                fallback_url = product_image_fallback(product)
+
+                # Bandingkan harga listing dengan rata-rata pasar
+                avg = averages.get(product)
+                price_value = pd.to_numeric(item.get("price_per_kg"), errors="coerce")
+
+                if avg and pd.notna(price_value):
+                    diff = (price_value / avg - 1) * 100
+                    compare = f"{diff:+.0f}% dari rata-rata pasar"
+                else:
+                    compare = "Acuan harga pasar"
 
                 html(f"""
                 <div class="featured-card">
-
-                    <div
-                        class="featured-image"
-                        style="
-                            background-image:
-                            url('{image_url}'),
-                            url('{fallback_url}');
-                        "
-                    ></div>
-
+                    <div class="featured-image"
+                         style="background-image: url('{image_url}'), url('{IMAGE_FARM}');"></div>
                     <div class="featured-content">
-
-                        <div class="featured-name">
-                            {escape(product)}
-                        </div>
-
+                        <div class="featured-name">{escape(product)}</div>
                         <div class="featured-location">
-                            📍 {escape(area)}
-                            · Varietas {escape(variety)}
+                            📍 {escape(safe_text(item.get("area")))}
+                            · Varietas {escape(safe_text(item.get("variety")))}
                         </div>
-
-                        <div class="featured-price">
-                            {price}
-                        </div>
-
+                        <div class="featured-price">{rupiah(item.get("price_per_kg"))}</div>
                         <div class="featured-info">
-                            📦 Stok: {escape(quantity)} kg<br>
-                            ⭐ Grade: {escape(grade)}
+                            📊 {escape(compare)}<br>
+                            ⭐ Grade: {escape(safe_text(item.get("grade")))}
                         </div>
-
                     </div>
-
                 </div>
                 """)
 
-    if st.button(
-        "Lihat Semua Produk →",
-        type="primary",
-        key="featured_marketplace",
-    ):
+    if st.button("Bandingkan dengan harga saya →", type="primary",
+                 key="featured_market"):
+        change_page("Harga Pasar")
 
-        st.session_state["market_category_filter"] = None
-        st.session_state["market_page"] = 1
-        change_page("Marketplace")
-
-
-# =========================================================
-# STATISTICS
-# =========================================================
 
 def render_stats(data):
-
-    interactions = data["interactions"].copy()
-
-    if len(interactions) and "matched" in interactions.columns:
-
-        rate = to01(
-            interactions["matched"]
-        ).mean() * 100
-
-    else:
-
-        rate = 0
+    rate = deal_rate(data["interactions"])
 
     html(f"""
     <div class="stats-band">
-
         <div class="stat">
-
-            <div class="stat-number">
-                {len(data['suppliers']):,}+
-            </div>
-
-            <div class="stat-label">
-                Registered Suppliers
-            </div>
-
+            <div class="stat-number">{len(data['suppliers']):,}+</div>
+            <div class="stat-label">Petani & Supplier</div>
         </div>
 
         <div class="stat">
-
-            <div class="stat-number">
-                {len(data['listings']):,}+
-            </div>
-
-            <div class="stat-label">
-                Harvest Listings
-            </div>
-
+            <div class="stat-number">{len(data['listings']):,}+</div>
+            <div class="stat-label">Penawaran Hasil Panen</div>
         </div>
 
         <div class="stat">
-
-            <div class="stat-number">
-                {len(data['requests']):,}+
-            </div>
-
-            <div class="stat-label">
-                Buyer Requests
-            </div>
-
+            <div class="stat-number">{len(data['requests']):,}+</div>
+            <div class="stat-label">Permintaan Pembeli</div>
         </div>
 
         <div class="stat">
-
-            <div class="stat-number">
-                {rate:.0f}%
-            </div>
-
-            <div class="stat-label">
-                Successful Match Rate
-            </div>
-
+            <div class="stat-number">{rate:.0f}%</div>
+            <div class="stat-label">Tingkat Keberhasilan Transaksi</div>
         </div>
-
     </div>
 
     <div class="stats-note">
-        Prototype demonstration · Statistics based on synthetic dataset
+        Statistik demonstrasi berdasarkan dataset sintetis.
     </div>
     """)
 
-
-# =========================================================
-# HOME CTA
-# =========================================================
-
 def render_home_cta():
-
     html("""
     <div class="home-cta">
-
-        <div class="eyebrow">
-            Grow with TaniLink
-        </div>
-
-        <h2>
-            Connecting Farmers<br>
-            to Better Opportunities.
-        </h2>
-
+        <div class="eyebrow">Grow with TaniLink</div>
+        <h2>Connecting Farmers<br>to Better Opportunities.</h2>
         <p>
             Temukan peluang pasar, bandingkan informasi harga,
             dan kembangkan potensi hasil pertanian bersama TaniLink.
         </p>
-
     </div>
     """)
 
-    if st.button(
-        "Explore Marketplace →",
-        type="primary",
-        key="home_marketplace_cta",
-    ):
-
-        st.session_state["market_category_filter"] = None
-        change_page("Marketplace")
+    if st.button("Input Hasil Panen →", type="primary", key="home_cta"):
+        change_page("Input Hasil Panen")
 
 
 # =========================================================
-# ABOUT
+# INPUT HASIL PANEN
 # =========================================================
-
-def render_about():
-
-    left, right = st.columns([1.05, 1], gap="large")
-
-    with left:
-
-        html("""
-        <div class="section">
-
-            <div class="eyebrow">
-                Who we are
-            </div>
-
-            <div class="section-title">
-                Bridging Farmers<br>
-                and Market Opportunities.
-            </div>
-
-            <p class="section-copy">
-                TaniLink hadir sebagai penghubung antara hasil
-                panen petani dan kebutuhan pembeli melalui
-                ekosistem digital yang terintegrasi.
-            </p>
-
-            <p class="section-copy">
-                Dengan memanfaatkan data pasar dan teknologi
-                analitik, TaniLink membantu pengguna memahami
-                pergerakan harga dan menemukan peluang penjualan.
-            </p>
-
-        </div>
-        """)
-
-        if st.button(
-            "Discover TaniLink →",
-            type="primary",
-            key="about_explore",
-        ):
-
-            change_page("Marketplace")
-
-    with right:
-
-        st.image(
-            IMAGE_FARM,
-            width="stretch",
-        )
 
 
 # =========================================================
-# SERVICES
+# INPUT HASIL PANEN
 # =========================================================
 
-def render_services():
-
-    html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            What we offer
-        </div>
-
-        <div class="section-title">
-            Technology that moves<br>
-            agriculture forward.
-        </div>
-
-        <p class="section-copy">
-            Layanan terintegrasi berbasis data dan teknologi
-            untuk mendukung keputusan petani dan pembeli.
-        </p>
-
-    </div>
-    """)
-
-    cards = [
-
-        (
-            "◷",
-            "01",
-            "Market Price Intelligence",
-            "Membandingkan harga listing dengan harga acuan pasar."
-        ),
-
-        (
-            "⌕",
-            "02",
-            "Buyer Segmentation",
-            "Memahami karakteristik dan kebutuhan buyer."
-        ),
-
-        (
-            "↗",
-            "03",
-            "Smart Deal Opportunity",
-            "Mengidentifikasi potensi kecocokan penawaran dan permintaan."
-        ),
-
-        (
-            "✳",
-            "04",
-            "AI Agricultural Assistant",
-            "Mendapatkan informasi melalui chatbot berbasis dokumen."
-        ),
-
-    ]
-
-    columns = st.columns(4, gap="medium")
-
-    for col, (icon, number, title, desc) in zip(columns, cards):
-
-        with col:
-
-            html(f"""
-            <div class="category-card"
-                 style="
-                    background:#F5F8F5;
-                    border:1px solid #E8EEE8;
-                    height:190px;
-                    align-items:flex-start;
-                    color:#153A2D;
-                    background-image:none;
-                 ">
-
-                <div>
-
-                    <div style="
-                        font-size:30px;
-                        color:#245B43;
-                        margin-bottom:15px;
-                    ">
-                        {icon}
-                    </div>
-
-                    <div style="
-                        font-size:9px;
-                        color:#A0ACA4;
-                        letter-spacing:1px;
-                        margin-bottom:8px;
-                    ">
-                        SERVICE {number}
-                    </div>
-
-                    <div style="
-                        font-family:Manrope;
-                        font-size:14px;
-                        font-weight:800;
-                        color:#153A2D;
-                    ">
-                        {escape(title)}
-                    </div>
-
-                    <div style="
-                        font-size:10px;
-                        color:#718078;
-                        margin-top:7px;
-                        line-height:1.6;
-                    ">
-                        {escape(desc)}
-                    </div>
-
-                </div>
-
-            </div>
-            """)
-
-
-# =========================================================
-# MARKETPLACE
-# =========================================================
-
-def render_marketplace(data):
-
-    html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            Explore the marketplace
-        </div>
-
-        <div class="section-title">
-            Find the right market<br>
-            for your harvest.
-        </div>
-
-        <p class="section-copy">
-            Temukan komoditas pertanian berkualitas dan jelajahi
-            peluang pasar berdasarkan produk, wilayah, dan kualitas.
-        </p>
-
-    </div>
-    """)
-
-    listings = data.get(
-        "listings",
-        pd.DataFrame()
-    ).copy()
-
-    if listings.empty:
-
-        st.info("Belum ada listing hasil panen yang tersedia.")
-        return
-
-    required_columns = [
-        "product",
-        "area",
-        "grade",
-        "variety",
-        "available_date",
-        "price_per_kg",
-        "quantity_kg",
-    ]
-
-    for column in required_columns:
-
-        if column not in listings.columns:
-            listings[column] = None
-
-    # SEARCH BAR
-
-    search_query = st.text_input(
-        "Cari produk",
-        placeholder="Cari cabai, bawang merah, jagung, dan lainnya...",
-        key="market_search",
+def render_input(data):
+    section_head(
+        "UNTUK PETANI",
+        "Ceritakan hasil panen Anda.",
+        "Lengkapi informasi hasil panen untuk membandingkan harga pasar, "
+        "mengenali calon pembeli, dan melihat peluang transaksi."
     )
 
-    # CATEGORY FILTER FROM HOME
+    saved = get_farmer(data)
+    products, areas, grades = farmer_options(data)
 
-    selected_category = st.session_state.get(
-        "market_category_filter"
-    )
+    def idx(options, value):
+        return options.index(value) if value in options else 0
 
-    if selected_category in CATEGORY_KEYWORDS:
+    with st.container(border=True, key="sec_input"):
+        with st.form("farmer_harvest_form"):
 
-        category_col, clear_col = st.columns([4, 1])
+            # BARIS 1: INFORMASI KOMODITAS
+            c1, c2, c3, c4 = st.columns(4)
 
-        with category_col:
-
-            st.info(
-                f"Kategori terpilih: {selected_category}"
-            )
-
-        with clear_col:
-
-            if st.button(
-                "Hapus Filter",
-                key="clear_category",
-                use_container_width=True,
-            ):
-
-                st.session_state["market_category_filter"] = None
-                st.session_state["market_page"] = 1
-                st.rerun()
-
-    # DROPDOWN FILTER
-
-    products = sorted(
-        listings["product"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
-
-    areas = sorted(
-        listings["area"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
-
-    grades = sorted(
-        listings["grade"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
-
-    c1, c2, c3 = st.columns(3, gap="medium")
-
-    with c1:
-
-        selected_product = st.selectbox(
-            "Komoditas",
-            ["Semua komoditas"] + products,
-            key="market_product",
-        )
-
-    with c2:
-
-        selected_area = st.selectbox(
-            "Wilayah",
-            ["Semua wilayah"] + areas,
-            key="market_area",
-        )
-
-    with c3:
-
-        selected_grade = st.selectbox(
-            "Grade",
-            ["Semua grade"] + grades,
-            key="market_grade",
-        )
-
-    # FILTER SIGNATURE
-
-    filter_signature = (
-        selected_product,
-        selected_area,
-        selected_grade,
-        selected_category,
-        search_query,
-    )
-
-    if st.session_state.get(
-        "market_filter_signature"
-    ) != filter_signature:
-
-        st.session_state["market_filter_signature"] = filter_signature
-        st.session_state["market_page"] = 1
-
-    # APPLY FILTER
-
-    filtered = listings.copy()
-
-    if selected_product != "Semua komoditas":
-
-        filtered = filtered[
-            filtered["product"].astype(str) == selected_product
-        ]
-
-    if selected_area != "Semua wilayah":
-
-        filtered = filtered[
-            filtered["area"].astype(str) == selected_area
-        ]
-
-    if selected_grade != "Semua grade":
-
-        filtered = filtered[
-            filtered["grade"].astype(str) == selected_grade
-        ]
-
-    # CATEGORY FILTER
-
-    if selected_category in CATEGORY_KEYWORDS:
-
-        keywords = CATEGORY_KEYWORDS[selected_category]
-
-        category_mask = (
-            filtered["product"]
-            .fillna("")
-            .astype(str)
-            .str.lower()
-            .apply(
-                lambda product: any(
-                    keyword in product
-                    for keyword in keywords
-                )
-            )
-        )
-
-        filtered = filtered[category_mask]
-
-    # SEARCH FILTER
-
-    if search_query.strip():
-
-        query = search_query.strip().lower()
-
-        searchable_columns = [
-            column for column in [
-                "product",
-                "variety",
-                "area",
-                "grade",
-            ]
-            if column in filtered.columns
-        ]
-
-        searchable_text = (
-            filtered[searchable_columns]
-            .fillna("")
-            .astype(str)
-            .agg(" ".join, axis=1)
-            .str.lower()
-        )
-
-        filtered = filtered[
-            searchable_text.str.contains(
-                query,
-                regex=False
-            )
-        ]
-
-    st.markdown("---")
-
-    info_col, total_col = st.columns([2, 1])
-
-    with info_col:
-
-        st.markdown("### Available Products")
-
-        st.caption(
-            "Hasil panen yang tersedia berdasarkan pilihan filter."
-        )
-
-    with total_col:
-
-        st.metric(
-            "Total Listing",
-            f"{len(filtered):,}",
-        )
-
-    if filtered.empty:
-
-        st.info(
-            "Produk tidak ditemukan. Silakan ubah pilihan filter."
-        )
-
-    else:
-
-        page_size = 6
-
-        total_pages = max(
-            1,
-            (len(filtered) + page_size - 1) // page_size
-        )
-
-        current_page = min(
-            max(
-                int(st.session_state.get("market_page", 1)),
-                1
-            ),
-            total_pages
-        )
-
-        st.session_state["market_page"] = current_page
-
-        start_index = (current_page - 1) * page_size
-
-        end_index = min(
-            start_index + page_size,
-            len(filtered)
-        )
-
-        page_data = filtered.iloc[
-            start_index:end_index
-        ]
-
-        # PRODUCT CARDS
-
-        for row_start in range(0, len(page_data), 3):
-
-            product_cols = st.columns(3, gap="medium")
-
-            batch = page_data.iloc[
-                row_start:row_start + 3
-            ]
-
-            for col, (_, item) in zip(
-                product_cols,
-                batch.iterrows()
-            ):
-
-                with col:
-
-                    product_raw = safe_text(
-                        item.get("product"),
-                        "Komoditas",
-                    )
-
-                    product_name = escape(product_raw)
-
-                    variety = escape(
-                        safe_text(item.get("variety"))
-                    )
-
-                    area = escape(
-                        safe_text(item.get("area"))
-                    )
-
-                    grade = escape(
-                        safe_text(item.get("grade"))
-                    )
-
-                    available_date = escape(
-                        safe_text(item.get("available_date"))
-                    )
-
-                    price = rupiah(
-                        item.get("price_per_kg")
-                    )
-
-                    quantity = item.get("quantity_kg")
-
-                    try:
-
-                        quantity_number = float(quantity)
-
-                        if pd.isna(quantity_number):
-
-                            quantity_text = "—"
-
-                        else:
-
-                            quantity_text = (
-                                f"{quantity_number:,.0f}"
-                                .replace(",", ".")
-                            )
-
-                    except (TypeError, ValueError):
-
-                        quantity_text = safe_text(quantity)
-
-                    image_url = product_image(product_raw)
-                    fallback_url = product_image_fallback(product_raw)
-
-                    html(f"""
-                    <div class="market-card">
-
-                        <div
-                            class="market-card-image"
-                            style="
-                                background-image:
-                                url('{image_url}'),
-                                url('{fallback_url}');
-                            "
-                            role="img"
-                            aria-label="{product_name}"
-                        ></div>
-
-                        <div class="market-card-content">
-
-                            <div class="market-card-label">
-                                HASIL PANEN
-                            </div>
-
-                            <div class="market-card-title">
-                                {product_name}
-                            </div>
-
-                            <div class="market-card-variety">
-                                Varietas: {variety}
-                            </div>
-
-                            <div class="market-card-price-label">
-                                Harga penawaran per kg
-                            </div>
-
-                            <div class="market-card-price">
-                                {price}
-                            </div>
-
-                            <div class="market-card-detail">
-                                📍 <b>Lokasi:</b> {area}<br>
-                                📦 <b>Stok:</b> {quantity_text} kg<br>
-                                ⭐ <b>Kualitas:</b> {grade}
-                            </div>
-
-                            <div class="market-card-date">
-                                Tersedia: {available_date}
-                            </div>
-
-                        </div>
-
-                    </div>
-                    """)
-
-        # PAGINATION
-
-        nav_left, nav_info, nav_right = st.columns([1, 2, 1])
-
-        with nav_left:
-
-            if st.button(
-                "← Sebelumnya",
-                key="market_prev",
-                disabled=current_page <= 1,
-                use_container_width=True,
-            ):
-
-                st.session_state["market_page"] = current_page - 1
-                st.rerun()
-
-        with nav_info:
-
-            st.markdown(
-                f"""
-                <div style="
-                    text-align:center;
-                    padding-top:8px;
-                    color:#718078;
-                    font-size:13px;
-                ">
-
-                    Halaman <b>{current_page}</b>
-                    dari <b>{total_pages}</b>
-
-                    <br>
-
-                    Menampilkan {start_index + 1}–{end_index}
-                    dari {len(filtered)} produk
-
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-        with nav_right:
-
-            if st.button(
-                "Berikutnya →",
-                key="market_next",
-                disabled=current_page >= total_pages,
-                use_container_width=True,
-            ):
-
-                st.session_state["market_page"] = current_page + 1
-                st.rerun()
-
-    # FULL LISTING DATA
-
-    with st.expander("Lihat data listing lengkap"):
-
-        st.caption(
-            "Data mengikuti filter komoditas, wilayah, grade, dan pencarian."
-        )
-
-        st.dataframe(
-            filtered,
-            use_container_width=True,
-        )
-
-
-# =========================================================
-# MARKET INSIGHT
-# =========================================================
-
-def render_market_insight(data):
-
-    html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            Market intelligence
-        </div>
-
-        <div class="section-title">
-            Understand the market.<br>
-            Make better decisions.
-        </div>
-
-        <p class="section-copy">
-            Analisis harga komoditas berdasarkan data pasar
-            untuk memahami kondisi dan pergerakan harga.
-        </p>
-
-    </div>
-    """)
-
-    market = data.get(
-        "market",
-        pd.DataFrame()
-    ).copy()
-
-    if market.empty:
-
-        st.info("Data harga pasar belum tersedia.")
-        return
-
-    product_candidates = [
-        "product",
-        "commodity",
-        "komoditas",
-        "nama_komoditas",
-    ]
-
-    price_candidates = [
-        "price_per_kg",
-        "market_price",
-        "price",
-        "harga",
-        "harga_per_kg",
-        "avg_price",
-    ]
-
-    date_candidates = [
-        "date",
-        "price_date",
-        "tanggal",
-        "record_date",
-    ]
-
-    product_col = next(
-        (
-            column for column in product_candidates
-            if column in market.columns
-        ),
-        None,
-    )
-
-    price_col = next(
-        (
-            column for column in price_candidates
-            if column in market.columns
-        ),
-        None,
-    )
-
-    date_col = next(
-        (
-            column for column in date_candidates
-            if column in market.columns
-        ),
-        None,
-    )
-
-    # FIND NUMERIC PRICE COLUMN
-
-    if price_col is None:
-
-        numeric_cols = market.select_dtypes(
-            include="number"
-        ).columns.tolist()
-
-        excluded = {
-            "id",
-            "year",
-            "month",
-            "day",
-        }
-
-        numeric_cols = [
-            column
-            for column in numeric_cols
-            if column.lower() not in excluded
-        ]
-
-        if numeric_cols:
-            price_col = numeric_cols[0]
-
-    if price_col is None:
-
-        st.warning(
-            "Kolom harga numerik belum dapat dikenali."
-        )
-
-        st.dataframe(
-            market,
-            width="stretch",
-            hide_index=True,
-        )
-
-        return
-
-    market[price_col] = pd.to_numeric(
-        market[price_col],
-        errors="coerce",
-    )
-
-    valid_prices = market.dropna(
-        subset=[price_col]
-    ).copy()
-
-    if valid_prices.empty:
-
-        st.warning(
-            "Belum ada data harga numerik yang dapat dianalisis."
-        )
-
-        return
-
-    # PRODUCT FILTER
-
-    if product_col:
-
-        product_options = sorted(
-            valid_prices[product_col]
-            .dropna()
-            .astype(str)
-            .unique()
-            .tolist()
-        )
-
-        selected = st.selectbox(
-            "Pilih komoditas",
-            ["Semua komoditas"] + product_options,
-            key="insight_product",
-        )
-
-        if selected != "Semua komoditas":
-
-            valid_prices = valid_prices[
-                valid_prices[product_col].astype(str) == selected
-            ]
-
-    if valid_prices.empty:
-
-        st.info(
-            "Tidak ada data untuk komoditas tersebut."
-        )
-
-        return
-
-    # METRICS
-
-    average_price = valid_prices[price_col].mean()
-    min_price = valid_prices[price_col].min()
-    max_price = valid_prices[price_col].max()
-
-    m1, m2, m3 = st.columns(3)
-
-    m1.metric(
-        "Rata-rata harga",
-        rupiah(average_price),
-    )
-
-    m2.metric(
-        "Harga terendah",
-        rupiah(min_price),
-    )
-
-    m3.metric(
-        "Harga tertinggi",
-        rupiah(max_price),
-    )
-
-    # CHART
-
-    st.markdown("### Pergerakan dan perbandingan harga")
-
-    chart_data = valid_prices.copy()
-
-    if date_col and date_col in chart_data.columns:
-
-        chart_data[date_col] = pd.to_datetime(
-            chart_data[date_col],
-            errors="coerce",
-        )
-
-        dated = chart_data.dropna(
-            subset=[date_col]
-        )
-
-    else:
-
-        dated = pd.DataFrame()
-
-    if not dated.empty:
-
-        trend = (
-            dated.groupby(date_col, as_index=False)[price_col]
-            .mean()
-            .sort_values(date_col)
-        )
-
-        chart = (
-            alt.Chart(trend)
-            .mark_line(point=True)
-            .encode(
-                x=alt.X(
-                    f"{date_col}:T",
-                    title="Tanggal",
-                ),
-                y=alt.Y(
-                    f"{price_col}:Q",
-                    title="Harga (Rp/kg)",
-                    axis=alt.Axis(format=",.0f"),
-                ),
-                tooltip=[
-                    alt.Tooltip(
-                        f"{date_col}:T",
-                        title="Tanggal",
-                    ),
-                    alt.Tooltip(
-                        f"{price_col}:Q",
-                        title="Harga",
-                        format=",.0f",
-                    ),
-                ],
-            )
-            .properties(height=340)
-        )
-
-        st.altair_chart(
-            chart,
-            use_container_width=True,
-        )
-
-    elif product_col:
-
-        comparison = (
-            chart_data.groupby(
-                product_col,
-                as_index=False
-            )[price_col]
-            .mean()
-            .sort_values(price_col, ascending=False)
-            .head(15)
-        )
-
-        chart = (
-            alt.Chart(comparison)
-            .mark_bar(cornerRadiusEnd=4)
-            .encode(
-                x=alt.X(
-                    f"{price_col}:Q",
-                    title="Rata-rata harga",
-                    axis=alt.Axis(format=",.0f"),
-                ),
-                y=alt.Y(
-                    f"{product_col}:N",
-                    sort="-x",
-                    title="Komoditas",
-                ),
-                tooltip=[
-                    alt.Tooltip(
-                        f"{product_col}:N",
-                        title="Komoditas",
-                    ),
-                    alt.Tooltip(
-                        f"{price_col}:Q",
-                        title="Harga",
-                        format=",.0f",
-                    ),
-                ],
-            )
-            .properties(
-                height=max(260, 28 * len(comparison))
-            )
-        )
-
-        st.altair_chart(
-            chart,
-            use_container_width=True,
-        )
-
-    else:
-
-        st.caption(
-            "Kolom tanggal atau komoditas tidak ditemukan."
-        )
-
-    with st.expander("Lihat data harga pasar"):
-
-        st.dataframe(
-            valid_prices,
-            width="stretch",
-            hide_index=True,
-        )
-
-
-# =========================================================
-# FARMER FORM
-# =========================================================
-
-def render_farmer_form():
-
-    html("""
-    <div class="section">
-
-        <div class="eyebrow">
-            For farmers
-        </div>
-
-        <div class="section-title">
-            Bring your harvest<br>
-            to a wider market.
-        </div>
-
-        <p class="section-copy">
-            Masukkan informasi hasil panen untuk menjadi konteks
-            analisis harga dan peluang buyer.
-        </p>
-
-    </div>
-    """)
-
-    data = st.session_state.get("platform_data")
-
-    if data is None:
-
-        st.info("Data platform belum tersedia.")
-        return
-
-    listings = data["listings"].copy()
-
-    for column in ["product", "area", "grade"]:
-
-        if column not in listings.columns:
-            listings[column] = None
-
-    products = sorted(
-        listings["product"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    ) or ["Belum tersedia"]
-
-    areas = sorted(
-        listings["area"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    ) or ["Belum tersedia"]
-
-    grades = sorted(
-        listings["grade"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    ) or ["Belum tersedia"]
-
-    with st.form("farmer_harvest_form"):
-
-        a, b = st.columns(2)
-
-        with a:
-
-            product = st.selectbox(
+            product = c1.selectbox(
                 "Komoditas",
                 products,
+                index=idx(products, saved["product"])
             )
 
-            area = st.selectbox(
+            area = c2.selectbox(
                 "Wilayah",
                 areas,
+                index=idx(areas, saved["area"])
             )
 
-            quantity = st.number_input(
-                "Jumlah panen (kg)",
-                min_value=1,
-                value=500,
-                step=50,
-            )
-
-        with b:
-
-            grade = st.selectbox(
-                "Grade",
+            grade = c3.selectbox(
+                "Kualitas hasil panen",
                 grades,
+                index=idx(grades, saved["grade"])
             )
 
-            price = st.number_input(
-                "Harga yang diharapkan (Rp/kg)",
-                min_value=0,
-                value=10000,
-                step=500,
+            packaging = c4.selectbox(
+                "Jenis kemasan",
+                PACKAGING_OPTS,
+                index=idx(PACKAGING_OPTS, saved["packaging"])
             )
 
-            available = st.date_input(
-                "Tanggal tersedia",
-                value=date.today(),
+            # BARIS 2: INFORMASI PENJUALAN
+            c5, c6, c7, c8 = st.columns(4)
+
+            qty = c5.number_input(
+                "Jumlah tersedia (kg)",
+                min_value=50,
+                max_value=10000,
+                value=min(10000, max(50, saved["quantity_kg"])),
+                step=50
             )
 
-        submitted = st.form_submit_button(
-            "Simpan input simulasi",
-            type="primary",
-        )
+            price = c6.number_input(
+                "Harga jual yang diinginkan (Rp/kg)",
+                min_value=1000,
+                max_value=100000,
+                value=min(100000, max(1000, saved["price_per_kg"])),
+                step=500
+            )
 
+            available = c7.date_input(
+                "Tanggal hasil panen tersedia",
+                value=saved["available_date"]
+            )
+
+            c8.write("")
+            deliver = c8.checkbox(
+                "Bersedia mengantar hasil panen ke pembeli",
+                value=saved["can_deliver"]
+            )
+
+            submitted = st.form_submit_button(
+                "Simpan Hasil Panen",
+                type="primary",
+                use_container_width=True
+            )
+
+    # SIMPAN INPUT PETANI
     if submitted:
-
-        st.session_state["input_petani"] = {
-            "produk": product,
-            "wilayah": area,
-            "jumlah_kg": int(quantity),
-            "grade": grade,
-            "harga_per_kg": int(price),
-            "tanggal_tersedia": available,
-        }
+        st.session_state["input_petani"] = build_farmer(
+            product,
+            area,
+            grade,
+            packaging,
+            qty,
+            price,
+            available,
+            deliver
+        )
 
         st.success(
-            "Input simulasi berhasil disimpan untuk sesi ini."
+            "Informasi hasil panen berhasil disimpan!"
         )
 
-        st.json(
-            st.session_state["input_petani"]
+    # NAVIGASI SETELAH INPUT TERSIMPAN
+    if "input_petani" in st.session_state:
+        st.markdown("### Langkah Selanjutnya")
+        st.caption(
+            "Gunakan informasi hasil panen Anda untuk melihat "
+            "analisis dan peluang pasar."
         )
+
+        n1, n2, n3 = st.columns(3)
+
+        if n1.button(
+            "Bandingkan Harga →",
+            key="go_market",
+            use_container_width=True
+        ):
+            change_page("Harga Pasar")
+
+        if n2.button(
+            "Lihat Profil Pembeli →",
+            key="go_segment",
+            use_container_width=True
+        ):
+            change_page("Profil Pembeli")
+
+        if n3.button(
+            "Lihat Peluang Transaksi →",
+            key="go_deal",
+            use_container_width=True
+        ):
+            change_page("Peluang Transaksi")
 
 
 # =========================================================
-# MEMBER MODULES
+# HARGA PASAR
 # =========================================================
 
-def render_member_module(page, input_petani):
-
-    mapping = {
-
-        "Harga Wajar": (
-            "src.tab_harga",
-            "Anggota 2",
-        ),
-
-        "Segmen Buyer": (
-            "src.tab_buyer",
-            "Anggota 2",
-        ),
-
-        "Peluang Deal": (
-            "src.tab_deal",
-            "Anggota 3",
-        ),
-
-        "Chatbot RAG": (
-            "src.tab_chatbot",
-            "Anggota 4",
-        ),
-
+def render_market(data, farmer):
+    section_head(
+        "Harga &amp; pasar",
+        "Bandingkan harga Anda<br>dengan pasar.",
+        "Ringkasan data prototipe dan pergerakan harga komoditas.",
+    )
+    farmer_notice()
+    
+    st.markdown("""
+    <style>
+    /* Angka statistik */
+    .st-key-sec_market [data-testid="stMetricValue"] {
+        color: #245B43 !important;
+        font-weight: 700 !important;
     }
 
-    module_name, owner = mapping[page]
+    /* Label statistik */
+    .st-key-sec_market [data-testid="stMetricLabel"] {
+        color: #52665B !important;
+    }
 
-    html(f"""
-    <div class="section">
+    /* Pemberitahuan contoh data */
+    div[data-testid="stAlert"] {
+        background-color: #EAF2EB !important;
+        border: 1px solid #C9DCCB !important;
+        color: #245B43 !important;
+    }
 
-        <div class="eyebrow">
-            TaniLink platform module
-        </div>
+    div[data-testid="stAlert"] p {
+        color: #245B43 !important;
+    }
 
-        <div class="section-title">
-            {escape(page)}
-        </div>
+    /* Dropdown komoditas */
+    .st-key-sec_market [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        background-color: #245B43 !important;
+        border: 1px solid #245B43 !important;
+    }
 
-        <p class="section-copy">
-            Modul analitik TaniLink untuk membantu proses
-            pengambilan keputusan.
-        </p>
+    /* Tulisan pilihan yang sedang dipilih */
+    .st-key-sec_market [data-testid="stSelectbox"] [data-baseweb="select"] span {
+        color: #FFFFFF !important;
+    }
 
-    </div>
-    """)
+    /* Ikon panah dropdown */
+    .st-key-sec_market [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+        fill: #FFFFFF !important;
+    }
 
-    try:
+    /* Pilihan saat dropdown dibuka */
+    div[data-baseweb="popover"] li {
+        color: #245B43 !important;
+        background-color: #FFFFFF !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
-        module = importlib.import_module(module_name)
+    listings, requests = data["listings"], data["requests"]
 
-        fn = getattr(
-            module,
-            "render_tab"
+
+    listings, requests = data["listings"], data["requests"]
+    interactions, market = data["interactions"], data["market"].copy()
+
+    with st.container(border=True, key="sec_market"):
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Data hasil panen", fmt_int(len(listings)))
+        m2.metric("Petani terdata", fmt_int(len(data["suppliers"])))
+        m3.metric("Permintaan buyer", fmt_int(len(requests)))
+        m4.metric("Tingkat deal", f"{deal_rate(interactions):.1f}%")
+
+        left, right = st.columns(2, gap="large")
+
+        with left:
+            st.markdown("#### Stok tersedia per komoditas (kg)")
+            if {"product", "quantity_kg"} <= set(listings.columns):
+                vol = (listings.groupby("product", as_index=False)["quantity_kg"].sum()
+                       .sort_values("quantity_kg", ascending=False))
+                
+                st.altair_chart(
+                    alt.Chart(vol).mark_bar(
+                        color="#245B43",
+                        cornerRadiusEnd=5
+                    ).encode(
+                        x=alt.X(
+                            "quantity_kg:Q",
+                            title=None,
+                            axis=alt.Axis(format=",.0f", grid=True)
+                        ),
+                        y=alt.Y(
+                            "product:N",
+                            sort="-x",
+                            title=None
+                        ),
+                        tooltip=[
+                            "product",
+                            alt.Tooltip("quantity_kg:Q", format=",.0f")
+                        ],
+                    ).properties(
+                        height=max(220, 32 * len(vol)),
+                        background="#FFFFFF"
+                    ).configure_view(
+                        fill="#FFFFFF",
+                        strokeOpacity=0
+                    ).configure_axis(
+                        labelColor="#52665B",
+                        titleColor="#245B43",
+                        gridColor="#E8EEE9",
+                        domainColor="#DCE5DD"
+                    ),
+                    use_container_width=True,
+                )
+            else:
+                st.caption("Kolom product / quantity_kg belum tersedia.")
+
+        with right:
+            st.markdown("#### Tingkat deal per tipe buyer (%)")
+            if ("matched" in interactions.columns and "request_id" in interactions.columns
+                    and {"request_id", "buyer_type"} <= set(requests.columns)):
+                tmp = interactions.merge(requests[["request_id", "buyer_type"]],
+                                         on="request_id", how="left")
+                tmp["matched"] = to01(tmp["matched"])
+                rate = (tmp.groupby("buyer_type", as_index=False)["matched"].mean()
+                        .assign(rate=lambda d: (d["matched"] * 100).round(1)))
+                
+                st.altair_chart(
+                    alt.Chart(rate).mark_bar(
+                        color="#D8B56D",
+                        cornerRadiusEnd=5
+                    ).encode(
+                        x=alt.X(
+                            "rate:Q",
+                            title=None,
+                            axis=alt.Axis(grid=True, format=".0f")
+                        ),
+                        y=alt.Y("buyer_type:N", sort="-x", title=None),
+                        tooltip=["buyer_type", "rate"],
+                    ).properties(
+                        height=max(220, 32 * len(rate)),
+                        background="#FFFFFF"
+                    ).configure_view(
+                        fill="#FFFFFF",
+                        strokeOpacity=0
+                    ).configure_axis(
+                        labelColor="#52665B",
+                        titleColor="#245B43",
+                        gridColor="#E8EEE9",
+                        domainColor="#DCE5DD"
+                    ),
+                    use_container_width=True,
+                )
+            else:
+                st.caption("Data interaksi belum bisa digabung dengan tipe buyer.")
+
+
+        st.markdown("#### Pergerakan harga pasar")
+
+        prod_col = find_col(
+            market,
+            ["product", "commodity", "komoditas", "nama_komoditas"]
+        )
+        price_col = find_col(
+            market,
+            ["ref_price_per_kg", "price_per_kg", "market_price",
+             "price", "harga", "harga_per_kg", "avg_price"]
+        )
+        date_col = find_col(
+            market,
+            ["price_date", "date", "tanggal", "record_date"]
         )
 
-    except (ImportError, AttributeError) as exc:
+        if market.empty or price_col is None:
+            st.info("Data harga pasar belum tersedia.")
+        else:
+            market[price_col] = pd.to_numeric(market[price_col], errors="coerce")
+            market = market.dropna(subset=[price_col])
 
-        st.warning(
-            f"Modul {page} belum tersambung. "
-            f"Menunggu implementasi {owner}: "
-            f"{module_name}.render_tab(input_petani). "
-            f"Detail: {exc}"
-        )
+            if prod_col:
+                options = sorted(market[prod_col].dropna().astype(str).unique().tolist())
+                if options:
+                    default = options.index(farmer["product"]) if farmer["product"] in options else 0
+                    chosen = st.selectbox(
+                        "Komoditas pembanding", options, index=default,
+                        key="mk_product"
+                    )
+                    market = market[market[prod_col].astype(str) == chosen]
 
-        return
+            if market.empty:
+                st.info("Tidak ada data untuk komoditas ini.")
+            else:
+                
+                
+                avg = market[price_col].mean()
 
-    fn(input_petani)
+                p1, p2, p3 = st.columns(
+                    [1, 1, 1],
+                    gap="medium"
+                )
+
+                with p1:
+                    with st.container(key="market_avg_card"):
+                        st.metric(
+                            "Rata-rata harga pasar",
+                            rupiah(avg)
+                        )
+
+                with p2:
+                    with st.container(key="market_farmer_card"):
+                        st.metric(
+                            "Harga Anda",
+                            rupiah(farmer["price_per_kg"]),
+                            delta=(
+                                f"{(farmer['price_per_kg'] / avg - 1) * 100:+.0f}% vs pasar"
+                                if avg else None
+                            ),
+                            delta_color="off",
+                        )
+
+                with p3:
+                    with st.container(key="price_range_card"):
+                        st.metric(
+                            "Rentang harga",
+                            f"{rupiah(market[price_col].min())} - {rupiah(market[price_col].max())}"
+                        )
+
+                if date_col:
+                    market[date_col] = pd.to_datetime(
+                        market[date_col],
+                        errors="coerce"
+                    )
+
+                    trend = (
+                        market.dropna(subset=[date_col])
+                        .groupby(date_col, as_index=False)[price_col]
+                        .mean()
+                        .sort_values(date_col)
+                    )
+
+                    if not trend.empty:
+                        st.altair_chart(
+                            alt.Chart(trend).mark_line(
+                                color="#245B43",
+                                point=alt.OverlayMarkDef(
+                                    color="#D8B56D",
+                                    size=65
+                                ),
+                                strokeWidth=3
+                            ).encode(
+                                x=alt.X(f"{date_col}:T", title=None),
+                                y=alt.Y(
+                                    f"{price_col}:Q",
+                                    title="Rp/kg",
+                                    axis=alt.Axis(format=",.0f")
+                                ),
+                                tooltip=[
+                                    alt.Tooltip(f"{date_col}:T"),
+                                    alt.Tooltip(
+                                        f"{price_col}:Q",
+                                        format=",.0f"
+                                    )
+                                ],
+                            ).properties(
+                                height=300,
+                                background="#FFFFFF"
+                            ).configure_view(
+                                fill="#FFFFFF",
+                                strokeOpacity=0
+                            ).configure_axis(
+                                labelColor="#52665B",
+                                titleColor="#245B43",
+                                gridColor="#E8EEE9",
+                                domainColor="#DCE5DD"
+                            ),
+                            use_container_width=True,
+                        )
+
+        # Modul Harga Wajar (Anggota 2): tampil di bawah jika sudah ada.
+        use_module("tab_harga", farmer)
 
 
 # =========================================================
-# FOOTER
+# SEGMEN BUYER
+# =========================================================
+
+GRADE_RANK = {"A": 3, "B": 2, "C": 1}
+
+SEGMENTS = [
+    dict(name="UMKM Fokus Mutu & Kemasan", share=24, rate=52, n=480, qty=550, min_grade="B",
+         max_price=31000, needs_delivery=True, buyer_type="UMKM Olahan",
+         profile=[0.40, 0.78, 0.65, 0.80, 0.85]),
+    dict(name="Pasar Induk Volume Besar", share=34, rate=48, n=680, qty=1250, min_grade="C",
+         max_price=28000, needs_delivery=False, buyer_type="Pasar Induk",
+         profile=[0.82, 0.45, 0.92, 0.35, 0.76]),
+    dict(name="Grosir Jemput Desa", share=28, rate=44, n=540, qty=1650, min_grade="B",
+         max_price=29000, needs_delivery=False, buyer_type="Grosir",
+         profile=[0.95, 0.58, 0.72, 0.60, 0.68]),
+    dict(name="Restoran Premium Tepat Waktu", share=14, rate=39, n=299, qty=260, min_grade="A",
+         max_price=33500, needs_delivery=True, buyer_type="Restoran/Katering",
+         profile=[0.22, 0.95, 0.35, 0.98, 0.55]),
+]
+ASPECTS = ["Volume", "Harga maks", "Cepat bayar", "Ketat mutu", "Match rate"]
+
+
+def render_segments(data, farmer):
+    section_head(
+        "Segmen buyer",
+        "Siapa yang paling cocok<br>membeli panen Anda?",
+        "Segmen diurutkan berdasarkan kesesuaian dengan volume, grade, dan kesanggupan antar Anda.",
+    )
+    farmer_notice()
+
+    if use_module("tab_buyer", farmer):
+        return
+
+    f_qty, f_price = farmer["quantity_kg"], farmer["price_per_kg"]
+    f_grade = GRADE_RANK.get(str(farmer["grade"]), 2)
+
+    for seg in SEGMENTS:
+        seg["fit"] = (
+            (2 if f_grade >= GRADE_RANK[seg["min_grade"]] else 0)
+            + (1 if f_qty >= seg["qty"] * 0.6 else 0)
+            + (1 if (not seg["needs_delivery"]) or farmer["can_deliver"] else 0)
+        )
+    ranked = sorted(SEGMENTS, key=lambda s: (s["fit"], s["rate"]), reverse=True)
+
+    with st.container(border=True, key="sec_segment"):
+        st.caption("Preview: angka segmen masih contoh sampai modul clustering tersambung.")
+
+        cols = st.columns(4)
+        for i, (col, seg) in enumerate(zip(cols, ranked)):
+            tag = "Paling cocok" if i == 0 else ("Alternatif" if seg["fit"] >= 3 else "Perlu penyesuaian")
+            with col, st.container(border=True):
+                st.markdown(f"**{seg['name']}**")
+                st.caption(f"{tag} - {seg['share']}% buyer")
+                st.caption(f"Match historis **{seg['rate']}%** (n={seg['n']})")
+
+        prof = pd.DataFrame([
+            {"Segmen": s["name"], "Aspek": a, "Skor": v}
+            for s in ranked for a, v in zip(ASPECTS, s["profile"])
+        ])
+        st.markdown("#### Profil karakter segmen")
+        st.altair_chart(
+            alt.Chart(prof).mark_bar().encode(
+                x=alt.X("Segmen:N", axis=alt.Axis(labelAngle=0, labelLimit=170, title=None)),
+                y=alt.Y("Skor:Q", scale=alt.Scale(domain=[0, 1]), title="Skor (0-1)"),
+                xOffset="Aspek:N",
+                color=alt.Color("Aspek:N", scale=alt.Scale(range=CHART_RANGE),
+                                legend=alt.Legend(orient="bottom", title=None)),
+                tooltip=["Segmen", "Aspek", "Skor"],
+            ).properties(height=280),
+            use_container_width=True,
+        )
+
+        picked = st.selectbox("Bandingkan panen Anda dengan segmen:",
+                              [s["name"] for s in ranked], key="seg_pick")
+        sel = next(s for s in ranked if s["name"] == picked)
+
+        comp = pd.DataFrame([
+            ["Volume", f"{f_qty:,} kg", f"~{sel['qty']:,} kg",
+             "Cocok" if f_qty >= sel["qty"] * 0.6 else "Stok kurang"],
+            ["Mutu", f"Grade {farmer['grade']}", f"Min. Grade {sel['min_grade']}",
+             "Cocok" if f_grade >= GRADE_RANK[sel["min_grade"]] else "Grade kurang"],
+            ["Harga", rupiah(f_price), f"Maks ~{rupiah(sel['max_price'])}",
+             "Cocok" if f_price <= sel["max_price"] else "Di atas batas"],
+            ["Antar", "Bisa antar" if farmer["can_deliver"] else "Ambil di desa",
+             "Wajib antar" if sel["needs_delivery"] else "Bisa jemput",
+             "Cocok" if (not sel["needs_delivery"] or farmer["can_deliver"]) else "Butuh armada"],
+        ], columns=["Aspek", "Panen Anda", "Tipikal segmen", "Status"])
+
+        t1, t2 = st.columns(2, gap="large")
+        with t1:
+            st.caption("Panen Anda vs segmen ini")
+            st.dataframe(comp, hide_index=True, width="stretch")
+        with t2:
+            st.caption("Contoh permintaan buyer di segmen ini")
+            req = data["requests"]
+            if "buyer_type" in req.columns:
+                sample = req[req["buyer_type"] == sel["buyer_type"]].head(4)
+                shown = [c for c in ["request_id", "target_area", "needed_kg", "min_grade",
+                                     "max_price_per_kg"] if c in sample.columns]
+                st.dataframe(sample[shown], hide_index=True, width="stretch")
+            else:
+                st.caption("Kolom buyer_type belum tersedia.")
+
+
+# =========================================================
+# PELUANG DEAL (WHAT-IF)
+# =========================================================
+
+def render_deals(farmer):
+    section_head(
+        "Peluang deal",
+        "Coba skenario sebelum<br>mengajukan penawaran.",
+        "Geser harga, tempo bayar, armada, dan kemasan untuk melihat perubahan peluang deal.",
+    )
+    farmer_notice()
+
+    if use_module("tab_deal", farmer):
+        return
+
+    if "accepted_requests" not in st.session_state:
+        st.session_state.accepted_requests = []
+
+    base_price = farmer["price_per_kg"]
+    base_vent = "Keranjang" in str(farmer["packaging"])
+
+    with st.container(border=True, key="sec_deal"):
+        st.caption("Preview: skor peluang masih dummy sampai modul ML tersambung.")
+
+        w1, w2 = st.columns(2, gap="large")
+        with w1:
+            sim_price = st.slider(
+                "Harga jual (Rp/kg)", max(1000, int(base_price * 0.7)),
+                int(base_price * 1.3), base_price, 500, key=f"sim_price_{base_price}",
+            )
+            sim_days = st.slider("Tempo pembayaran (0 = tunai, hari)", 0, 14, 0, key="sim_days")
+        with w2:
+            st.write("")
+            sim_deliver = st.checkbox("Sediakan armada antar", value=farmer["can_deliver"],
+                                      key=f"sim_deliver_{farmer['can_deliver']}")
+            sim_vent = st.checkbox("Pakai kemasan berventilasi", value=base_vent,
+                                   key=f"sim_vent_{base_vent}")
+
+        bonus = (
+            (6 if sim_price < base_price else -5 if sim_price > base_price else 0)
+            + (7 if sim_deliver and not farmer["can_deliver"] else 0)
+            + (5 if sim_vent and not base_vent else 0)
+            + (4 if sim_days >= 3 else 0)
+        )
+
+        requests = [
+            dict(id="REQ-041", name=f"UMKM Olahan {farmer['area']} #2", type="UMKM Olahan",
+                 area=farmer["area"], kg=max(150, int(farmer["quantity_kg"] * 0.75)),
+                 grade=farmer["grade"], price=int(base_price * 1.05),
+                 delivery="Wajib antar", base=82,
+                 pos=["Kemasan cocok", "Stok mencukupi"],
+                 neg=[] if sim_deliver else ["Perlu antar ke gudang buyer"]),
+            dict(id="REQ-108", name="Lapak Segar Malang #1", type="Pasar Induk", area="Malang",
+                 kg=farmer["quantity_kg"], grade="B", price=base_price,
+                 delivery="Bisa jemput", base=75,
+                 pos=["Bisa jemput di desa", "Grade memenuhi standar"],
+                 neg=["Jarak antar kabupaten ~95 km"]),
+            dict(id="REQ-219", name="Grosir Pangan Kediri #3", type="Grosir", area="Kediri",
+                 kg=farmer["quantity_kg"] + 150, grade="B", price=int(base_price * 0.96),
+                 delivery="Bisa jemput", base=64,
+                 pos=["Bayar tunai saat serah terima"],
+                 neg=["Butuh 150 kg lebih banyak dari stok Anda"]),
+        ]
+
+        for r in requests:
+            prob = max(15, min(98, r["base"] + bonus))
+            delta = prob - r["base"]
+            with st.container(border=True):
+                a, b, c = st.columns([4, 2, 2])
+                with a:
+                    st.markdown(f"**{r['name']}** (`{r['id']}` - {r['type']})")
+                    st.write(f"Area **{r['area']}** | Butuh **{r['kg']:,} kg** | "
+                             f"Min. grade **{r['grade']}** | "
+                             f"Maks **{rupiah(r['price'])}/kg** | {r['delivery']}")
+                    st.caption("  ".join([f"(+) {p}" for p in r["pos"]]
+                                         + [f"(-) {n}" for n in r["neg"]]))
+                with b:
+                    st.metric("Peluang deal", f"{prob}%",
+                              delta=f"{delta:+d}% skenario" if delta else None)
+                with c:
+                    st.write("")
+                    if r["id"] in st.session_state.accepted_requests:
+                        st.success("Penawaran terkirim")
+                    elif st.button("Ajukan penawaran", key=f"accept_{r['id']}"):
+                        st.session_state.accepted_requests.append(r["id"])
+                        st.rerun()
+
+
+# =========================================================
+# ASISTEN (CHATBOT)
+# =========================================================
+
+def render_assistant(farmer):
+    section_head(
+        "Asisten petani",
+        "Tanya syarat buyer,<br>grade, dan kemasan.",
+        "Jawaban disertai sumber supaya bisa Anda periksa.",
+    )
+    farmer_notice()
+
+    if use_module("tab_chatbot", farmer):
+        return
+
+    p, a, q = farmer["product"], farmer["area"], farmer["quantity_kg"]
+
+    if "dummy_chat" not in st.session_state:
+        st.session_state.dummy_chat = [
+            {"role": "user",
+             "text": f"Apa yang harus saya siapkan untuk menjual {p} ke UMKM di {a}?"},
+            {"role": "assistant",
+             "text": (f"Stok Anda ({q:,} kg) cukup untuk kebutuhan UMKM Olahan di {a}. "
+                      f"Sortir sesuai Grade {farmer['grade']} sebelum muat dan pastikan kemasan "
+                      f"**{farmer['packaging']}** menjaga kesegaran selama pengiriman."),
+             "citations": [
+                 f"[REQ-041 | buyer_request] UMKM Olahan {a} mencari {p} minimal Grade {farmer['grade']}.",
+                 f"[GUIDE-002 | commodity_guide] Standar mutu dan penanganan pascapanen {p}."]},
+        ]
+
+    with st.container(border=True, key="sec_chat"):
+        st.caption("Preview: balasan masih dummy sampai modul RAG tersambung.")
+
+        for msg in st.session_state.dummy_chat:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["text"])
+                if msg.get("citations"):
+                    with st.expander("Sumber yang digunakan"):
+                        for cit in msg["citations"]:
+                            st.caption(f"- {cit}")
+
+        with st.form("chat_form", clear_on_submit=True):
+            question = st.text_input("Pertanyaan Anda")
+            if st.form_submit_button("Kirim") and question.strip():
+                st.session_state.dummy_chat.append({"role": "user", "text": question})
+                st.session_state.dummy_chat.append({
+                    "role": "assistant",
+                    "text": (f"(Preview) Pertanyaan tentang *{question}* untuk {p} di {a} "
+                             "akan dijawab oleh modul RAG."),
+                    "citations": [f"[GUIDE-001 | commodity_guide] Acuan mutu dan pengemasan {p}."],
+                })
+                st.rerun()
+
+
+# =========================================================
+# FOOTER + MAIN
 # =========================================================
 
 def render_footer():
-
     html("""
     <div class="footer">
-
         <div>
-
-            <b style="color:#245B43">
-                TaniLink
-            </b>
-
+            <b style="color:#245B43">TaniLink</b>
             · Connecting Agriculture to Opportunity
-
         </div>
-
-        <div>
-            © 2026 TaniLink · Prototype demonstration · Synthetic data
-        </div>
-
+        <div>© 2026 TaniLink · Prototype demonstration · Synthetic data</div>
     </div>
     """)
 
 
-# =========================================================
-# MAIN APP
-# =========================================================
-
 def main():
-
-    # APPLY CSS
-
     html(CSS)
 
-    # LOAD DATA
-
     try:
-
         data = load_data()
-
     except Exception as exc:
-
-        st.error(
-            "Data TaniLink belum dapat dimuat."
-        )
-
+        st.error("Data TaniLink belum dapat dimuat.")
         st.exception(exc)
-
         st.stop()
 
     st.session_state["platform_data"] = data
 
-    # HEADER
+    if st.session_state.get("current_page") not in PAGES:
+        st.session_state["current_page"] = "Beranda"
 
     render_brand()
-
-    # NAVIGATION
-
-    pages = [
-        "Home",
-        "Marketplace",
-        "Market Insight",
-        "For Farmers",
-        "Harga Wajar",
-        "Segmen Buyer",
-        "Peluang Deal",
-        "Chatbot RAG",
-    ]
-
-    if "current_page" not in st.session_state:
-        st.session_state["current_page"] = "Home"
-
-    if st.session_state["current_page"] not in pages:
-        st.session_state["current_page"] = "Home"
-
-    nav_cols = st.columns(8, gap="small")
-
-    for i, page in enumerate(pages):
-
-        with nav_cols[i]:
-
-            if st.button(
-                page,
-                key=f"nav_button_{i}",
-                type=(
-                    "primary"
-                    if st.session_state["current_page"] == page
-                    else "secondary"
-                ),
-                use_container_width=True,
-            ):
-
-                st.session_state["current_page"] = page
-                st.rerun()
+    render_nav()
 
     current = st.session_state["current_page"]
+    farmer = get_farmer(data)
 
-    # FARMER INPUT
-
-    input_petani = st.session_state.get(
-        "input_petani",
-        {
-            "produk": "",
-            "wilayah": "",
-            "jumlah_kg": 0,
-            "grade": "",
-            "harga_per_kg": 0,
-            "tanggal_tersedia": date.today(),
-        }
-    )
-
-    # =====================================================
-    # HOME
-    # =====================================================
-
-    if current == "Home":
-
+    if current == "Beranda":
         render_hero()
-
         render_categories(data)
-
         render_featured_products(data)
-
         render_stats(data)
-
         render_home_cta()
 
-    # =====================================================
-    # MARKETPLACE
-    # =====================================================
+    elif current == "Input Hasil Panen":
+        render_input(data)
 
-    elif current == "Marketplace":
+    elif current == "Harga Pasar":
+        render_market(data, farmer)
 
-        render_marketplace(data)
+    elif current == "Profil Pembeli":
+        render_segments(data, farmer)
 
-    # =====================================================
-    # MARKET INSIGHT
-    # =====================================================
+    elif current == "Peluang Transaksi":
+        render_deals(farmer)
 
-    elif current == "Market Insight":
-
-        render_market_insight(data)
-
-    # =====================================================
-    # FARMER PAGE
-    # =====================================================
-
-    elif current == "For Farmers":
-
-        render_farmer_form()
-
-    # =====================================================
-    # MEMBER MODULES
-    # =====================================================
-
-    else:
-
-        render_member_module(
-            current,
-            input_petani,
-        )
-
-    # FOOTER
+    elif current == "Asisten Tani":
+        render_assistant(farmer)
 
     render_footer()
 
 
-# =========================================================
-# RUN APPLICATION
-# =========================================================
-
 if __name__ == "__main__":
-
     main()
