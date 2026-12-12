@@ -1,0 +1,7 @@
+cluster,cluster_label,recommended_strategy,buyer_count,avg_request,avg_quantity,avg_deal_rate,avg_repeat_order
+0,Buyer Volume Besar,Prioritaskan kesiapan stok dalam jumlah besar. Tawarkan harga grosir atau negosiasi harga agar sesuai dengan anggaran buyer.,19,3.263157894736842,1904.4924812030076,0.41651336154795504,0.37418546365914784
+1,Buyer Potensial,Pertahankan hubungan dengan buyer. Jaga konsistensi kualitas dan tawarkan produk yang sesuai dengan kebutuhan permintaannya.,11,3.090909090909091,1019.2207792207793,0.5690549030979652,0.5668831168831169
+2,Buyer Sensitif Harga,Berikan informasi harga secara transparan. Tawarkan beberapa pilihan harga dan kualitas agar buyer dapat memilih sesuai anggarannya.,26,3.423076923076923,1044.1231684981685,0.44214921963973197,0.3546703296703297
+3,Buyer Selektif Kualitas,Pastikan kualitas produk sesuai standar buyer. Berikan informasi grade secara jelas dan lakukan pemeriksaan kualitas sebelum pengiriman.,13,3.0,344.1025641025641,0.22322243080777043,1.0
+4,Buyer Belum Aktif,"Lakukan pendekatan awal kepada buyer. Tawarkan informasi produk dan tanyakan kebutuhan jumlah, harga, serta kualitas.",12,0.0,0.0,0.0,0.0
+5,Buyer Berpotensi Repeat Order,Pertahankan hubungan jangka panjang dengan buyer. Prioritaskan ketersediaan stok dan tawarkan program pembelian berulang.,26,3.3461538461538463,650.7051282051282,0.49674572730153493,1.0
