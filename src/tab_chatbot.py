@@ -1,17 +1,3 @@
-"""
-Tab 5 — Asisten Petani (RAG + Gemini API / Fallback) untuk TaniLink.
-
-Dipanggil otomatis oleh app.py lewat:
-    use_module("tab_chatbot", farmer)  ->  src.tab_chatbot.render_tab(input_petani)
-
-Judul halaman dan catatan "memakai contoh data" sudah dirender oleh app.py,
-jadi modul ini hanya menggambar isi chat.
-
-Catatan: import berat (ChromaDB, Gemini, ML) sengaja dilakukan di dalam fungsi
-agar kegagalan impor muncul sebagai pesan ramah di UI, bukan membuat app.py
-diam-diam kembali ke chat dummy.
-Data sintetis untuk demonstrasi. Bukan data transaksi nyata.
-"""
 
 import importlib
 
@@ -41,9 +27,41 @@ BADGE_FALLBACK = (
 )
 
 
-# ---------------------------------------------------------------------------
-# Inisialisasi & cache
-# ---------------------------------------------------------------------------
+# CSS khusus kartu chat: teks gelap + bubble terang supaya terbaca di tema Streamlit gelap
+CSS_CHAT = """
+<style>
+.st-key-sec_chat [data-testid="stMarkdownContainer"] p,
+.st-key-sec_chat [data-testid="stMarkdownContainer"] li,
+.st-key-sec_chat [data-testid="stMarkdownContainer"] strong,
+.st-key-sec_chat [data-testid="stMarkdownContainer"] em,
+.st-key-sec_chat [data-testid="stMarkdownContainer"] span:not(.tl-badge),
+.st-key-sec_chat [data-testid="stCaptionContainer"],
+.st-key-sec_chat [data-testid="stCaptionContainer"] p {
+    color: #2E3F34 !important;
+    opacity: 1 !important;
+}
+.st-key-sec_chat [data-testid="stCaptionContainer"] { color: #5F6F65 !important; }
+.st-key-sec_chat [data-testid="stChatMessage"] {
+    background: #F3F7F3 !important;
+    border: 1px solid #E5EAE5; border-radius: 12px;
+}
+.st-key-sec_chat [data-testid="stExpander"] {
+    background: #FFFFFF !important; border: 1px solid #E5EAE5 !important; border-radius: 10px;
+}
+.st-key-sec_chat [data-testid="stExpander"] summary,
+.st-key-sec_chat [data-testid="stExpander"] summary p,
+.st-key-sec_chat [data-testid="stExpander"] summary span {
+    color: #245B43 !important; font-weight: 600 !important; opacity: 1 !important;
+}
+.st-key-sec_chat [data-testid="stExpander"] summary svg { fill: #245B43 !important; color: #245B43 !important; }
+.st-key-sec_chat [data-testid="stAlert"] {
+    background-color: #EAF2EB !important; border: 1px solid #C9DCCB !important;
+}
+.st-key-sec_chat [data-testid="stAlert"] p { color: #245B43 !important; }
+</style>
+"""
+
+
 @st.cache_resource(show_spinner=False)
 def _siapkan_rag():
     """Muat (atau bangun sekali) indeks ChromaDB. Di-cache agar tidak re-index tiap pesan."""
@@ -125,10 +143,7 @@ def _segmen_dari_peringkat(peringkat, per_buyer):
 
 
 def _bangun_ml_context(farmer):
-    """
-    Kumpulkan ml_context terbaru. Setiap bagian opsional; yang belum siap dilewati.
-    Mengembalikan (ml_context, status) — status dipakai untuk info bar.
-    """
+
     ctx = {"farmer_input": {
         "product": farmer.get("product"), "area": farmer.get("area"),
         "grade": farmer.get("grade"), "quantity_kg": farmer.get("quantity_kg"),
@@ -168,14 +183,11 @@ def _bangun_ml_context(farmer):
     return ctx, status
 
 
-# ---------------------------------------------------------------------------
-# Tampilan
-# ---------------------------------------------------------------------------
 def _badge_mode(mode):
     if mode == "gemini":
-        st.markdown(f'<span style="{BADGE_GEMINI}">🟢 Mode: Gemini AI</span>', unsafe_allow_html=True)
+        st.markdown(f'<span class="tl-badge" style="{BADGE_GEMINI}">🟢 Mode: Gemini AI</span>', unsafe_allow_html=True)
     else:
-        st.markdown(f'<span style="{BADGE_FALLBACK}">🟠 Mode: Fallback Lokal</span>', unsafe_allow_html=True)
+        st.markdown(f'<span class="tl-badge" style="{BADGE_FALLBACK}">🟠 Mode: Fallback Lokal</span>', unsafe_allow_html=True)
 
 
 def _tampilkan_sitasi(citations):
@@ -251,6 +263,8 @@ def render_tab(farmer_input):
     if KUNCI_RIWAYAT not in st.session_state:
         st.session_state[KUNCI_RIWAYAT] = []
     riwayat = st.session_state[KUNCI_RIWAYAT]
+
+    st.markdown(CSS_CHAT, unsafe_allow_html=True)
 
     with st.container(border=True, key="sec_chat"):
         st.caption(LABEL_SINTETIS)

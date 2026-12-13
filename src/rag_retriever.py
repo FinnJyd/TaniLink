@@ -22,10 +22,6 @@ COLLECTION_NAME = "tanilink_rag"
 NO_NOTE_BUYER = "Tidak ada catatan tambahan dari buyer."
 NO_NOTE_FEEDBACK = "Tidak ada catatan umpan balik."
 
-
-# ---------------------------------------------------------------------------
-# Helper kecil
-# ---------------------------------------------------------------------------
 def _is_empty(value):
     """True jika nilai kosong / NaN / None / string kosong."""
     if value is None:
@@ -76,9 +72,6 @@ def _read_csv(name):
     return pd.read_csv(path)
 
 
-# ---------------------------------------------------------------------------
-# Pembuatan dokumen per dataset
-# ---------------------------------------------------------------------------
 def _docs_buyer_requests(df):
     docs = []
     for _, r in df.iterrows():
@@ -229,9 +222,6 @@ def build_documents():
     return docs
 
 
-# ---------------------------------------------------------------------------
-# ChromaDB: indexing idempotent
-# ---------------------------------------------------------------------------
 def get_collection(force_rebuild=False, chroma_dir=CHROMA_DIR, embedding_function=None):
     """
     Ambil collection ChromaDB persistent.
@@ -259,7 +249,6 @@ def get_collection(force_rebuild=False, chroma_dir=CHROMA_DIR, embedding_functio
         print("[RAG] Tidak ada dokumen untuk diindeks (cek data/processed/).")
         return collection
 
-    # Chroma menolak ID ganda; pakai prefix doc_type agar unik antar dataset
     ids = [f"{d['meta']['doc_type']}::{d['id']}" for d in docs]
     batch = 200
     for i in range(0, len(docs), batch):
@@ -272,9 +261,6 @@ def get_collection(force_rebuild=False, chroma_dir=CHROMA_DIR, embedding_functio
     return collection
 
 
-# ---------------------------------------------------------------------------
-# Retrieval + integrasi ml_context
-# ---------------------------------------------------------------------------
 def _safe_dict(value):
     return value if isinstance(value, dict) else {}
 
@@ -326,15 +312,7 @@ def build_search_query(question, ml_context=None):
 
 
 def retrieve(question, ml_context=None, k=5, force_rebuild=False, embedding_function=None):
-    """
-    Ambil top-k dokumen relevan.
 
-    Strategi (longgar agar tidak kosong):
-    1. Query diperkaya ml_context, tanpa filter -> top-k semantik.
-    2. Jika ada komoditas di ml_context, pastikan minimal sebagian hasil
-       sesuai komoditas (filter lunak lewat pencarian kedua, lalu digabung).
-    Mengembalikan list dict: id, source, doc_type, snippet, text, metadata, distance.
-    """
     collection = get_collection(force_rebuild=force_rebuild, embedding_function=embedding_function)
     total = collection.count()
     if total == 0:
@@ -366,15 +344,12 @@ def retrieve(question, ml_context=None, k=5, force_rebuild=False, embedding_func
                 "distance": res["distances"][0][i] if res.get("distances") else None,
             }
 
-    # (1) Pencarian bebas tanpa filter
     _collect(_query())
 
-    # (2) Filter lunak berdasarkan komoditas (hanya menambah, tidak membuang)
     product = extract_ml_keywords(ml_context)["product"]
     if product:
         _collect(_query(where={"product": product}, n_results=max(2, k // 2)))
 
-    # Urutkan berdasarkan jarak (kecil = lebih relevan), ambil k teratas
     ranked = sorted(hits.items(), key=lambda kv: (kv[1]["distance"] is None, kv[1]["distance"] or 0))
     results = []
     for cid, h in ranked[:k]:
@@ -393,7 +368,7 @@ def retrieve(question, ml_context=None, k=5, force_rebuild=False, embedding_func
 
 
 if __name__ == "__main__":
-    # Uji cepat: bangun indeks dan tampilkan hasil untuk satu pertanyaan
+
     col = get_collection(force_rebuild=False)
     print("Jumlah dokumen terindeks:", col.count())
     contoh_ctx = {"farmer_input": {"product": "Cabai Merah Besar", "area": "Kediri", "grade": "B"}}
