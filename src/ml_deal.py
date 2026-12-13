@@ -66,13 +66,34 @@ def train_model():
         "test_roc_auc": round(float(roc_auc_score(y_test, proba)), 4),
     }
     artifact = {"model": model, "metrics": metrics}
-    MODEL_PATH.parent.mkdir(exist_ok=True)
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(artifact, MODEL_PATH)
     return artifact
 
 
+
 def _load_artifact():
-    return joblib.load(MODEL_PATH) if MODEL_PATH.exists() else train_model()
+
+    if MODEL_PATH.exists():
+        try:
+            artifact = joblib.load(MODEL_PATH)
+            return artifact
+
+        except Exception as e:
+            print("Model lama tidak kompatibel:", e)
+            print("Menyiapkan training ulang model...")
+
+            # Simpan model lama sebagai cadangan
+            backup_path = MODEL_PATH.with_suffix(".joblib.bak")
+
+            if backup_path.exists():
+                backup_path.unlink()
+
+            MODEL_PATH.replace(backup_path)
+
+    print("Melatih model Machine Learning baru...")
+
+    return train_model()
 
 
 def _load_tables():

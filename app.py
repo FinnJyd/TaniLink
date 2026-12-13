@@ -312,7 +312,35 @@ div[data-testid="stMetric"] {
     background: var(--cream); border: 1px solid var(--line); padding: 14px 16px; border-radius: 12px;
 }
 div[data-testid="stMetricValue"] { color: var(--dark); font-family: 'Manrope'; font-weight: 800; }
-[data-testid="stDataFrame"] { border: 1px solid var(--line); }
+/* ---------- Tabel TaniLink: header hijau, isi krem ---------- */
+[data-testid="stDataFrame"] {
+    border: 1px solid #D8E2D5 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #F5F1E7 !important;
+
+    /* Palet Glide Data Grid milik Streamlit */
+    --gdg-bg-cell: #F5F1E7;
+    --gdg-bg-cell-medium: #EEE8D9;
+    --gdg-bg-cell-light: #FAF7EF;
+    --gdg-bg-header: #245B43;
+    --gdg-bg-header-hover: #1D4D38;
+    --gdg-bg-header-has-focus: #1D4D38;
+    --gdg-text-dark: #263B30;
+    --gdg-text-medium: #46564B;
+    --gdg-text-light: #647568;
+    --gdg-text-header: #FFFFFF;
+    --gdg-border-color: #D8E2D5;
+    --gdg-horizontal-border-color: #D8E2D5;
+    --gdg-accent-color: #D8B56D;
+    --gdg-header-font-style: 600 12px 'DM Sans', sans-serif;
+    --gdg-font-style: 12px 'DM Sans', sans-serif;
+}
+
+[data-testid="stDataFrame"] [class*="glideDataEditor"],
+[data-testid="stDataFrame"] canvas {
+    color-scheme: light !important;
+}
 
 /* ---------- Footer ---------- */
 .footer {
@@ -400,6 +428,105 @@ div[data-testid="stMetricValue"] { color: var(--dark); font-family: 'Manrope'; f
     font-size: 1.25rem !important;
     white-space: normal !important;
 }
+
+/* ===== PERBAIKAN TAMPILAN PELUANG DEAL ===== */
+
+/* Judul dan deskripsi halaman */
+.section .eyebrow {
+    color: #245B43 !important;
+    opacity: 1 !important;
+}
+
+.section .section-title {
+    color: #153A2D !important;
+    opacity: 1 !important;
+}
+
+.section .section-copy {
+    color: #52665B !important;
+    opacity: 1 !important;
+}
+
+/* Kotak utama simulasi */
+.st-key-sec_deal {
+    background: #FFFFFF !important;
+    color: #46564B !important;
+    border: 1px solid #E5EAE5 !important;
+    border-radius: 14px !important;
+}
+
+/* Latar bagian dalam kotak */
+.st-key-sec_deal [data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF !important;
+    border-color: #E5EAE5 !important;
+}
+
+/* Tulisan di dalam simulasi */
+.st-key-sec_deal [data-testid="stMarkdownContainer"],
+.st-key-sec_deal [data-testid="stMarkdownContainer"] p,
+.st-key-sec_deal [data-testid="stMarkdownContainer"] strong,
+.st-key-sec_deal [data-testid="stCaptionContainer"],
+.st-key-sec_deal [data-testid="stCaptionContainer"] p {
+    color: #46564B !important;
+    opacity: 1 !important;
+}
+
+/* Label slider dan checkbox */
+.st-key-sec_deal [data-testid="stWidgetLabel"],
+.st-key-sec_deal [data-testid="stWidgetLabel"] p,
+.st-key-sec_deal [data-testid="stCheckbox"] label,
+.st-key-sec_deal [data-testid="stCheckbox"] label p,
+.st-key-sec_deal [data-testid="stSlider"] label,
+.st-key-sec_deal [data-testid="stSlider"] label p {
+    color: #245B43 !important;
+    opacity: 1 !important;
+}
+
+/* Angka metric */
+.st-key-sec_deal [data-testid="stMetricLabel"] {
+    color: #52665B !important;
+}
+
+.st-key-sec_deal [data-testid="stMetricValue"] {
+    color: #245B43 !important;
+}
+
+/* ===== FIX FINAL: TEKS PELUANG TRANSAKSI ===== */
+
+.st-key-sec_deal,
+.st-key-sec_deal * {
+    opacity: 1 !important;
+}
+
+.st-key-sec_deal [data-testid="stMarkdownContainer"],
+.st-key-sec_deal [data-testid="stMarkdownContainer"] *,
+.st-key-sec_deal [data-testid="stCaptionContainer"],
+.st-key-sec_deal [data-testid="stCaptionContainer"] *,
+.st-key-sec_deal [data-testid="stWidgetLabel"],
+.st-key-sec_deal [data-testid="stWidgetLabel"] *,
+.st-key-sec_deal [data-testid="stMetricLabel"],
+.st-key-sec_deal [data-testid="stMetricValue"],
+.st-key-sec_deal [data-testid="stCheckbox"] label,
+.st-key-sec_deal [data-testid="stCheckbox"] label *,
+.st-key-sec_deal [data-testid="stSlider"] label,
+.st-key-sec_deal [data-testid="stSlider"] label * {
+    color: #245B43 !important;
+    -webkit-text-fill-color: #245B43 !important;
+    opacity: 1 !important;
+}
+
+/* Tombol di dalam Peluang Transaksi */
+.st-key-sec_deal .stButton button {
+    color: #245B43 !important;
+    -webkit-text-fill-color: #245B43 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #245B43 !important;
+}
+
+/* Kotak peluang deal */
+.st-key-sec_deal [data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF !important;
+}
 </style>
 """
 
@@ -472,12 +599,37 @@ def section_head(eyebrow, title, copy):
 
 
 def use_module(name, farmer_input):
-    """Pakai modul anggota (src.<name>.render_tab) bila sudah ada."""
+    """Pakai modul anggota (src.<name>.render_tab) bila sudah ada.
+
+    Jika modul belum ada -> False (halaman memakai preview).
+    Jika modul ada tapi error -> tampilkan peringatan + detail error,
+    lalu False supaya halaman tetap jalan dengan preview.
+    """
     try:
         fn = importlib.import_module(f"src.{name}").render_tab
-    except (ImportError, AttributeError):
+    except ModuleNotFoundError as exc:
+        if exc.name in {"src", f"src.{name}"}:
+            return False
+        st.warning(f"Modul src.{name} butuh library yang belum terpasang: {exc.name}. Menampilkan preview.")
         return False
-    fn(farmer_input)
+    except AttributeError:
+        return False
+    except Exception as exc:
+        st.warning(f"Modul src.{name} gagal dimuat ({type(exc).__name__}). Menampilkan preview.")
+        with st.expander("Detail error (untuk anggota pemilik modul)"):
+            st.exception(exc)
+        return False
+
+    try:
+        fn(farmer_input)
+    except Exception as exc:
+        # Biarkan kontrol alur Streamlit (rerun/stop) lewat seperti biasa.
+        if type(exc).__name__ in {"RerunException", "StopException"}:
+            raise
+        st.warning(f"Modul src.{name} error saat dijalankan ({type(exc).__name__}). Menampilkan preview.")
+        with st.expander("Detail error (untuk anggota pemilik modul)"):
+            st.exception(exc)
+        return False
     return True
 
 
@@ -583,13 +735,14 @@ def render_brand():
     </div>
     """)
 
+
 PAGES = [
     "Beranda",
     "Input Hasil Panen",
     "Harga Pasar",
     "Profil Pembeli",
     "Peluang Transaksi",
-    "Asisten Tani"
+    "Asisten Tani",
 ]
 
 
@@ -611,7 +764,6 @@ def render_nav():
                 ):
                     st.session_state["current_page"] = page
                     st.rerun()
-
 
 
 # =========================================================
@@ -662,8 +814,6 @@ def render_hero():
             use_container_width=True
         ):
             change_page("Harga Pasar")
-
-
 
 
 def render_categories(data):
@@ -749,7 +899,6 @@ def render_categories(data):
                 change_page("Harga Pasar")
 
 
-
 def market_average(data):
     market = data.get("market", pd.DataFrame())
 
@@ -764,6 +913,7 @@ def market_average(data):
 
     return prices.groupby(market[prod_col].astype(str)).mean().to_dict()
 
+
 def render_featured_products(data):
     listings = data["listings"]
     averages = market_average(data)
@@ -775,8 +925,7 @@ def render_featured_products(data):
          Lihat harga penawaran dari petani lain sebagai referensi
          sebelum menentukan harga jual hasil panen Anda.
          Data yang ditampilkan merupakan data simulasi.
-</p>
-    </div>
+    </p>
     """)
 
     if listings.empty:
@@ -859,6 +1008,7 @@ def render_stats(data):
     </div>
     """)
 
+
 def render_home_cta():
     html("""
     <div class="home-cta">
@@ -873,11 +1023,6 @@ def render_home_cta():
 
     if st.button("Input Hasil Panen →", type="primary", key="home_cta"):
         change_page("Input Hasil Panen")
-
-
-# =========================================================
-# INPUT HASIL PANEN
-# =========================================================
 
 
 # =========================================================
@@ -1024,7 +1169,7 @@ def render_market(data, farmer):
         "Ringkasan data prototipe dan pergerakan harga komoditas.",
     )
     farmer_notice()
-    
+
     st.markdown("""
     <style>
     /* Angka statistik */
@@ -1074,9 +1219,6 @@ def render_market(data, farmer):
     """, unsafe_allow_html=True)
 
     listings, requests = data["listings"], data["requests"]
-
-
-    listings, requests = data["listings"], data["requests"]
     interactions, market = data["interactions"], data["market"].copy()
 
     with st.container(border=True, key="sec_market"):
@@ -1093,7 +1235,7 @@ def render_market(data, farmer):
             if {"product", "quantity_kg"} <= set(listings.columns):
                 vol = (listings.groupby("product", as_index=False)["quantity_kg"].sum()
                        .sort_values("quantity_kg", ascending=False))
-                
+
                 st.altair_chart(
                     alt.Chart(vol).mark_bar(
                         color="#245B43",
@@ -1139,7 +1281,7 @@ def render_market(data, farmer):
                 tmp["matched"] = to01(tmp["matched"])
                 rate = (tmp.groupby("buyer_type", as_index=False)["matched"].mean()
                         .assign(rate=lambda d: (d["matched"] * 100).round(1)))
-                
+
                 st.altair_chart(
                     alt.Chart(rate).mark_bar(
                         color="#D8B56D",
@@ -1168,7 +1310,6 @@ def render_market(data, farmer):
                 )
             else:
                 st.caption("Data interaksi belum bisa digabung dengan tipe buyer.")
-
 
         st.markdown("#### Pergerakan harga pasar")
 
@@ -1205,8 +1346,6 @@ def render_market(data, farmer):
             if market.empty:
                 st.info("Tidak ada data untuk komoditas ini.")
             else:
-                
-                
                 avg = market[price_col].mean()
 
                 p1, p2, p3 = st.columns(
@@ -1299,6 +1438,13 @@ def render_market(data, farmer):
 # SEGMEN BUYER
 # =========================================================
 
+@st.cache_data(show_spinner=False)
+def load_buyer_segments_for_app():
+    """Ambil hasil clustering dari modul ML milik anggota tim."""
+    from src.ml_segments import get_buyer_segments
+    return get_buyer_segments()
+
+
 GRADE_RANK = {"A": 3, "B": 2, "C": 1}
 
 SEGMENTS = [
@@ -1318,86 +1464,326 @@ SEGMENTS = [
 ASPECTS = ["Volume", "Harga maks", "Cepat bayar", "Ketat mutu", "Match rate"]
 
 
+def summary_table_html(summary, labels):
+    """Tabel ringkasan cluster sebagai HTML kustom (warna terkontrol penuh)."""
+    text_cols = {"cluster_label", "recommended_strategy"}
+    int_cols = {"cluster", "buyer_count"}
+    cols = list(summary.columns)
+
+    head_cells = []
+    for c in cols:
+        label = escape(labels.get(c, c.replace("_", " ").title()))
+        cls = "left" if c in text_cols else ""
+        head_cells.append(f'<th class="{cls}">{label}</th>')
+
+    body_rows = []
+    for _, row in summary.iterrows():
+        cells = []
+        for c in cols:
+            v = row[c]
+            if c in text_cols:
+                cls = "name" if c == "cluster_label" else "strategy"
+                cells.append(f'<td class="{cls}">{escape(safe_text(v))}</td>')
+            elif c in int_cols:
+                try:
+                    txt = str(int(v))
+                except (TypeError, ValueError):
+                    txt = "—"
+                cells.append(f'<td class="num"><span class="pill">{txt}</span></td>')
+            else:
+                try:
+                    txt = f"{float(v):,.2f}"
+                except (TypeError, ValueError):
+                    txt = "—"
+                cells.append(f'<td class="num">{txt}</td>')
+        body_rows.append("<tr>" + "".join(cells) + "</tr>")
+
+    return (
+        '<div class="tl-table-wrap"><table class="tl-table">'
+        "<thead><tr>" + "".join(head_cells) + "</tr></thead>"
+        "<tbody>" + "".join(body_rows) + "</tbody>"
+        "</table></div>"
+    )
+
+
+def buyer_table_html(df, columns, labels, max_rows=500):
+    """Tabel detail buyer sebagai HTML kustom (scroll + header menempel)."""
+    text_cols = {"buyer_id", "buyer_type", "cluster_label", "recommended_strategy"}
+    int_cols = {"cluster", "request_count"}
+
+    head_cells = []
+    for c in columns:
+        cls = "left" if c in text_cols else ""
+        head_cells.append(f'<th class="{cls}">{escape(labels.get(c, c))}</th>')
+
+    body_rows = []
+    for _, row in df.head(max_rows).iterrows():
+        cells = []
+        for c in columns:
+            v = row[c]
+            if c in text_cols:
+                cls = {"buyer_id": "left name", "recommended_strategy": "left strategy"}.get(c, "left")
+                cells.append(f'<td class="{cls}">{escape(safe_text(v))}</td>')
+            elif c in int_cols:
+                try:
+                    txt = str(int(v))
+                except (TypeError, ValueError):
+                    txt = "—"
+                if c == "cluster":
+                    txt = f'<span class="pill">{txt}</span>'
+                cells.append(f'<td class="num">{txt}</td>')
+            else:
+                try:
+                    txt = f"{float(v):,.2f}"
+                except (TypeError, ValueError):
+                    txt = "—"
+                cells.append(f'<td class="num">{txt}</td>')
+        body_rows.append("<tr>" + "".join(cells) + "</tr>")
+
+    return (
+        '<div class="tl-table-wrap tl-scroll"><table class="tl-table">'
+        "<thead><tr>" + "".join(head_cells) + "</tr></thead>"
+        "<tbody>" + "".join(body_rows) + "</tbody>"
+        "</table></div>"
+    )
+
+
 def render_segments(data, farmer):
     section_head(
         "Segmen buyer",
         "Siapa yang paling cocok<br>membeli panen Anda?",
-        "Segmen diurutkan berdasarkan kesesuaian dengan volume, grade, dan kesanggupan antar Anda.",
+        "Analisis karakteristik buyer berdasarkan pola permintaan, volume, transaksi, dan repeat order.",
     )
     farmer_notice()
 
-    if use_module("tab_buyer", farmer):
+    try:
+        with st.spinner("Memuat hasil segmentasi buyer..."):
+            result = load_buyer_segments_for_app()
+    except Exception as exc:
+        st.error("Modul segmentasi buyer belum berhasil dimuat.")
+        st.caption("Periksa file src/ml_segments.py dan fungsi get_buyer_segments().")
+        st.exception(exc)
         return
 
-    f_qty, f_price = farmer["quantity_kg"], farmer["price_per_kg"]
-    f_grade = GRADE_RANK.get(str(farmer["grade"]), 2)
+    required_keys = {
+        "buyer_segments_df", "cluster_summary_df",
+        "silhouette_score", "pca_explained_variance",
+    }
+    missing_keys = required_keys.difference(result.keys())
+    if missing_keys:
+        st.error("Output modul segmentasi belum sesuai format integrasi.")
+        st.write("Bagian yang belum tersedia:", ", ".join(sorted(missing_keys)))
+        return
 
-    for seg in SEGMENTS:
-        seg["fit"] = (
-            (2 if f_grade >= GRADE_RANK[seg["min_grade"]] else 0)
-            + (1 if f_qty >= seg["qty"] * 0.6 else 0)
-            + (1 if (not seg["needs_delivery"]) or farmer["can_deliver"] else 0)
-        )
-    ranked = sorted(SEGMENTS, key=lambda s: (s["fit"], s["rate"]), reverse=True)
+    buyers = result["buyer_segments_df"].copy()
+    summary = result["cluster_summary_df"].copy()
+    silhouette = result["silhouette_score"]
+    variance = result["pca_explained_variance"]
+
+    if buyers.empty:
+        st.warning("Belum ada data buyer yang dapat disegmentasikan.")
+        return
+
+    required_columns = {"cluster", "PC1", "PC2", "cluster_label"}
+    missing_columns = required_columns.difference(buyers.columns)
+    if missing_columns:
+        st.error("Kolom hasil segmentasi belum lengkap: " + ", ".join(sorted(missing_columns)))
+        return
+
+    # Gaya khusus halaman segmentasi agar tabel dan grafik konsisten dengan tema TaniLink.
+    st.markdown("""
+    <style>
+    .buyer-intro {
+        background: #EAF2EB; border-left: 4px solid #245B43;
+        border-radius: 8px; padding: 12px 16px; margin: 8px 0 20px;
+        color: #345443; font-size: 13px;
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid #D8E2D5 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+        background: #F5F1E7 !important;
+        --gdg-bg-cell: #F5F1E7;
+        --gdg-bg-cell-medium: #EEE8D9;
+        --gdg-bg-cell-light: #FAF7EF;
+        --gdg-bg-header: #245B43;
+        --gdg-bg-header-hover: #1D4D38;
+        --gdg-bg-header-has-focus: #1D4D38;
+        --gdg-text-dark: #263B30;
+        --gdg-text-medium: #46564B;
+        --gdg-text-light: #647568;
+        --gdg-text-header: #FFFFFF;
+        --gdg-border-color: #D8E2D5;
+        --gdg-horizontal-border-color: #D8E2D5;
+        --gdg-accent-color: #D8B56D;
+        color-scheme: light !important;
+    }
+    [data-testid="stDataFrame"] [role="grid"] { font-size: 12px; }
+    [data-testid="stSelectbox"] label { color: #245B43; font-weight: 700; }
+    [data-testid="stMetric"] {
+        background: #FFFFFF; border: 1px solid #DFE9E0;
+        border-radius: 12px; padding: 14px 16px;
+        box-shadow: 0 4px 14px rgba(21,58,45,.045);
+    }
+    [data-testid="stMetricLabel"] { color: #66766B !important; }
+    [data-testid="stMetricValue"] { color: #245B43 !important; font-weight: 800 !important; }
+
+    /* Tabel ringkasan cluster (HTML kustom) */
+    .tl-table-wrap {
+        border: 1px solid #D8E2D5; border-radius: 12px; overflow-x: auto;
+        background: #FFFFFF; box-shadow: 0 4px 14px rgba(21,58,45,.05);
+        margin: 6px 0 20px;
+    }
+    .tl-table {
+        width: 100%; min-width: 920px; border-collapse: separate;
+        border-spacing: 0; font-size: 13px;
+    }
+    .tl-table thead th {
+        background: #245B43; color: #FFFFFF; font-weight: 700; font-size: 11px;
+        letter-spacing: .06em; text-transform: uppercase; padding: 14px 16px;
+        text-align: center; white-space: nowrap; border-bottom: 3px solid #D8B56D;
+    }
+    .tl-table thead th.left { text-align: left; }
+    .tl-table td {
+        padding: 14px 16px; color: #263B30; background: #FFFFFF;
+        border-bottom: 1px solid #E8EEE8; vertical-align: middle; line-height: 1.6;
+    }
+    .tl-table tbody tr:nth-child(even) td { background: #F7F8F3; }
+    .tl-table tbody tr:hover td { background: #EAF2EB; }
+    .tl-table tbody tr:last-child td { border-bottom: 0; }
+    .tl-table td.num { text-align: center; font-variant-numeric: tabular-nums; }
+    .tl-table td.name { font-weight: 700; color: #153A2D; white-space: nowrap; }
+    .tl-table td.strategy { min-width: 340px; color: #46564B; }
+    .tl-table .pill {
+        display: inline-block; min-width: 30px; padding: 3px 10px;
+        border-radius: 20px; background: #EAF2EB; color: #245B43; font-weight: 700;
+    }
+
+    .tl-table-wrap.tl-scroll { max-height: 430px; overflow-y: auto; }
+    .tl-table-wrap.tl-scroll .tl-table { min-width: 0; }
+    .tl-table-wrap.tl-scroll thead th { position: sticky; top: 0; z-index: 2; }
+    .tl-table td.left { text-align: left; }
+
+    /* Teks caption, paragraf, dan label di halaman Profil Pembeli */
+    .st-key-sec_segment [data-testid="stCaptionContainer"],
+    .st-key-sec_segment [data-testid="stCaptionContainer"] *,
+    .st-key-sec_segment [data-testid="stMarkdownContainer"] p,
+    .st-key-sec_segment [data-testid="stWidgetLabel"],
+    .st-key-sec_segment [data-testid="stWidgetLabel"] * {
+        color: #52665B !important;
+        -webkit-text-fill-color: #52665B !important;
+        opacity: 1 !important;
+    }
+    .st-key-sec_segment [data-testid="stWidgetLabel"],
+    .st-key-sec_segment [data-testid="stWidgetLabel"] * {
+        color: #245B43 !important;
+        -webkit-text-fill-color: #245B43 !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
     with st.container(border=True, key="sec_segment"):
-        st.caption("Preview: angka segmen masih contoh sampai modul clustering tersambung.")
-
-        cols = st.columns(4)
-        for i, (col, seg) in enumerate(zip(cols, ranked)):
-            tag = "Paling cocok" if i == 0 else ("Alternatif" if seg["fit"] >= 3 else "Perlu penyesuaian")
-            with col, st.container(border=True):
-                st.markdown(f"**{seg['name']}**")
-                st.caption(f"{tag} - {seg['share']}% buyer")
-                st.caption(f"Match historis **{seg['rate']}%** (n={seg['n']})")
-
-        prof = pd.DataFrame([
-            {"Segmen": s["name"], "Aspek": a, "Skor": v}
-            for s in ranked for a, v in zip(ASPECTS, s["profile"])
-        ])
-        st.markdown("#### Profil karakter segmen")
-        st.altair_chart(
-            alt.Chart(prof).mark_bar().encode(
-                x=alt.X("Segmen:N", axis=alt.Axis(labelAngle=0, labelLimit=170, title=None)),
-                y=alt.Y("Skor:Q", scale=alt.Scale(domain=[0, 1]), title="Skor (0-1)"),
-                xOffset="Aspek:N",
-                color=alt.Color("Aspek:N", scale=alt.Scale(range=CHART_RANGE),
-                                legend=alt.Legend(orient="bottom", title=None)),
-                tooltip=["Segmen", "Aspek", "Skor"],
-            ).properties(height=280),
-            use_container_width=True,
+        st.markdown(
+            '<div class="buyer-intro">Hasil segmentasi menggunakan K-Means. '
+            'Pilih cluster untuk melihat profil dan karakteristik buyer secara lebih terarah.</div>',
+            unsafe_allow_html=True,
         )
 
-        picked = st.selectbox("Bandingkan panen Anda dengan segmen:",
-                              [s["name"] for s in ranked], key="seg_pick")
-        sel = next(s for s in ranked if s["name"] == picked)
+        # METRIK UTAMA
+        m1, m2, m3 = st.columns(3, gap="medium")
+        m1.metric("Total Buyer", fmt_int(len(buyers)))
+        m2.metric("Jumlah Cluster", fmt_int(buyers["cluster"].nunique()))
+        try:
+            score = float(silhouette)
+            m3.metric("Silhouette Score", f"{score:.4f}")
+        except (TypeError, ValueError):
+            m3.metric("Silhouette Score", "—")
 
-        comp = pd.DataFrame([
-            ["Volume", f"{f_qty:,} kg", f"~{sel['qty']:,} kg",
-             "Cocok" if f_qty >= sel["qty"] * 0.6 else "Stok kurang"],
-            ["Mutu", f"Grade {farmer['grade']}", f"Min. Grade {sel['min_grade']}",
-             "Cocok" if f_grade >= GRADE_RANK[sel["min_grade"]] else "Grade kurang"],
-            ["Harga", rupiah(f_price), f"Maks ~{rupiah(sel['max_price'])}",
-             "Cocok" if f_price <= sel["max_price"] else "Di atas batas"],
-            ["Antar", "Bisa antar" if farmer["can_deliver"] else "Ambil di desa",
-             "Wajib antar" if sel["needs_delivery"] else "Bisa jemput",
-             "Cocok" if (not sel["needs_delivery"] or farmer["can_deliver"]) else "Butuh armada"],
-        ], columns=["Aspek", "Panen Anda", "Tipikal segmen", "Status"])
+        # RINGKASAN CLUSTER
+        st.markdown("### Ringkasan Segmentasi Buyer")
+        st.caption("Gambaran jumlah buyer, aktivitas permintaan, transaksi, dan strategi untuk setiap cluster.")
 
-        t1, t2 = st.columns(2, gap="large")
-        with t1:
-            st.caption("Panen Anda vs segmen ini")
-            st.dataframe(comp, hide_index=True, width="stretch")
-        with t2:
-            st.caption("Contoh permintaan buyer di segmen ini")
-            req = data["requests"]
-            if "buyer_type" in req.columns:
-                sample = req[req["buyer_type"] == sel["buyer_type"]].head(4)
-                shown = [c for c in ["request_id", "target_area", "needed_kg", "min_grade",
-                                     "max_price_per_kg"] if c in sample.columns]
-                st.dataframe(sample[shown], hide_index=True, width="stretch")
-            else:
-                st.caption("Kolom buyer_type belum tersedia.")
+        summary_labels = {
+            "cluster": "Cluster",
+            "cluster_label": "Nama Segmen",
+            "recommended_strategy": "Rekomendasi Strategi",
+            "buyer_count": "Jumlah Buyer",
+            "avg_request": "Rata-rata Permintaan",
+            "avg_quantity": "Rata-rata Kebutuhan (kg)",
+            "avg_deal_rate": "Rata-rata Deal",
+            "avg_repeat_order": "Rata-rata Repeat Order",
+        }
+
+        # Tabel ringkasan cluster - tema TaniLink
+        html(summary_table_html(summary, summary_labels))
+
+        st.markdown("### Visualisasi Segmentasi Buyer")
+        try:
+            explained = float(sum(variance)) * 100
+            st.caption(f"Dua komponen PCA menjelaskan {explained:.2f}% variasi data.")
+        except (TypeError, ValueError):
+            st.caption("Informasi explained variance PCA tidak tersedia.")
+
+        tooltip_cols = [col for col in [
+            "buyer_id", "cluster_label", "request_count",
+            "avg_needed_kg", "deal_rate", "repeat_order_avg",
+        ] if col in buyers.columns]
+        cluster_order = sorted(buyers["cluster_label"].dropna().astype(str).unique().tolist())
+        pca_chart = (
+            alt.Chart(buyers)
+            .mark_circle(size=85, opacity=0.82, stroke="#FFFFFF", strokeWidth=0.7)
+            .encode(
+                x=alt.X("PC1:Q", title="Komponen Utama 1", axis=alt.Axis(grid=True, tickCount=6)),
+                y=alt.Y("PC2:Q", title="Komponen Utama 2", axis=alt.Axis(grid=True, tickCount=6)),
+                color=alt.Color(
+                    "cluster_label:N", title="Segmen Buyer",
+                    sort=cluster_order,
+                    scale=alt.Scale(range=CHART_RANGE),
+                    legend=alt.Legend(orient="bottom", direction="horizontal", columns=3),
+                ),
+                tooltip=tooltip_cols,
+            )
+            .properties(height=390, background="#FFFFFF", padding={"left": 10, "right": 10, "top": 12, "bottom": 8})
+            .configure_view(fill="#FFFFFF", stroke="#E5ECE6", strokeWidth=1)
+            .configure_axis(
+                labelColor="#607066", titleColor="#245B43",
+                gridColor="#EAF0EB", domainColor="#D8E2DA",
+                tickColor="#D8E2DA", labelFont="DM Sans", titleFont="DM Sans",
+            )
+            .configure_legend(
+                labelColor="#46564B", titleColor="#245B43",
+                labelFont="DM Sans", titleFont="DM Sans",
+                symbolSize=100, padding=12,
+            )
+        )
+        st.altair_chart(pca_chart, use_container_width=True)
+
+        # DETAIL BUYER + FILTER
+        st.markdown("### Detail Profil Buyer")
+        labels = sorted(buyers["cluster_label"].dropna().astype(str).unique().tolist())
+        selected_cluster = st.selectbox(
+            "Filter berdasarkan segmen buyer",
+            ["Semua Cluster"] + labels,
+            key="buyer_cluster_filter",
+        )
+        filtered = buyers.copy()
+        if selected_cluster != "Semua Cluster":
+            filtered = filtered[filtered["cluster_label"].astype(str) == selected_cluster]
+
+        st.caption(f"Menampilkan {len(filtered):,} dari {len(buyers):,} buyer.")
+        detail_labels = {
+            "buyer_id": "ID Buyer",
+            "buyer_type": "Tipe Buyer",
+            "cluster": "Cluster",
+            "cluster_label": "Nama Segmen",
+            "request_count": "Jumlah Permintaan",
+            "avg_needed_kg": "Kebutuhan Rata-rata (kg)",
+            "deal_rate": "Tingkat Deal",
+            "repeat_order_avg": "Repeat Order",
+            "recommended_strategy": "Rekomendasi Strategi",
+        }
+        display_columns = [col for col in detail_labels if col in filtered.columns]
+        html(buyer_table_html(filtered, display_columns, detail_labels))
 
 
 # =========================================================
