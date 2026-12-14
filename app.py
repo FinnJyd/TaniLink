@@ -377,118 +377,163 @@ div[data-testid="stMetricValue"] { color: var(--dark); font-family: 'Manrope'; f
 }
 
 /* =========================================
-   FIX LABEL INPUT HASIL PANEN
+   INPUT HASIL PANEN - TANILINK
+   ========================================= */
+
+/* Semua input */
+.st-key-sec_input input,
+.st-key-sec_input textarea {
+    background-color: #FFFFFF !important;
+    color: #263B30 !important;
+    -webkit-text-fill-color: #263B30 !important;
+    color-scheme: light !important;
+    border-color: #8FA895 !important;
+}
+
+
+
+/* =========================================
+   FIX DROPDOWN DAN NUMBER INPUT
+   TANILINK - LIGHT MODE CONSISTENT
 ========================================= */
 
-.st-key-sec_input label,
-.st-key-sec_input label p,
-.st-key-sec_input [data-testid="stWidgetLabel"],
-.st-key-sec_input [data-testid="stWidgetLabel"] p {
-    color: #245B43 !important;
-    opacity: 1 !important;
-    -webkit-text-fill-color: #245B43 !important;
-    font-weight: 600 !important;
+/* DROPDOWN */
+.st-key-sec_input [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #8FA895 !important;
+    color-scheme: light !important;
 }
 
-/* Label checkbox */
-.st-key-sec_input [data-testid="stCheckbox"] label,
-.st-key-sec_input [data-testid="stCheckbox"] label p {
-    color: #245B43 !important;
-    opacity: 1 !important;
-    -webkit-text-fill-color: #245B43 !important;
+/* Tulisan pilihan dropdown */
+.st-key-sec_input [data-baseweb="select"] input,
+.st-key-sec_input [data-baseweb="select"] span {
+    color: #263B30 !important;
+    -webkit-text-fill-color: #263B30 !important;
 }
 
-/* Label form lebih mudah dibaca */
-.st-key-sec_input [data-testid="stWidgetLabel"] {
-    margin-bottom: 6px !important;
+/* Tombol indikator panah dropdown */
+.st-key-sec_input [data-baseweb="select"] > div > div:last-child {
+    background-color: #245B43 !important;
+    border-left: 1px solid #245B43 !important;
+    border-radius: 0 6px 6px 0 !important;
 }
 
-/* Warna teks di dalam input */
-.st-key-sec_input input,
-.st-key-sec_input [data-baseweb="select"] {
+/* Ikon panah */
+.st-key-sec_input [data-baseweb="select"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* Hover dropdown */
+.st-key-sec_input [data-baseweb="select"] > div > div:last-child:hover {
+    background-color: #153A2D !important;
+}
+
+/* NUMBER INPUT */
+.st-key-sec_input [data-testid="stNumberInput"] input {
+    background-color: #FFFFFF !important;
+    color: #263B30 !important;
+    -webkit-text-fill-color: #263B30 !important;
+    color-scheme: light !important;
+    border-color: #8FA895 !important;
+}
+
+/* Tombol + dan - */
+.st-key-sec_input [data-testid="stNumberInput"] button {
+    background-color: #245B43 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #245B43 !important;
+    box-shadow: none !important;
+}
+
+/* Ikon + dan - */
+.st-key-sec_input [data-testid="stNumberInput"] button svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* Hover tombol + dan - */
+.st-key-sec_input [data-testid="stNumberInput"] button:hover {
+    background-color: #153A2D !important;
+    border-color: #153A2D !important;
+}
+
+/* Paksa komponen input tetap light */
+.st-key-sec_input [data-baseweb="select"],
+.st-key-sec_input [data-testid="stNumberInput"] {
+    color-scheme: light !important;
+}
+
+/* DATE INPUT - FIX LIGHT BACKGROUND */
+
+.st-key-sec_input [data-testid="stDateInput"] {
+    color-scheme: light !important;
+}
+
+/* Pembungkus input tanggal */
+.st-key-sec_input [data-testid="stDateInput"] [data-baseweb="input"] {
+    background: #FFFFFF !important;
+    border: 1px solid #8FA895 !important;
+    box-shadow: none !important;
+}
+
+/* Lapisan dalam input */
+.st-key-sec_input [data-testid="stDateInput"] [data-baseweb="input"] > div {
+    background: #FFFFFF !important;
+}
+
+/* Angka tanggal */
+.st-key-sec_input [data-testid="stDateInput"] input {
+    background: #FFFFFF !important;
+    color: #263B30 !important;
+    -webkit-text-fill-color: #263B30 !important;
+    color-scheme: light !important;
+}
+
+/* Tombol kalender */
+.st-key-sec_input [data-testid="stDateInput"] button {
+    background: #245B43 !important;
+    border: 1px solid #245B43 !important;
     color: #FFFFFF !important;
 }
-/* Menyamakan tinggi ketiga kartu harga */
-.st-key-market_avg_card,
-.st-key-market_farmer_card,
-.st-key-price_range_card {
-    min-height: 112px;
+
+/* Ikon kalender */
+.st-key-sec_input [data-testid="stDateInput"] button svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
 }
 
-/* Angka rata-rata dan harga petani */
-.st-key-market_avg_card [data-testid="stMetricValue"],
-.st-key-market_farmer_card [data-testid="stMetricValue"] {
-    color: #245B43 !important;
-    font-size: 1.8rem !important;
+/* CHECKBOX */
+.st-key-sec_input input[type="checkbox"] {
+    accent-color: #245B43 !important;
 }
 
-/* Angka rentang harga lebih kecil */
-.st-key-price_range_card [data-testid="stMetricValue"] {
-    color: #245B43 !important;
-    font-size: 1.25rem !important;
-    white-space: normal !important;
+.st-key-sec_input [data-testid="stCheckbox"] [role="checkbox"],
+.st-key-sec_input [data-baseweb="checkbox"] > div {
+    background-color: #FFFFFF !important;
+    border-color: #8FA895 !important;
 }
 
-/* ===== PERBAIKAN TAMPILAN PELUANG DEAL ===== */
-
-/* Judul dan deskripsi halaman */
-.section .eyebrow {
-    color: #245B43 !important;
-    opacity: 1 !important;
+/* Checkbox aktif */
+.st-key-sec_input [role="checkbox"][aria-checked="true"],
+.st-key-sec_input [data-baseweb="checkbox"] input:checked {
+    background-color: #245B43 !important;
+    border-color: #245B43 !important;
 }
 
-.section .section-title {
-    color: #153A2D !important;
-    opacity: 1 !important;
+/* Fokus input */
+.st-key-sec_input input:focus {
+    border-color: #245B43 !important;
+    box-shadow: 0 0 0 1px #245B43 !important;
 }
 
-.section .section-copy {
-    color: #52665B !important;
-    opacity: 1 !important;
-}
-
-/* Kotak utama simulasi */
-.st-key-sec_deal {
-    background: #FFFFFF !important;
-    color: #46564B !important;
-    border: 1px solid #E5EAE5 !important;
-    border-radius: 14px !important;
-}
-
-/* Latar bagian dalam kotak */
-.st-key-sec_deal [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF !important;
-    border-color: #E5EAE5 !important;
-}
-
-/* Tulisan di dalam simulasi */
-.st-key-sec_deal [data-testid="stMarkdownContainer"],
-.st-key-sec_deal [data-testid="stMarkdownContainer"] p,
-.st-key-sec_deal [data-testid="stMarkdownContainer"] strong,
-.st-key-sec_deal [data-testid="stCaptionContainer"],
-.st-key-sec_deal [data-testid="stCaptionContainer"] p {
-    color: #46564B !important;
-    opacity: 1 !important;
-}
-
-/* Label slider dan checkbox */
-.st-key-sec_deal [data-testid="stWidgetLabel"],
-.st-key-sec_deal [data-testid="stWidgetLabel"] p,
-.st-key-sec_deal [data-testid="stCheckbox"] label,
-.st-key-sec_deal [data-testid="stCheckbox"] label p,
-.st-key-sec_deal [data-testid="stSlider"] label,
-.st-key-sec_deal [data-testid="stSlider"] label p {
-    color: #245B43 !important;
-    opacity: 1 !important;
-}
-
-/* Angka metric */
-.st-key-sec_deal [data-testid="stMetricLabel"] {
-    color: #52665B !important;
-}
-
-.st-key-sec_deal [data-testid="stMetricValue"] {
-    color: #245B43 !important;
+/* Hover tombol */
+.st-key-sec_input [data-testid="stNumberInput"] button:hover,
+.st-key-sec_input [data-testid="stDateInput"] button:hover {
+    background-color: #153A2D !important;
 }
 
 /* ===== FIX FINAL: TEKS PELUANG TRANSAKSI ===== */
@@ -527,9 +572,126 @@ div[data-testid="stMetricValue"] { color: var(--dark); font-family: 'Manrope'; f
 .st-key-sec_deal [data-testid="stVerticalBlockBorderWrapper"] {
     background: #FFFFFF !important;
 }
+
+/* =========================================
+   FIX FINAL LABEL INPUT HASIL PANEN
+   ========================================= */
+
+/* Label semua widget input */
+.st-key-sec_input [data-testid="stWidgetLabel"],
+.st-key-sec_input [data-testid="stWidgetLabel"] *,
+.st-key-sec_input [data-testid="stWidgetLabel"] label,
+.st-key-sec_input [data-testid="stWidgetLabel"] p {
+    color: #245B43 !important;
+    -webkit-text-fill-color: #245B43 !important;
+    opacity: 1 !important;
+}
+
+/* Label checkbox */
+.st-key-sec_input [data-testid="stCheckbox"] label,
+.st-key-sec_input [data-testid="stCheckbox"] label *,
+.st-key-sec_input [data-testid="stCheckbox"] p {
+    color: #245B43 !important;
+    -webkit-text-fill-color: #245B43 !important;
+    opacity: 1 !important;
+}
+
+/* Pastikan teks label tidak transparan */
+.st-key-sec_input label {
+    opacity: 1 !important;
+}
+
+/* Teks bantuan dan keterangan input */
+.st-key-sec_input [data-testid="stCaptionContainer"],
+.st-key-sec_input [data-testid="stCaptionContainer"] * {
+    color: #52665B !important;
+    -webkit-text-fill-color: #52665B !important;
+    opacity: 1 !important;
+}
+/* Teks bantuan dan keterangan input */
+.st-key-sec_input [data-testid="stCaptionContainer"],
+.st-key-sec_input [data-testid="stCaptionContainer"] * {
+    color: #52665B !important;
+    -webkit-text-fill-color: #52665B !important;
+    opacity: 1 !important;
+}
+
+/* ===== FIX DARK MODE: DROPDOWN, TANGGAL, CHECKBOX ===== */
+
+.st-key-sec_input,
+.st-key-sec_input * {
+    color-scheme: light !important;
+}
+
+/* Kotak dropdown */
+.st-key-sec_input [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #8FA895 !important;
+}
+
+/* Wrapper panah dropdown */
+.st-key-sec_input [data-baseweb="select"] div:has(> svg) {
+    background-color: #245B43 !important;
+    border-radius: 0 6px 6px 0 !important;
+}
+.st-key-sec_input [data-baseweb="select"] div:has(> svg):hover {
+    background-color: #153A2D !important;
+}
+
+/* Ikon panah putih */
+.st-key-sec_input [data-baseweb="select"] svg,
+.st-key-sec_input [data-baseweb="select"] svg * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Input tanggal: semua lapisan putih */
+.st-key-sec_input [data-testid="stDateInput"] [data-baseweb="input"],
+.st-key-sec_input [data-testid="stDateInput"] [data-baseweb="input"] > div,
+.st-key-sec_input [data-testid="stDateInput"] [data-baseweb="base-input"],
+.st-key-sec_input [data-testid="stDateInput"] input {
+    background-color: #FFFFFF !important;
+    color: #263B30 !important;
+    -webkit-text-fill-color: #263B30 !important;
+}
+
+/* Tombol kalender: latar putih, ikon hijau */
+.st-key-sec_input [data-testid="stDateInput"] button {
+    background: #FFFFFF !important;
+    border: none !important;
+}
+.st-key-sec_input [data-testid="stDateInput"] button:hover {
+    background-color: #EAF2EB !important;
+}
+.st-key-sec_input [data-testid="stDateInput"] svg,
+.st-key-sec_input [data-testid="stDateInput"] svg * {
+    color: #245B43 !important;
+    fill: #245B43 !important;
+    stroke: #245B43 !important;
+}
+
+/* Checkbox: kotak putih, hijau saat dicentang */
+.st-key-sec_input [data-baseweb="checkbox"] > span:first-child {
+    background-color: #FFFFFF !important;
+    border: 2px solid #8FA895 !important;
+}
+.st-key-sec_input [data-baseweb="checkbox"]:has(input:checked) > span:first-child {
+    background-color: #245B43 !important;
+    border-color: #245B43 !important;
+}
+
+/* Popup daftar pilihan dropdown */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] ul,
+div[data-baseweb="popover"] li {
+    background-color: #FFFFFF !important;
+    color: #263B30 !important;
+}
+div[data-baseweb="popover"] li:hover {
+    background-color: #EAF2EB !important;
+}
 </style>
 """
-
 # =========================================================
 # HELPERS
 # =========================================================
