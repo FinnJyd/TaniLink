@@ -108,6 +108,7 @@ def product_image(product):
           "spinach", "lettuce"], IMAGE_VEGETABLE),
         (["kopi", "coffee", "kakao", "cocoa", "teh", "tea", "karet",
           "kelapa", "cengkeh", "vanili", "lada"], IMAGE_PLANTATION),
+        (["jahe", "kunyit", "lengkuas", "kencur", "temulawak", "rempah"], IMAGE_PLANTATION),
     ]
 
     for keywords, image in rules:
@@ -125,6 +126,7 @@ CATEGORY_KEYWORDS = {
     "Beras & Padi": ["gabah", "padi", "beras", "rice", "paddy"],
     "Palawija": ["jagung", "kedelai", "kacang", "singkong", "ubi"],
     "Perkebunan": ["kopi", "kakao", "teh", "karet", "kelapa", "cengkeh", "vanili", "lada"],
+    "Rempah & Herbal": ["jahe", "kunyit", "lengkuas", "kencur", "temulawak", "rempah"],
 }
 
 CATEGORY_IMAGES = {
@@ -133,6 +135,7 @@ CATEGORY_IMAGES = {
     "Beras & Padi": IMAGE_GABAH,
     "Palawija": IMAGE_CORN,
     "Perkebunan": IMAGE_PLANTATION,
+    "Rempah & Herbal": IMAGE_PLANTATION,
 }
 
 
@@ -1338,43 +1341,46 @@ def render_categories(data):
         return
 
     selected_cat = st.session_state.get("selected_home_category")
-    columns = st.columns(len(available_categories), gap="small")
 
-    for col, category in zip(columns, available_categories):
-        count = category_counts[category]
-        is_selected = selected_cat == category
+    for row_start in range(0, len(available_categories), 3):
+        batch = available_categories[row_start:row_start + 3]
+        columns = st.columns(len(batch), gap="small")
 
-        with col:
-            html(f"""
-            <div class="category-card"
-                 style="background-image:
-                    linear-gradient(
-                        0deg,
-                        rgba(12,35,24,.85),
-                        rgba(12,35,24,.05)
-                    ),
-                    url('{CATEGORY_IMAGES[category]}'),
-                    url('{IMAGE_FARM}');">
+        for col, category in zip(columns, batch):
+            count = category_counts[category]
+            is_selected = selected_cat == category
 
-                <div>
-                    <div class="category-card-title">
-                        {escape(category)}
-                    </div>
-                    <div class="category-card-count">
-                        {count} Penawaran
+            with col:
+                html(f"""
+                <div class="category-card"
+                     style="background-image:
+                        linear-gradient(
+                            0deg,
+                            rgba(12,35,24,.85),
+                            rgba(12,35,24,.05)
+                        ),
+                        url('{CATEGORY_IMAGES[category]}'),
+                        url('{IMAGE_FARM}');">
+
+                    <div>
+                        <div class="category-card-title">
+                            {escape(category)}
+                        </div>
+                        <div class="category-card-count">
+                            {count} Penawaran
+                        </div>
                     </div>
                 </div>
-            </div>
-            """)
+                """)
 
-            if st.button(
-                "Tutup Ringkasan" if is_selected else "Lihat Ringkasan →",
-                key=f"category_{category}",
-                type="primary" if is_selected else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["selected_home_category"] = None if is_selected else category
-                st.rerun()
+                if st.button(
+                    "Tutup Ringkasan" if is_selected else "Lihat Ringkasan →",
+                    key=f"category_{category}",
+                    type="primary" if is_selected else "secondary",
+                    use_container_width=True,
+                ):
+                    st.session_state["selected_home_category"] = None if is_selected else category
+                    st.rerun()
 
     if selected_cat and selected_cat in CATEGORY_KEYWORDS:
         kws = CATEGORY_KEYWORDS[selected_cat]

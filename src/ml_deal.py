@@ -125,7 +125,9 @@ def _build_row(farmer, req, routes, listings, overrides):
     deliver = int(bool(f.get("can_deliver", False)))
     required = int(req["delivery_required_flag"])
     term = f.get("payment_term_days", req["payment_term_days"])
-    perishable = f["product"] in ("Cabai Merah Besar", "Tomat")
+    perishable = f["product"] in (
+        "Cabai Merah Besar", "Tomat", "Kentang", "Mangga Arumanis", "Pisang Cavendish"
+    )
 
     return {
         "buyer_type": req["buyer_type"],

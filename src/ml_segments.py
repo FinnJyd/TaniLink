@@ -221,35 +221,74 @@ def perform_pca(X_scaled):
     return pca_result, pca
 
 
-#memberikan nama cluster
-cluster_labels = {
-    0: "Buyer Volume Besar",
-    1: "Buyer Potensial",
-    2: "Buyer Sensitif Harga",
-    3: "Buyer Selektif Kualitas",
-    4: "Buyer Belum Aktif",
-    5: "Buyer Berpotensi Repeat Order"
+# Strategi berdasarkan nama segmen (dipetakan dinamis dari centroid cluster)
+LABEL_STRATEGIES = {
+    "Buyer Volume Besar": (
+        "Prioritaskan kesiapan stok dalam jumlah besar. Tawarkan harga grosir "
+        "atau negosiasi harga agar sesuai dengan anggaran buyer."
+    ),
+    "Buyer Potensial": (
+        "Pertahankan hubungan dengan buyer. Jaga konsistensi kualitas dan "
+        "tawarkan produk yang sesuai dengan kebutuhan permintaannya."
+    ),
+    "Buyer Sensitif Harga": (
+        "Berikan informasi harga secara transparan. Tawarkan beberapa pilihan "
+        "harga dan kualitas agar buyer dapat memilih sesuai anggarannya."
+    ),
+    "Buyer Selektif Kualitas": (
+        "Pastikan kualitas produk sesuai standar buyer. Berikan informasi grade "
+        "secara jelas dan lakukan pemeriksaan kualitas sebelum pengiriman."
+    ),
+    "Buyer Belum Aktif": (
+        "Lakukan pendekatan awal kepada buyer. Tawarkan informasi produk dan "
+        "tanyakan kebutuhan jumlah, harga, serta kualitas."
+    ),
+    "Buyer Berpotensi Repeat Order": (
+        "Pertahankan hubungan jangka panjang dengan buyer. Prioritaskan ketersediaan "
+        "stok dan tawarkan program pembelian berulang."
+    ),
 }
 
 
-#memberikan rekomendasi strategi
-cluster_strategies = {
-    0: "Prioritaskan kesiapan stok dalam jumlah besar. Tawarkan harga grosir atau negosiasi harga agar sesuai dengan anggaran buyer.",
+def assign_cluster_profiles(buyer_features):
+    """Petakan ID cluster K-Means ke label & strategi berdasarkan karakteristik centroid."""
+    stats = buyer_features.groupby("cluster").agg(
+        avg_request=("request_count", "mean"),
+        avg_qty=("avg_needed_kg", "mean"),
+        avg_deal=("deal_rate", "mean"),
+        avg_repeat=("repeat_order_avg", "mean"),
+        avg_grade=("avg_min_grade", "mean"),
+        avg_price_rej=("price_rejection_rate", "mean"),
+    )
 
-    1: "Pertahankan hubungan dengan buyer. Jaga konsistensi kualitas dan tawarkan produk yang sesuai dengan kebutuhan permintaannya.",
+    remaining = set(stats.index.tolist())
+    label_map = {}
 
-    2: "Berikan informasi harga secara transparan. Tawarkan beberapa pilihan harga dan kualitas agar buyer dapat memilih sesuai anggarannya.",
+    def pick(label, col, ascending=False):
+        if not remaining:
+            return
+        sub = stats.loc[list(remaining), col].fillna(0.0)
+        chosen = sub.idxmin() if ascending else sub.idxmax()
+        label_map[chosen] = label
+        remaining.remove(chosen)
 
-    3: "Pastikan kualitas produk sesuai standar buyer. Berikan informasi grade secara jelas dan lakukan pemeriksaan kualitas sebelum pengiriman.",
+    pick("Buyer Belum Aktif", "avg_request", ascending=True)
+    pick("Buyer Volume Besar", "avg_qty", ascending=False)
+    pick("Buyer Berpotensi Repeat Order", "avg_repeat", ascending=False)
+    pick("Buyer Selektif Kualitas", "avg_grade", ascending=False)
+    pick("Buyer Sensitif Harga", "avg_price_rej", ascending=False)
+    for cid in sorted(remaining):
+        label_map[cid] = "Buyer Potensial"
 
-    4: "Lakukan pendekatan awal kepada buyer. Tawarkan informasi produk dan tanyakan kebutuhan jumlah, harga, serta kualitas.",
-
-    5: "Pertahankan hubungan jangka panjang dengan buyer. Prioritaskan ketersediaan stok dan tawarkan program pembelian berulang."
-}
+    strategy_map = {
+        cid: LABEL_STRATEGIES.get(lbl, LABEL_STRATEGIES["Buyer Potensial"])
+        for cid, lbl in label_map.items()
+    }
+    return label_map, strategy_map
 
 
 #membuat ringkasan cluster
-def create_cluster_summary(buyer_features):
+def create_cluster_summary(buyer_features, label_map, strategy_map):
     cluster_summary = buyer_features.groupby("cluster").agg(
         buyer_count=("buyer_id", "count"),
         avg_request=("request_count", "mean"),
@@ -259,11 +298,11 @@ def create_cluster_summary(buyer_features):
     ).reset_index()
 
     cluster_summary["cluster_label"] = (
-        cluster_summary["cluster"].map(cluster_labels)
+        cluster_summary["cluster"].map(label_map)
     )
 
     cluster_summary["recommended_strategy"] = (
-        cluster_summary["cluster"].map(cluster_strategies)
+        cluster_summary["cluster"].map(strategy_map)
     )
 
     return cluster_summary[
@@ -299,15 +338,17 @@ def get_buyer_segments():
     buyer_features["PC1"] = pca_result[:, 0]
     buyer_features["PC2"] = pca_result[:, 1]
 
+    label_map, strategy_map = assign_cluster_profiles(buyer_features)
+
     buyer_features["cluster_label"] = (
-        buyer_features["cluster"].map(cluster_labels)
+        buyer_features["cluster"].map(label_map)
     )
 
     buyer_features["recommended_strategy"] = (
-        buyer_features["cluster"].map(cluster_strategies)
+        buyer_features["cluster"].map(strategy_map)
     )
 
-    cluster_summary = create_cluster_summary(buyer_features)
+    cluster_summary = create_cluster_summary(buyer_features, label_map, strategy_map)
 
     return {
         "buyer_segments_df": buyer_features,

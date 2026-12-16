@@ -14,14 +14,14 @@ BASE_DATE = date(2026, 12, 1)
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 # Jumlah entitas bersih 
-NUM_GUIDES = 103
-NUM_BUYERS = 107
-NUM_SUPPLIERS = 113
+NUM_GUIDES = 223
+NUM_BUYERS = 151
+NUM_SUPPLIERS = 163
 NUM_ROUTES = 127
-NUM_MARKET_PRICES = 223
-NUM_BUYER_REQUESTS = 311
-NUM_LISTINGS = 709
-NUM_INTERACTIONS = 1999
+NUM_MARKET_PRICES = 521
+NUM_BUYER_REQUESTS = 733
+NUM_LISTINGS = 1699
+NUM_INTERACTIONS = 4799
 
 # 11 wilayah sentra pertanian Jawa Timur + koordinat perkiraan (lat, lon)
 AREA_COORDS = {
@@ -40,27 +40,28 @@ AREA_COORDS = {
 AREAS = list(AREA_COORDS.keys())
 AREA_WEIGHTS = [14, 13, 10, 8, 11, 9, 12, 4, 6, 8, 5]
 
-# Spesialisasi komoditas tiap wilayah (Cabai, Bawang, Jagung, Gabah, Tomat)
+# Spesialisasi komoditas tiap wilayah (12 komoditas:
+# Cabai, Bawang, Jagung, Gabah, Tomat, Kentang, Kedelai, Mangga, Pisang, Kopi, Jahe, Kunyit)
 AREA_COMMODITY_WEIGHTS = {
-    "Malang": [0.28, 0.14, 0.14, 0.16, 0.28],
-    "Kediri": [0.18, 0.16, 0.28, 0.28, 0.10],
-    "Blitar": [0.16, 0.12, 0.30, 0.30, 0.12],
-    "Probolinggo": [0.16, 0.34, 0.20, 0.20, 0.10],
-    "Nganjuk": [0.14, 0.38, 0.20, 0.22, 0.06],
-    "Banyuwangi": [0.22, 0.12, 0.22, 0.32, 0.12],
-    "Jember": [0.18, 0.12, 0.28, 0.32, 0.10],
-    "Batu": [0.30, 0.14, 0.06, 0.06, 0.44],
-    "Lumajang": [0.20, 0.14, 0.26, 0.28, 0.12],
-    "Pasuruan": [0.20, 0.16, 0.22, 0.26, 0.16],
-    "Tuban": [0.10, 0.12, 0.38, 0.34, 0.06],
+    "Malang":      [0.14, 0.08, 0.08, 0.08, 0.14, 0.10, 0.05, 0.06, 0.09, 0.10, 0.05, 0.03],
+    "Kediri":      [0.09, 0.09, 0.15, 0.15, 0.06, 0.04, 0.09, 0.06, 0.05, 0.04, 0.09, 0.09],
+    "Blitar":      [0.08, 0.07, 0.15, 0.15, 0.07, 0.04, 0.08, 0.05, 0.06, 0.06, 0.10, 0.09],
+    "Probolinggo": [0.08, 0.18, 0.10, 0.10, 0.06, 0.10, 0.05, 0.18, 0.05, 0.04, 0.03, 0.03],
+    "Nganjuk":     [0.08, 0.20, 0.10, 0.12, 0.04, 0.04, 0.12, 0.05, 0.04, 0.03, 0.08, 0.10],
+    "Banyuwangi":  [0.10, 0.07, 0.10, 0.16, 0.06, 0.04, 0.09, 0.06, 0.12, 0.12, 0.04, 0.04],
+    "Jember":      [0.09, 0.07, 0.13, 0.15, 0.05, 0.04, 0.11, 0.05, 0.08, 0.15, 0.04, 0.04],
+    "Batu":        [0.16, 0.08, 0.03, 0.03, 0.22, 0.22, 0.03, 0.05, 0.06, 0.04, 0.05, 0.03],
+    "Lumajang":    [0.09, 0.07, 0.12, 0.13, 0.06, 0.06, 0.08, 0.05, 0.18, 0.08, 0.04, 0.04],
+    "Pasuruan":    [0.10, 0.08, 0.11, 0.12, 0.08, 0.06, 0.06, 0.17, 0.06, 0.08, 0.04, 0.04],
+    "Tuban":       [0.06, 0.07, 0.20, 0.18, 0.04, 0.03, 0.16, 0.08, 0.05, 0.03, 0.05, 0.05],
 }
 
 BUYER_TYPE_WEIGHTS = [0.34, 0.24, 0.14, 0.28]
 BUYER_TYPE_COMMODITY_WEIGHTS = {
-    "Pasar Induk": [0.24, 0.22, 0.18, 0.18, 0.18],
-    "UMKM Olahan": [0.34, 0.28, 0.12, 0.06, 0.20],
-    "Restoran/Katering": [0.35, 0.28, 0.04, 0.03, 0.30],
-    "Grosir": [0.14, 0.16, 0.32, 0.30, 0.08],
+    "Pasar Induk":       [0.12, 0.12, 0.10, 0.10, 0.10, 0.10, 0.08, 0.09, 0.09, 0.02, 0.04, 0.04],
+    "UMKM Olahan":       [0.16, 0.13, 0.06, 0.04, 0.10, 0.08, 0.09, 0.06, 0.06, 0.06, 0.08, 0.08],
+    "Restoran/Katering": [0.18, 0.15, 0.02, 0.02, 0.16, 0.14, 0.03, 0.10, 0.10, 0.04, 0.03, 0.03],
+    "Grosir":            [0.07, 0.08, 0.15, 0.15, 0.05, 0.07, 0.12, 0.07, 0.07, 0.09, 0.04, 0.04],
 }
 
 COMMODITIES = {
@@ -103,6 +104,62 @@ COMMODITIES = {
         "base_price": (6000, 11500),
         "packagings": ["Peti Kayu", "Keranjang Plastik", "Kardus Berlubang"],
         "perishable": True,
+    },
+    "Kentang": {
+        "varieties": ["Granola", "Atlantik", "Tenggo"],
+        "aliases": ["Kentang Sayur", "kentang granola", "Kentang Dieng"],
+        "qty_range": (250, 2200),
+        "base_price": (11000, 16500),
+        "packagings": ["Karung Jaring", "Karung Goni", "Kardus Berlubang"],
+        "perishable": True,
+    },
+    "Kedelai": {
+        "varieties": ["Anjasmoro", "Grobogan", "Argomulyo"],
+        "aliases": ["Kedelai Kering", "kedelai lokal", "Kacang Kedelai"],
+        "qty_range": (400, 3200),
+        "base_price": (9200, 12800),
+        "packagings": ["Karung Plastik 50 kg", "Karung Goni", "Karung Jumbo"],
+        "perishable": False,
+    },
+    "Mangga Arumanis": {
+        "varieties": ["Arumanis 143", "Gadung Klonal", "Manalagi"],
+        "aliases": ["Mangga", "mangga arumanis", "Mangga Gadung"],
+        "qty_range": (200, 1800),
+        "base_price": (13000, 22000),
+        "packagings": ["Peti Kayu", "Kardus Berlubang", "Keranjang Plastik"],
+        "perishable": True,
+    },
+    "Pisang Cavendish": {
+        "varieties": ["Cavendish Sunpride", "Pisang Ambon", "Pisang Raja"],
+        "aliases": ["Pisang", "pisang cavendish", "Pisang Segar"],
+        "qty_range": (250, 2000),
+        "base_price": (8500, 14500),
+        "packagings": ["Kardus Berlubang", "Keranjang Plastik", "Curah Pikap"],
+        "perishable": True,
+    },
+    "Kopi Robusta": {
+        "varieties": ["Robusta Dampit", "Robusta Ijen", "Robusta Argopuro"],
+        "aliases": ["Kopi", "kopi robusta", "Biji Kopi"],
+        "qty_range": (150, 1500),
+        "base_price": (42000, 62000),
+        "packagings": ["Karung Goni", "Karung Plastik 50 kg", "Karung Jumbo"],
+        "perishable": False,
+    },
+    "Jahe Merah": {
+        "varieties": ["Jahe Merah Lokal", "Jahe Emprit", "Jahe Gajah"],
+        "aliases": ["Jahe", "jahe merah", "Rimpang Jahe"],
+        "qty_range": (100, 1100),
+        "base_price": (24000, 36000),
+        "packagings": ["Karung Jaring", "Keranjang Bambu Berventilasi", "Karung Goni"],
+        "perishable": False,
+    },
+    "Kunyit": {
+        "varieties": ["Kunyit Kuning", "Kunyit Putih", "Kunyit Lokal"],
+        "aliases": ["Kunyit Segar", "kunyit", "Kunyir"],
+        "qty_range": (150, 1400),
+        "base_price": (9000, 15000),
+        "packagings": ["Karung Jaring", "Karung Goni", "Keranjang Plastik"],
+        "perishable": False,
     },
 }
 
@@ -173,14 +230,31 @@ def messy_grade(rng, grade):
 
 
 def messy_date(rng, d):
-    return d.strftime("%d/%m/%Y") if rng.random() < 0.22 else d.isoformat()
+    r = rng.random()
+    if r < 0.18:
+        return d.strftime("%d/%m/%Y")
+    if r < 0.30:
+        return d.strftime("%d-%b-%Y")
+    return d.isoformat()
+
+
+def messy_typo(rng, text):
+    """Suntikkan salah ketik ringan (hilang 1 huruf) ~5% untuk menguji fuzzy matching."""
+    if rng.random() >= 0.05 or len(text) < 6:
+        return text
+    idx = rng.randrange(1, len(text) - 1)
+    if text[idx] == " ":
+        return text
+    return text[:idx] + text[idx + 1:]
 
 
 def messy_qty(rng, qty_kg):
     r = rng.random()
-    if r < 0.08:
+    if r < 0.09:
         return f"{qty_kg / 1000:.2f} ton"
     if r < 0.16:
+        return f"{qty_kg / 100:.1f} kuintal"
+    if r < 0.25:
         return f"{qty_kg} kg"
     return qty_kg
 
@@ -398,13 +472,15 @@ def build_listings(rng, suppliers_clean):
     for i in range(1, NUM_LISTINGS + 1):
         lst_id = f"LST-{i:03d}"
         sup = suppliers_clean.iloc[rng.randrange(len(suppliers_clean))]
-        prod_weights = AREA_COMMODITY_WEIGHTS.get(sup["area"], [0.2, 0.2, 0.2, 0.2, 0.2])
+        prod_weights = AREA_COMMODITY_WEIGHTS.get(sup["area"], [1 / len(commodity_names)] * len(commodity_names))
         product = rng.choices(commodity_names, weights=prod_weights)[0]
         spec = COMMODITIES[product]
 
         variety = rng.choice(spec["varieties"])
         grade = rng.choices(GRADES, weights=[0.35, 0.45, 0.20])[0]
-        qty = rng.randrange(spec["qty_range"][0], spec["qty_range"][1] + 1, 50)
+        lo_q, hi_q = spec["qty_range"]
+        raw_q = rng.triangular(lo_q, hi_q, lo_q + (hi_q - lo_q) * 0.22)
+        qty = max(50, int(round(raw_q / 50.0) * 50))
         min_order = max(50, int(qty * rng.choice([0.2, 0.3, 0.5])))
         base_p = rng.randint(spec["base_price"][0], spec["base_price"][1])
         price = int(round((base_p * GRADE_PRICE_MULT[grade]) / 100.0) * 100)
@@ -438,22 +514,27 @@ def build_listings(rng, suppliers_clean):
         clean_rows.append(clean_row)
 
         raw_row = dict(clean_row)
-        raw_row["product"] = rng.choice(spec["aliases"]) if rng.random() < 0.10 else product
-        raw_row["packaging"] = None if rng.random() < 0.07 else (rng.choice(PACKAGING_ALIASES[packaging]) if rng.random() < 0.10 else packaging)
+        prod_val = rng.choice(spec["aliases"]) if rng.random() < 0.12 else product
+        raw_row["product"] = messy_typo(rng, prod_val)
+        raw_row["variety"] = None if rng.random() < 0.08 else variety
+        pkg_val = rng.choice(PACKAGING_ALIASES[packaging]) if rng.random() < 0.12 else packaging
+        raw_row["packaging"] = None if rng.random() < 0.10 else messy_typo(rng, pkg_val)
         raw_row["quantity_kg"] = messy_qty(rng, qty)
         raw_row["price_per_kg"] = messy_price(rng, price)
-        raw_row["min_order_kg"] = None if rng.random() < 0.08 else min_order
-        raw_row["grade"] = messy_grade(rng, grade)
+        raw_row["min_order_kg"] = None if rng.random() < 0.12 else min_order
+        raw_row["grade"] = None if rng.random() < 0.06 else messy_grade(rng, grade)
         raw_row["available_date"] = messy_date(rng, avail_date)
-        raw_row["moisture_pct"] = None if rng.random() < 0.06 else moisture
+        raw_row["moisture_pct"] = None if rng.random() < 0.12 else moisture
         raw_row["description"] = f" {desc}  " if rng.random() < 0.2 else desc
 
-        # Suntikkan ~2.5% outlier/anomali untuk tahap pembersihan
-        if rng.random() < 0.025:
+        # Suntikkan ~3% outlier/anomali untuk tahap pembersihan
+        if rng.random() < 0.03:
             roll = rng.random()
-            if roll < 0.4:
+            if roll < 0.30:
                 raw_row["price_per_kg"] = int(price / 100)
-            elif roll < 0.7:
+            elif roll < 0.55:
+                raw_row["price_per_kg"] = int(price * 10)
+            elif roll < 0.80:
                 raw_row["quantity_kg"] = -abs(qty)
             else:
                 raw_row["min_order_kg"] = qty + 500
@@ -473,7 +554,7 @@ def build_buyer_requests(rng, buyers_clean):
         req_id = f"REQ-{i:03d}"
         buyer = buyers_clean.iloc[rng.choices(range(len(buyers_clean)), weights=buyer_activity_weights)[0]]
         b_type = buyer["buyer_type"]
-        prod_weights = BUYER_TYPE_COMMODITY_WEIGHTS.get(b_type, [0.2, 0.2, 0.2, 0.2, 0.2])
+        prod_weights = BUYER_TYPE_COMMODITY_WEIGHTS.get(b_type, [1 / len(commodity_names)] * len(commodity_names))
         product = rng.choices(commodity_names, weights=prod_weights)[0]
         spec = COMMODITIES[product]
         target_area = buyer["base_area"] if rng.random() < 0.80 else AREAS[rng.randrange(len(AREAS))]
@@ -531,7 +612,7 @@ def build_buyer_requests(rng, buyers_clean):
 
         raw_row = dict(clean_row)
         raw_row["target_area"] = messy_area(rng, target_area)
-        raw_row["product"] = rng.choice(spec["aliases"]) if rng.random() < 0.08 else product
+        raw_row["product"] = messy_typo(rng, rng.choice(spec["aliases"]) if rng.random() < 0.08 else product)
         raw_row["needed_kg"] = messy_qty(rng, needed_kg)
         raw_row["min_grade"] = messy_grade(rng, min_grade)
         raw_row["max_price_per_kg"] = messy_price(rng, max_price)
