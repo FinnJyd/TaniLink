@@ -112,9 +112,12 @@ def render_tab(input_petani):
     # =================================================
     st.subheader("5 Buyer dengan Peluang Deal Tertinggi")
 
+    if "accepted_requests" not in st.session_state:
+        st.session_state.accepted_requests = []
+
     for i, b in enumerate(buyers, start=1):
         with st.container(border=True):
-            left, right = st.columns([4, 1])
+            left, right, action_col = st.columns([4, 1, 1.5])
 
             with left:
                 st.markdown(
@@ -144,6 +147,27 @@ def render_tab(input_petani):
                     "Peluang deal",
                     f"{b.get('probability', 0)}%"
                 )
+
+            with action_col:
+                st.write("")
+                req_id = b.get("request_id", f"buyer_{i}")
+                already = req_id in st.session_state.accepted_requests
+                if already:
+                    st.success("Penawaran Terkirim")
+                elif st.button(
+                    "Terima / Ajukan",
+                    key=f"btn_accept_{req_id}",
+                    use_container_width=True,
+                ):
+                    st.session_state.accepted_requests.append(req_id)
+                    st.rerun()
+
+    if st.session_state.accepted_requests:
+        st.success(
+            f"Demo Konfirmasi: Anda mengajukan penawaran ke "
+            f"{', '.join(st.session_state.accepted_requests)} "
+            "(Data sintetis untuk demonstrasi. Bukan data transaksi nyata.)"
+        )
 
     # =================================================
     # 2. SIMULASI WHAT-IF

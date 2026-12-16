@@ -294,7 +294,7 @@ def render_tab(farmer_input):
             _tampilkan_pesan(pesan)
 
         ketik = st.chat_input("Tulis pertanyaan Anda di sini...", key="chat_input_tani")
-        pertanyaan = klik or ketik
+        pertanyaan = st.session_state.pop("pending_assistant_question", None) or klik or ketik
 
         if pertanyaan:
             with st.chat_message("user"):

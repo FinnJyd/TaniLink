@@ -13,6 +13,7 @@ from pathlib import Path
 
 import chromadb
 import pandas as pd
+from sklearn.feature_extraction.text import HashingVectorizer
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data" / "processed"
@@ -222,17 +223,40 @@ def build_documents():
     return docs
 
 
+class LocalHashingEmbedding(chromadb.EmbeddingFunction):
+    """Embedding lokal ringan tanpa unduhan eksternal memakai HashingVectorizer."""
+
+    def __init__(self, n_features=512):
+        self.n_features = n_features
+        self._vec = HashingVectorizer(
+            n_features=n_features,
+            ngram_range=(1, 2),
+            alternate_sign=False,
+            norm="l2",
+        )
+
+    @staticmethod
+    def name():
+        return "local_hashing_512"
+
+    def __call__(self, input):
+        if not input:
+            return []
+        return self._vec.transform(list(input)).toarray().tolist()
+
+
 def get_collection(force_rebuild=False, chroma_dir=CHROMA_DIR, embedding_function=None):
     """
     Ambil collection ChromaDB persistent.
 
     - Jika collection sudah ada dan terisi -> langsung dipakai (tanpa re-index).
     - Jika kosong / belum ada / force_rebuild=True -> indeks ulang dari CSV.
-    - embedding_function opsional (default: embedding bawaan ChromaDB).
+    - embedding_function opsional (default: LocalHashingEmbedding lokal tanpa unduhan).
     """
     Path(chroma_dir).mkdir(parents=True, exist_ok=True)
     client = chromadb.PersistentClient(path=str(chroma_dir))
-    kwargs = {"embedding_function": embedding_function} if embedding_function else {}
+    ef = embedding_function if embedding_function is not None else LocalHashingEmbedding()
+    kwargs = {"embedding_function": ef}
 
     if force_rebuild:
         try:
