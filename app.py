@@ -1861,6 +1861,7 @@ def render_input(data):
         )
         st.session_state["mk_product"] = product
         st.session_state["farmer_saved"] = True
+        st.session_state["accepted_requests"] = []
 
         st.success(
             "Informasi hasil panen berhasil disimpan!"
@@ -2293,7 +2294,7 @@ def render_farmer_segment_fit(buyers, data, farmer):
         return
 
     seg_profiles.sort(
-        key=lambda s: (not s["reqs"].empty, s["fit"], s["deal_pct"]),
+        key=lambda s: (s["deal_pct"] > 0, not s["reqs"].empty, s["fit"], s["deal_pct"]),
         reverse=True,
     )
 
@@ -2303,7 +2304,14 @@ def render_farmer_segment_fit(buyers, data, farmer):
         cols = st.columns(len(row_items), gap="small")
         for idx_in_row, seg in enumerate(row_items):
             global_idx = start + idx_in_row
-            tag = "Paling Cocok" if global_idx == 0 else ("Alternatif" if seg["fit"] >= 3 else "Penyesuaian")
+            if seg["deal_pct"] <= 0:
+                tag = "Penyesuaian"
+            elif global_idx == 0:
+                tag = "Paling Cocok"
+            elif seg["fit"] >= 3:
+                tag = "Alternatif"
+            else:
+                tag = "Penyesuaian"
             with cols[idx_in_row]:
                 with st.container(border=True):
                     st.markdown(f"**{seg['label']}**")

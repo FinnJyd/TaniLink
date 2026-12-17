@@ -189,10 +189,11 @@ def render_tab(input_petani):
     )
     buyer = labels[selected]
 
-    # Harga jual
+    # Harga jual (perluas rentang agar mencakup batas harga buyer & harga pasar)
     base_price = int(input_petani.get("price_per_kg", 30000))
-    min_price = max(1000, int(base_price * 0.7))
-    max_price = max(min_price + 100, int(base_price * 1.3))
+    buyer_max = int(buyer.get("max_price_per_kg", base_price) or base_price)
+    min_price = max(1000, min(int(base_price * 0.7), int(buyer_max * 0.8)))
+    max_price = max(min_price + 100, max(int(base_price * 1.3), int(buyer_max * 1.2)))
     default_price = min(max_price, max(min_price, base_price))
 
     price = st.slider(
@@ -201,7 +202,7 @@ def render_tab(input_petani):
         max_value=max_price,
         value=default_price,
         step=100,
-        key="deal_price"
+        key=f"deal_price_{buyer.get('request_id', 'buyer')}_{base_price}"
     )
 
     # Pengiriman

@@ -14,18 +14,103 @@ import numpy as np
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data" / "processed"
 DEFAULT_MODEL_PATH = ROOT_DIR / "models" / "ml_price.joblib"
 GRADE_RANK = {"A": 3, "B": 2, "C": 1}
+_ARTIFACT_CACHE = {}
+
+
+def _train_fallback_artifact():
+    """Latih ulang artefak model harga wajar jika artefak .joblib tidak kompatibel versi."""
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import GradientBoostingRegressor
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+    listings_df = pd.read_csv(DATA_DIR / "listings_clean.csv")
+    market_df = pd.read_csv(DATA_DIR / "market_prices_clean.csv")
+
+    market_ref = (
+        market_df.groupby(["product", "area"], as_index=False)["ref_price_per_kg"]
+        .mean()
+    )
+    market_ref["ref_price_per_kg"] = market_ref["ref_price_per_kg"].round(-2).astype(int)
+    fallback_ref = int(round(market_df["ref_price_per_kg"].mean(), -2))
+
+    train_df = listings_df.drop(columns=["ref_price_per_kg"], errors="ignore").merge(
+        market_ref, on=["product", "area"], how="left"
+    )
+    train_df["ref_price_per_kg"] = train_df["ref_price_per_kg"].fillna(fallback_ref)
+    train_df["grade_rank"] = train_df["grade"].astype(str).str.upper().map(GRADE_RANK).fillna(2)
+    train_df["can_deliver_flag"] = (
+        train_df["can_deliver"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+        .isin({"ya", "true", "1", "yes"})
+        .astype(int)
+    )
+
+    cat_features = ["product", "grade", "area", "packaging"]
+    num_features = ["quantity_kg", "grade_rank", "can_deliver_flag", "ref_price_per_kg"]
+    X = train_df[cat_features + num_features]
+    y = np.log(train_df["price_per_kg"].clip(lower=100))
+
+    pipelines = {}
+    for key, alpha in [("low", 0.1), ("mid", 0.5), ("high", 0.9)]:
+        prep = ColumnTransformer([
+            ("cat", OneHotEncoder(handle_unknown="ignore"), cat_features),
+            ("num", StandardScaler(), num_features),
+        ])
+        reg = GradientBoostingRegressor(
+            loss="quantile", alpha=alpha, n_estimators=150,
+            learning_rate=0.06, max_depth=3, random_state=42,
+        )
+        pipelines[key] = Pipeline([("prep", prep), ("reg", reg)]).fit(X, y)
+
+    mid_pipe = pipelines["mid"]
+    feat_names = mid_pipe.named_steps["prep"].get_feature_names_out()
+    importances = mid_pipe.named_steps["reg"].feature_importances_
+    feature_importances = sorted(
+        [{"feature": str(n), "importance": float(v)} for n, v in zip(feat_names, importances)],
+        key=lambda d: d["importance"],
+        reverse=True,
+    )
+
+    margin_by_product = {p: 2.0 for p in train_df["product"].unique()}
+    return {
+        "pipelines": pipelines,
+        "use_log_target": True,
+        "cat_features": cat_features,
+        "num_features": num_features,
+        "market_ref_table": market_ref,
+        "negotiation_margin_by_product": margin_by_product,
+        "fallback_ref_price": fallback_ref,
+        "feature_importances": feature_importances,
+    }
 
 
 def _load_artifact(model_path=DEFAULT_MODEL_PATH):
-    """Muat artefak model harga wajar yang sudah tersimpan."""
+    """Muat artefak model harga wajar, atau latih ulang di memori jika versi tidak cocok."""
     path = Path(model_path)
-    if not path.exists():
-        raise FileNotFoundError(
-            f"Artefak model belum ditemukan di {path}. Jalankan notebooks/ml_price.ipynb terlebih dahulu."
-        )
-    return joblib.load(path)
+    cache_key = str(path.resolve())
+    if cache_key in _ARTIFACT_CACHE:
+        return _ARTIFACT_CACHE[cache_key]
+
+    if path.exists():
+        try:
+            artifact = joblib.load(path)
+            _ARTIFACT_CACHE[cache_key] = artifact
+            return artifact
+        except (TypeError, ValueError, AttributeError, ModuleNotFoundError) as exc:
+            print(f"[ml_price] Artefak tidak kompatibel ({exc}); melatih ulang di memori...")
+            artifact = _train_fallback_artifact()
+            _ARTIFACT_CACHE[cache_key] = artifact
+            return artifact
+
+    raise FileNotFoundError(
+        f"Artefak model belum ditemukan di {path}. Jalankan notebooks/ml_price.ipynb terlebih dahulu."
+    )
 
 
 def _lookup_ref_price(artifact, product, area):
