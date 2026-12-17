@@ -890,6 +890,23 @@ div[data-baseweb="popover"] li {
 div[data-baseweb="popover"] li:hover {
     background-color: #EAF2EB !important;
 }
+/* ===== FIX: LABEL CHECKBOX TIDAK TERPOTONG ===== */
+.st-key-sec_input [data-testid="stCheckbox"] label,
+.st-key-sec_input [data-testid="stCheckbox"] label > div,
+.st-key-sec_input [data-testid="stCheckbox"] label p,
+.st-key-sec_input [data-testid="stCheckbox"] label span,
+.st-key-sec_input [data-testid="stCheckbox"] [data-testid="stMarkdownContainer"],
+.st-key-sec_input [data-testid="stCheckbox"] [data-testid="stMarkdownContainer"] p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    line-height: 1.4 !important;
+}
+
+.st-key-sec_input [data-testid="stCheckbox"] label {
+    align-items: flex-start !important;
+}
 </style>
 """
 # =========================================================
@@ -1797,7 +1814,7 @@ def render_input(data):
 
             c8.write("")
             deliver = c8.checkbox(
-                "Bersedia mengantar hasil panen ke pembeli",
+                "Bersedia mengantar ke pembeli",
                 value=saved["can_deliver"]
             )
 
