@@ -206,8 +206,12 @@ p { line-height: 1.7; }
     color: #F4F8F5 !important;
     border: 1px solid rgba(255,255,255,.22) !important;
     font-size: 12px !important;
-    padding: 8px 6px !important;
-    min-height: 36px !important;
+    padding: 0 8px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 [data-testid="stAppViewContainer"] .st-key-header_bar button[kind="secondary"] p,
 [data-testid="stAppViewContainer"] .st-key-header_bar button[data-testid="stBaseButton-secondary"] p {
@@ -230,8 +234,12 @@ p { line-height: 1.7; }
     color: var(--dark) !important;
     border: 1px solid var(--gold) !important;
     font-size: 12px !important;
-    padding: 8px 6px !important;
-    min-height: 36px !important;
+    padding: 0 8px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 [data-testid="stAppViewContainer"] .st-key-header_bar button[kind="primary"] p,
 [data-testid="stAppViewContainer"] .st-key-header_bar button[data-testid="stBaseButton-primary"] p {
@@ -993,10 +1001,6 @@ def scroll_to_top_if_needed():
                     if (typeof el.scrollTo === 'function') el.scrollTo(0, 0);
                     if ('scrollTop' in el) el.scrollTop = 0;
                 }});
-                const hdr = doc.querySelector('.st-key-header_bar');
-                if (hdr && typeof hdr.scrollIntoView === 'function') {{
-                    hdr.scrollIntoView({{ behavior: 'auto', block: 'start' }});
-                }}
             }};
             scrollNow();
             setTimeout(scrollNow, 50);
@@ -1246,10 +1250,15 @@ PAGES = [
     "Asisten Tani",
 ]
 
+NAV_ICONS = {
+    "Asisten Tani": (":material/chat:", "Asisten Tani (Chatbot RAG)"),
+}
+NAV_COL_WEIGHTS = [0.95, 1.35, 1.08, 1.18, 1.38, 0.50, 0.50]
 
-def render_header():
+
+def render_header(data):
     with st.container(key="header_bar"):
-        brand_col, nav_col = st.columns([2.2, 5.8], gap="medium")
+        brand_col, nav_col = st.columns([2.1, 6.4], gap="medium")
         with brand_col:
             html("""
             <div class="brand">
@@ -1261,12 +1270,16 @@ def render_header():
             </div>
             """)
         with nav_col:
-            cols = st.columns(len(PAGES), gap="small")
+            cols = st.columns(NAV_COL_WEIGHTS, gap="small")
             for i, page in enumerate(PAGES):
+                icon_name, tooltip = NAV_ICONS.get(page, (None, None))
+                label = "" if icon_name else page
                 with cols[i]:
                     if st.button(
-                        page,
+                        label,
                         key=f"nav_button_{i}",
+                        icon=icon_name,
+                        help=tooltip,
                         type=(
                             "primary"
                             if st.session_state["current_page"] == page
@@ -1275,6 +1288,16 @@ def render_header():
                         use_container_width=True,
                     ):
                         change_page(page)
+            with cols[len(PAGES)]:
+                if st.button(
+                    "",
+                    key="nav_button_methodology",
+                    icon=":material/info:",
+                    help="Metodologi & Arsitektur Teknis",
+                    type="secondary",
+                    use_container_width=True,
+                ):
+                    show_methodology_dialog(data)
 
 
 # =========================================================
@@ -2732,6 +2755,123 @@ def render_assistant(farmer):
 
 
 # =========================================================
+# METODOLOGI & ARSITEKTUR TEKNIS (POPUP DIALOG)
+# =========================================================
+
+@st.dialog("Metodologi & Arsitektur Teknis", width="large")
+def show_methodology_dialog(data):
+    st.caption(
+        "Dokumentasi teknis dataset sintetis, preprocessing, tiga model Machine Learning, dan arsitektur RAG."
+    )
+    st.info("Data sintetis untuk demonstrasi. Bukan data transaksi nyata.")
+
+    with st.container(key="sec_methodology"):
+        st.markdown("### 1. Alur Pipeline Sistem")
+        pipe_cols = st.columns(5, gap="small")
+        pipe_steps = [
+            ("1. Data Sintetis", "src/generate_data.py menghasilkan 8 tabel mentah (SEED=42) beserta variasi kotor & outlier."),
+            ("2. Preprocessing", "01_preprocess.ipynb membersihkan duplikat, typo fuzzy, satuan, IQR outlier, & imputasi."),
+            ("3. Tiga Model ML", "Regresi Kuantil (harga), K-Means + PCA (segmen buyer), & Random Forest (peluang deal)."),
+            ("4. Indeks RAG", "ChromaDB mengindeks 5.391 dokumen lokal memakai LocalHashingEmbedding (512 fitur)."),
+            ("5. Antarmuka Web", "Streamlit menyajikan rekomendasi terukur beserta sitasi sumber & label data sintetis."),
+        ]
+        for col, (title, desc) in zip(pipe_cols, pipe_steps):
+            with col:
+                html(f"""
+                <div class="home-preview-card" style="min-height:132px;margin-bottom:8px;">
+                    <div>
+                        <div class="hpc-title" style="font-size:14px;margin-bottom:6px;">{escape(title)}</div>
+                        <div class="hpc-sub" style="color:#263B30;line-height:1.5;margin-bottom:0;">{escape(desc)}</div>
+                    </div>
+                </div>
+                """)
+
+        st.divider()
+        st.markdown("### 2. Dataset Sintetis & Data Preprocessing (`01_preprocess.ipynb`)")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Komoditas / Kategori", "12 / 6")
+        m2.metric("Wilayah Jawa Timur", "11")
+        m3.metric("Penawaran Bersih", fmt_int(len(data["listings"])))
+        m4.metric("Dataset ML Interaksi", f"{fmt_int(len(data['interactions']))} × 40")
+
+        st.write(
+            "Tahap pembersihan menangani duplikasi ID, konversi satuan (`ton`, `kuintal`, `kg`), "
+            "parsing harga Rupiah, 3 format tanggal, pencocokan fuzzy `difflib.get_close_matches` (`cutoff=0.72`), "
+            "perbaikan outlier `10x` & IQR per komoditas, serta imputasi modus/median per komoditas "
+            "(menurunkan skewness `quantity_kg` dari `1.508` ke `0.071` dan `price_per_kg` dari `1.342` ke `0.242` pada `log1p`)."
+        )
+
+        n_buyers = (
+            len(pd.read_csv(DATA_DIR / "buyers_clean.csv"))
+            if (DATA_DIR / "buyers_clean.csv").exists()
+            else 151
+        )
+        n_guides = (
+            len(pd.read_csv(DATA_DIR / "commodity_guides_clean.csv"))
+            if (DATA_DIR / "commodity_guides_clean.csv").exists()
+            else 187
+        )
+        n_routes = (
+            len(pd.read_csv(DATA_DIR / "logistics_routes_clean.csv"))
+            if (DATA_DIR / "logistics_routes_clean.csv").exists()
+            else 127
+        )
+        db_rows = [
+            {"Tabel": "commodity_guides", "Baris Bersih": f"{n_guides:,}", "Keterangan": "Panduan mutu grade A/B/C, logistik wilayah, dan pascapanen"},
+            {"Tabel": "buyers", "Baris Bersih": f"{n_buyers:,} (157 mentah)", "Keterangan": "Profil buyer B2B, tempo bayar, & ketelitian mutu"},
+            {"Tabel": "suppliers", "Baris Bersih": f"{len(data['suppliers']):,} (169 mentah)", "Keterangan": "Kelompok tani pemasok, akses desa, & kesiapan antar"},
+            {"Tabel": "logistics_routes", "Baris Bersih": f"{n_routes:,}", "Keterangan": "Estimasi jarak (km) & biaya angkut per kg antarkabupaten"},
+            {"Tabel": "market_prices", "Baris Bersih": f"{len(data['market']):,}", "Keterangan": "Acuan harga mingguan per komoditas dan wilayah"},
+            {"Tabel": "buyer_requests", "Baris Bersih": f"{len(data['requests']):,} (762 mentah)", "Keterangan": "Permintaan aktif, kebutuhan kg, min. grade, & maks harga"},
+            {"Tabel": "listings", "Baris Bersih": f"{len(data['listings']):,} (1.766 mentah)", "Keterangan": "Penawaran panen petani beserta varietas, kemasan, & kadar air"},
+            {"Tabel": "interactions", "Baris Bersih": f"{len(data['interactions']):,}", "Keterangan": "Riwayat pencocokan transaksi & catatan feedback"},
+        ]
+        st.dataframe(pd.DataFrame(db_rows), hide_index=True, use_container_width=True)
+
+        st.divider()
+        st.markdown("### 3. Evaluasi Tiga Model Machine Learning")
+        ml1, ml2, ml3 = st.columns(3, gap="medium")
+        with ml1:
+            with st.container(border=True):
+                st.markdown("**ML 1 — Estimasi Harga Wajar**")
+                st.caption("GradientBoostingRegressor Kuantil (q10, q50, q90) pada target log(price_per_kg)")
+                st.write("- **R² (Test Set):** `0.9652`")
+                st.write("- **MAE / RMSE:** `Rp 1,840` / `Rp 2,493` per kg")
+                st.write("- **MAPE:** `10.97%` (`1,699` sampel latih)")
+        with ml2:
+            with st.container(border=True):
+                st.markdown("**ML 2 — Segmentasi Buyer**")
+                st.caption("StandardScaler + K-Means (k=6) + Reduksi PCA 2D")
+                st.write("- **Buyer Terklaster:** `151` buyer (`6` segmen)")
+                st.write("- **Silhouette Score:** `0.2539`")
+                st.write("- **PCA Explained Variance:** `40.44%` (pelabelan dinamis dari centroid)")
+        with ml3:
+            with st.container(border=True):
+                st.markdown("**ML 3 — Prediksi Peluang Deal**")
+                st.caption("Random Forest vs Logistic Regression + Simulasi What-If")
+                st.write("- **CV ROC-AUC:** `0.9603` (RF) vs `0.8608` (LR)")
+                st.write("- **Test ROC-AUC:** `0.9589`")
+                st.write("- **Accuracy / F1:** `0.8958` / `0.8698`")
+
+        st.divider()
+        st.markdown("### 4. Arsitektur RAG, Anti-Halusinasi, & Batasan MVP")
+        r1, r2 = st.columns(2, gap="medium")
+        with r1:
+            st.write(
+                "**RAG & Generative AI (`src/rag_retriever.py`, `src/explainer.py`):**\n"
+                "- **Vector Store:** `ChromaDB` lokal dengan `5,391` dokumen terindeks (`buyer_requests`, `interactions`, `commodity_guides`, `suppliers`).\n"
+                "- **Embedding Lokal:** `LocalHashingEmbedding` (`HashingVectorizer` 512 dimensi) agar berjalan cepat tanpa unduhan model eksternal.\n"
+                "- **Anti-Halusinasi & Fallback:** Jawaban LLM (`Google Gemini API`) dibatasi pada hasil ML + sitasi dokumen RAG (`REQ-xxx`, `GUIDE-xxx`, `INT-xxx`), dengan **Template-Based Fallback** deterministik saat offline atau tanpa API key."
+            )
+        with r2:
+            st.write(
+                "**Privasi & Ruang Lingkup MVP:**\n"
+                "- **Tujuan Platform:** Mendukung transparansi harga dan akses pasar untuk **mengurangi ketergantungan terhadap tengkulak**.\n"
+                "- **Privasi:** Nol data pribadi nyata (tanpa nomor telepon, NIK, atau alamat asli)."
+            )
+
+
+# =========================================================
 # FOOTER + MAIN
 # =========================================================
 
@@ -2762,7 +2902,7 @@ def main():
     if st.session_state.get("current_page") not in PAGES:
         st.session_state["current_page"] = "Beranda"
 
-    render_header()
+    render_header(data)
 
     current = st.session_state["current_page"]
     farmer = get_farmer(data)

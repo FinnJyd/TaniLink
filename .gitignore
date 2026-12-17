@@ -26,5 +26,6 @@ Thumbs.db
 # Internal planning & agent docs (keep local only)
 AGENTS.md
 DESIGN.md
+humanizer.md
 jobdis.txt
 Prompt_Engineering_Handbook.pdf
