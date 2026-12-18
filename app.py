@@ -2895,6 +2895,21 @@ def render_footer():
     """)
 
 
+@st.dialog("Mohon Maaf, Terjadi Gangguan")
+def show_global_error_dialog():
+    st.write(
+        "Mohon maaf atas ketidaknyamanannya. Sistem mengalami kendala sementara saat memuat halaman ini."
+    )
+    st.info(
+        "**Laporkan Kendala (Contact Person):**\n"
+        "- Email Tim TaniLink: `wokojidodo@gmail.com`\n"
+        "- GitHub Issues: https://github.com/FinnJyd/TaniLink/issues"
+    )
+    if st.button("Kembali ke Beranda", type="primary", use_container_width=True, key="global_err_dialog_home"):
+        change_page("Beranda")
+        st.rerun()
+
+
 def main():
     html(CSS)
 
@@ -2915,29 +2930,35 @@ def main():
     current = st.session_state["current_page"]
     farmer = get_farmer(data)
 
-    if current == "Beranda":
-        render_hero()
-        render_stats(data)
-        render_categories(data)
-        render_featured_products(data)
-        render_home_segments_preview(data)
-        render_home_deals_preview(data)
-        render_home_assistant_preview(data)
+    try:
+        if current == "Beranda":
+            render_hero()
+            render_stats(data)
+            render_categories(data)
+            render_featured_products(data)
+            render_home_segments_preview(data)
+            render_home_deals_preview(data)
+            render_home_assistant_preview(data)
 
-    elif current == "Input Hasil Panen":
-        render_input(data)
+        elif current == "Input Hasil Panen":
+            render_input(data)
 
-    elif current == "Harga Pasar":
-        render_market(data, farmer)
+        elif current == "Harga Pasar":
+            render_market(data, farmer)
 
-    elif current == "Profil Pembeli":
-        render_segments(data, farmer)
+        elif current == "Profil Pembeli":
+            render_segments(data, farmer)
 
-    elif current == "Peluang Transaksi":
-        render_deals(farmer)
+        elif current == "Peluang Transaksi":
+            render_deals(farmer)
 
-    elif current == "Asisten Tani":
-        render_assistant(farmer)
+        elif current == "Asisten Tani":
+            render_assistant(farmer)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        st.warning("Halaman sedang mengalami gangguan sementara. Silakan kembali ke Beranda atau laporkan kendala.")
+        show_global_error_dialog()
 
     render_footer()
     scroll_to_top_if_needed()
