@@ -65,7 +65,7 @@ CSS_CHAT = """
 @st.cache_resource(show_spinner=False)
 def _siapkan_rag():
     """Muat (atau bangun sekali) indeks ChromaDB. Di-cache agar tidak re-index tiap pesan."""
-    from src.rag_retriever import get_collection
+    from src.rag.rag_retriever import get_collection
 
     return get_collection().count()
 
@@ -74,7 +74,7 @@ def _siapkan_rag():
 def _harga_wajar(farmer):
     """Estimasi harga wajar dari ML 1. Mengembalikan None jika model belum siap."""
     try:
-        from src.ml_price import predict_fair_price
+        from src.ml.ml_price import predict_fair_price
 
         return predict_fair_price(farmer)
     except Exception:
@@ -85,7 +85,7 @@ def _harga_wajar(farmer):
 def _segmen_buyer():
     """Ringkasan segmen dari ML 2 (di-cache karena KMeans dilatih tiap dipanggil)."""
     try:
-        from src.ml_segments import get_buyer_segments
+        from src.ml.ml_segments import get_buyer_segments
 
         hasil = get_buyer_segments()
         ringkasan = hasil["cluster_summary_df"][
@@ -209,7 +209,7 @@ def _tampilkan_pesan(pesan):
 
 
 def _info_konteks_ml(ctx, status):
-    from src.explainer import summarize_ml_context
+    from src.rag.explainer import summarize_ml_context
 
     with st.expander("🔎 Konteks ML yang sedang dibaca asisten"):
         baris = summarize_ml_context(ctx)
@@ -254,7 +254,7 @@ def _pertanyaan_cepat(farmer):
 def render_tab(farmer_input):
     """Titik masuk yang dipanggil app.py."""
     try:
-        from src.explainer import answer_farmer_question
+        from src.rag.explainer import answer_farmer_question
     except Exception as exc:
         st.error("Modul asisten belum bisa dimuat. Pastikan `pip install -r requirements.txt` sudah dijalankan.")
         st.exception(exc)

@@ -1033,16 +1033,16 @@ def use_module(name, farmer_input):
     lalu False supaya halaman tetap jalan dengan preview.
     """
     try:
-        fn = importlib.import_module(f"src.{name}").render_tab
+        fn = importlib.import_module(f"src.ui.{name}").render_tab
     except ModuleNotFoundError as exc:
-        if exc.name in {"src", f"src.{name}"}:
+        if exc.name in {"src", "src.ui", f"src.ui.{name}"}:
             return False
-        st.warning(f"Modul src.{name} butuh library yang belum terpasang: {exc.name}. Menampilkan preview.")
+        st.warning(f"Modul src.ui.{name} butuh library yang belum terpasang: {exc.name}. Menampilkan preview.")
         return False
     except AttributeError:
         return False
     except Exception as exc:
-        st.warning(f"Modul src.{name} gagal dimuat ({type(exc).__name__}). Menampilkan preview.")
+        st.warning(f"Modul src.ui.{name} gagal dimuat ({type(exc).__name__}). Menampilkan preview.")
         with st.expander("Detail error (untuk anggota pemilik modul)"):
             st.exception(exc)
         return False
@@ -2108,7 +2108,7 @@ def render_market(data, farmer):
 @st.cache_data(show_spinner=False)
 def load_buyer_segments_for_app():
     """Ambil hasil clustering dari modul ML milik anggota tim."""
-    from src.ml_segments import get_buyer_segments
+    from src.ml.ml_segments import get_buyer_segments
     return get_buyer_segments()
 
 
@@ -2385,7 +2385,7 @@ def render_segments(data, farmer):
             result = load_buyer_segments_for_app()
     except Exception as exc:
         st.error("Modul segmentasi buyer belum berhasil dimuat.")
-        st.caption("Periksa file src/ml_segments.py dan fungsi get_buyer_segments().")
+        st.caption("Periksa file src/ml/ml_segments.py dan fungsi get_buyer_segments().")
         st.exception(exc)
         return
 
@@ -2777,8 +2777,8 @@ def show_methodology_dialog(data):
         st.markdown("### 1. Alur Pipeline Sistem")
         pipe_cols = st.columns(5, gap="small")
         pipe_steps = [
-            ("1. Data Sintetis", "src/generate_data.py menghasilkan 8 tabel mentah (SEED=42) beserta variasi kotor & outlier."),
-            ("2. Preprocessing", "01_preprocess.ipynb membersihkan duplikat, typo fuzzy, satuan, IQR outlier, & imputasi."),
+            ("1. Data Sintetis", "src/data/generate_data.py menghasilkan 8 tabel mentah (SEED=42) beserta variasi kotor & outlier."),
+            ("2. Preprocessing", "preprocess.ipynb membersihkan duplikat, typo fuzzy, satuan, IQR outlier, & imputasi."),
             ("3. Tiga Model ML", "Regresi Kuantil (harga), K-Means + PCA (segmen buyer), & Random Forest (peluang deal)."),
             ("4. Indeks RAG", "ChromaDB mengindeks 5.391 dokumen lokal memakai LocalHashingEmbedding (512 fitur)."),
             ("5. Antarmuka Web", "Streamlit menyajikan rekomendasi terukur beserta sitasi sumber & label data sintetis."),
@@ -2795,7 +2795,7 @@ def show_methodology_dialog(data):
                 """)
 
         st.divider()
-        st.markdown("### 2. Dataset Sintetis & Data Preprocessing (`01_preprocess.ipynb`)")
+        st.markdown("### 2. Dataset Sintetis & Data Preprocessing (`preprocess.ipynb`)")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Komoditas / Kategori", "12 / 6")
         m2.metric("Wilayah Jawa Timur", "11")
@@ -2866,7 +2866,7 @@ def show_methodology_dialog(data):
         r1, r2 = st.columns(2, gap="medium")
         with r1:
             st.write(
-                "**RAG & Generative AI (`src/rag_retriever.py`, `src/explainer.py`):**\n"
+                "**RAG & Generative AI (`src/rag/rag_retriever.py`, `src/rag/explainer.py`):**\n"
                 "- **Vector Store:** `ChromaDB` lokal dengan `5,391` dokumen terindeks (`buyer_requests`, `interactions`, `commodity_guides`, `suppliers`).\n"
                 "- **Embedding Lokal:** `LocalHashingEmbedding` (`HashingVectorizer` 512 dimensi) agar berjalan cepat tanpa unduhan model eksternal.\n"
                 "- **Anti-Halusinasi & Fallback:** Jawaban LLM (`Google Gemini API`) dibatasi pada hasil ML + sitasi dokumen RAG (`REQ-xxx`, `GUIDE-xxx`, `INT-xxx`), dengan **Template-Based Fallback** deterministik saat offline atau tanpa API key."

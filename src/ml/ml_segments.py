@@ -9,7 +9,7 @@ from sklearn.metrics import silhouette_score
 
 
 #menentukan lokasi data
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / "data" / "processed"
 
 

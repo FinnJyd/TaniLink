@@ -7,7 +7,7 @@ import time
 from dotenv import load_dotenv
 
 try:
-    from src.rag_retriever import retrieve
+    from src.rag.rag_retriever import retrieve
 except ImportError:  # dijalankan langsung dari dalam folder src/
     from rag_retriever import retrieve
 

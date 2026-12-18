@@ -1,5 +1,5 @@
 import streamlit as st
-from src.ml_deal import rank_buyers, simulate_what_if
+from src.ml.ml_deal import rank_buyers, simulate_what_if
 
 
 def _deal_styles():

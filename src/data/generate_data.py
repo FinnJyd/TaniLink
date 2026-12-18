@@ -11,7 +11,7 @@ import pandas as pd
 
 SEED = 42
 BASE_DATE = date(2026, 12, 1)
-RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
+RAW_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
 
 # Jumlah entitas bersih 
 NUM_GUIDES = 223

@@ -9,7 +9,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.ml_price import predict_fair_price
+from src.ml.ml_price import predict_fair_price
 
 
 CSS_HARGA = """

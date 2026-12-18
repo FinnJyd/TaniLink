@@ -15,7 +15,7 @@ import chromadb
 import pandas as pd
 from sklearn.feature_extraction.text import HashingVectorizer
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = ROOT_DIR / "data" / "processed"
 CHROMA_DIR = ROOT_DIR / "models" / "chroma_db"
 COLLECTION_NAME = "tanilink_rag"

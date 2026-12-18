@@ -13,7 +13,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = ROOT_DIR / "data" / "processed"
 DEFAULT_MODEL_PATH = ROOT_DIR / "models" / "ml_price.joblib"
 GRADE_RANK = {"A": 3, "B": 2, "C": 1}
